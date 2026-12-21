@@ -198,14 +198,14 @@ select.yb-field{appearance:none;-webkit-appearance:none}
       <sc-if value="{{ noTodo }}"><div style="padding:14px 16px;border-radius:20px;background:#FFFFFF;font-size:15px;color:#5C5A55;box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05)">ยังไม่มีงานค้าง กดสแกนด้านล่างเพื่อเริ่มรับซื้อ</div></sc-if>
     </div>
     <div style="display:flex;flex-direction:column;gap:8px">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><div style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500">รายการวันนี้</div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500">รายการวันนี้</div><button onClick="{{ toHist }}" style="height:44px;padding:0 4px;border:none;background:transparent;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer">ดูทั้งหมด</button></div>
       <div style="border-radius:20px;background:#FFFFFF;padding:0 16px;box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05)">
         <sc-for list="{{ todayList }}" as="r" hint-placeholder-count="4">
           <button onClick="{{ r.open }}" aria-label="{{ r.aria }}" style="width:100%;display:flex;align-items:center;gap:10px;padding:12px 0;border:none;border-bottom:1px solid {{ r.line }};background:transparent;text-align:left;cursor:pointer">
             <div style="flex:1;min-width:0">
               <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px"><span style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500;min-width:0">{{ r.model }}</span><span style="padding:2px 10px;border-radius:999px;font-size:15px;background:{{ r.bg }};color:{{ r.fg }};white-space:nowrap;flex:none">{{ r.st }}</span></div>
               <div style="font-family:'IBM Plex Mono',monospace;font-size:15px;color:#5C5A55;white-space:nowrap">{{ r.ref }}</div>
-              <div style="font-family:'IBM Plex Mono',monospace;font-size:15px;color:#5C5A55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">IMEI {{ r.imei }}</div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:15px;color:#5C5A55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.idL }} {{ r.imei }}</div>
               <div style="font-size:15px;color:#5C5A55">{{ r.note }}</div>
             </div>
             <span style="color:#8A8A8A;display:flex;flex:none">{{ ic.chev }}</span>
@@ -248,7 +248,7 @@ select.yb-field{appearance:none;-webkit-appearance:none}
       </sc-if>
       <sc-if value="{{ scan.isFound }}">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
-          <div style="min-width:0"><div style="font-size:22px;font-weight:500;font-family:Kanit,sans-serif">{{ dev.model }}</div><div style="font-family:'IBM Plex Mono',monospace;font-size:15px;color:#5C5A55">IMEI {{ dev.imei }}</div><div style="font-size:15px;color:#5C5A55">QR DC-2610-0482</div><div style="font-size:15px;color:#5C5A55">ผลเช็ก ผ่าน 21 จาก 23</div></div>
+          <div style="min-width:0"><div style="font-size:22px;font-weight:500;font-family:Kanit,sans-serif">{{ dev.model }}</div><div style="font-family:'IBM Plex Mono',monospace;font-size:15px;color:#5C5A55">IMEI {{ dev.imei }}</div><div style="font-size:15px;color:#5C5A55">QR DC-2610-0482</div><div style="font-size:15px;color:#5C5A55">ผลเช็ก ผ่าน 22 จาก 24</div></div>
           <span style="display:flex;gap:6px;align-items:center;padding:6px 12px;border-radius:999px;background:#E4F4E8;color:#1B6B33;font-size:15px;white-space:nowrap">{{ ic.clock }}เหลือ 18 นาที</span>
         </div>
         <button onClick="{{ toS07 }}" style="width:100%;height:56px;border:none;border-radius:999px;background:#FAD20E;font-size:18px;font-weight:500;cursor:pointer;box-shadow:0 10px 24px rgba(200,150,0,.28);transition:transform 100ms" style-active="transform:scale(0.97)">เริ่มงาน ตรวจเครื่อง</button>
@@ -284,7 +284,7 @@ select.yb-field{appearance:none;-webkit-appearance:none}
 <sc-if value="{{ is.s05 }}">
   <div style="flex:1;overflow-y:auto;padding:16px 20px 20px;display:flex;flex-direction:column;gap:14px">
     <div style="display:flex;gap:8px">
-      <div style="flex:1;padding:14px 16px;border-radius:20px;background:#FFFFFF;box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05)"><div style="font-size:15px;color:#5C5A55">ผลตรวจจากแอป</div><div style="font-size:22px;font-weight:500;font-family:Kanit,sans-serif">ผ่าน 21 จาก 23</div></div>
+      <div style="flex:1;padding:14px 16px;border-radius:20px;background:#FFFFFF;box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05)"><div style="font-size:15px;color:#5C5A55">ผลตรวจจากแอป</div><div style="font-size:22px;font-weight:500;font-family:Kanit,sans-serif">ผ่าน 22 จาก 24</div></div>
       <div style="flex:1;padding:14px 16px;border-radius:16px;background:#FFF1D6;color:#7A4A00"><div style="font-size:15px">ต้องตรวจเพิ่ม</div><div style="font-size:22px;font-weight:500;font-family:Kanit,sans-serif">{{ extraLeft }}</div></div>
     </div>
     <div style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500">ตรวจเพิ่มก่อน</div>
@@ -353,6 +353,27 @@ select.yb-field{appearance:none;-webkit-appearance:none}
       <div style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500">สภาพตัวเครื่อง</div>
       <div role="radiogroup" aria-label="สภาพตัวเครื่อง" style="display:flex;flex-wrap:wrap;gap:8px">
         <sc-for list="{{ conds }}" as="c"><button role="radio" aria-checked="{{ c.on }}" onClick="{{ c.pick }}" style="min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;cursor:pointer">{{ c.name }}</button></sc-for>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500">การแสดงผลหน้าจอ</div>
+      <div role="group" aria-label="การแสดงผลหน้าจอ" style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ scrOpts }}" as="t"><button role="checkbox" aria-checked="{{ t.on }}" onClick="{{ t.toggle }}" style="min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid {{ t.bd }};background:{{ t.bg }};color:{{ t.fg }};font-size:15px;cursor:pointer">{{ t.name }}</button></sc-for></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500">กล้อง</div>
+      <div role="group" aria-label="กล้อง" style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ camOpts }}" as="t"><button role="checkbox" aria-checked="{{ t.on }}" onClick="{{ t.toggle }}" style="min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid {{ t.bd }};background:{{ t.bg }};color:{{ t.fg }};font-size:15px;cursor:pointer">{{ t.name }}</button></sc-for></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500">ข้อมูลเครื่อง</div>
+      <div style="padding:14px 16px;border-radius:20px;background:#FFFFFF;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05)">
+        <span style="font-size:15px">สีเครื่อง</span>
+        <sc-if value="{{ colorSet }}"><div style="display:flex;align-items:center;gap:12px;min-height:48px"><span aria-hidden="true" style="width:28px;height:28px;border-radius:50%;background:{{ colorSw }};box-shadow:inset 0 0 0 1px rgba(26,26,26,.18);flex:none"></span><span style="flex:1;min-width:0;font-size:16px;font-weight:500">{{ colorName }}<sc-if value="{{ colorOther }}"><span style="display:block;font-size:14px;font-weight:400;color:#5C5A55">พิมพ์เอง ไม่อยู่ในรายการสีของรุ่น</span></sc-if></span><button onClick="{{ openColor }}" style="min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #D9D9D9;background:#FFFFFF;font-size:15px;cursor:pointer">เปลี่ยน</button></div></sc-if>
+        <sc-if value="{{ colorNone }}"><button onClick="{{ openColor }}" style="width:100%;min-height:56px;padding:0 16px;border-radius:999px;border:none;background:#FAD20E;color:#1A1A1A;font-size:17px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px"><span aria-hidden="true" style="width:22px;height:22px;border-radius:50%;background:conic-gradient(#1F2430 0 25%,#F1EBE1 0 50%,#2E4A6B 0 75%,#B11E2E 0);box-shadow:inset 0 0 0 1px rgba(26,26,26,.18)"></span>เลือกสีเครื่อง</button><span style="font-size:15px;color:#7A4A00">ต้องเลือกสีก่อนยืนยันผลตรวจ</span></sc-if>
+        <span style="font-size:15px;border-top:1px solid #F5F5F5;padding-top:10px">ประเภทเครื่อง</span>
+        <div role="radiogroup" aria-label="ประเภทเครื่อง" style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ dtypeOpts }}" as="t"><button role="radio" aria-checked="{{ t.on }}" onClick="{{ t.pick }}" style="min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid {{ t.bd }};background:{{ t.bg }};color:{{ t.fg }};font-size:15px;cursor:pointer">{{ t.name }}</button></sc-for></div>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:15px;border-top:1px solid #F5F5F5;padding-top:10px">ประกัน <span style="color:#5C5A55">ไม่บังคับ</span><input class="yb-field" value="{{ warranty }}" onInput="{{ setWarranty }}" placeholder="เช่น ประกันศูนย์ถึง มี.ค. 2570" aria-label="ประกัน"></label>
+        <span style="font-size:15px;border-top:1px solid #F5F5F5;padding-top:10px">ซิมล็อก</span>
+        <div role="radiogroup" aria-label="ซิมล็อก" style="display:flex;background:#F5F5F5;border-radius:999px;padding:3px"><sc-for list="{{ simOpts }}" as="b"><button role="radio" aria-checked="{{ b.on }}" onClick="{{ b.pick }}" style="flex:1;height:44px;border:none;border-radius:999px;background:{{ b.bg }};color:{{ b.fg }};font-size:15px;cursor:pointer">{{ b.name }}</button></sc-for></div>
       </div>
     </div>
     <div style="display:flex;flex-direction:column;gap:8px">
@@ -468,17 +489,17 @@ select.yb-field{appearance:none;-webkit-appearance:none}
   <sc-if value="{{ is.s08b }}">
     <div ref="{{ bannerRef }}" role="status" style="position:absolute;top:50px;left:12px;right:12px;z-index:4;padding:12px 16px;border-radius:16px;background:#1A1A1A;color:#fff;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.25)">
       <div style="width:36px;height:36px;border-radius:8px;background:#FAD20E;color:#1A1A1A;display:flex;align-items:center;justify-content:center;flex:none">{{ ic.bell }}</div>
-      <div style="flex:1"><div style="font-size:15px;font-weight:500">หลังบ้านยืนยันราคาแล้ว {{ finTxt }} บาท</div><sc-if value="{{ campHas }}"><div style="font-size:15px;color:#D9D9D9">รวมแคมเปญแล้ว</div></sc-if></div>
+      <div style="flex:1"><div style="font-size:15px;font-weight:500">{{ boTitle }} {{ finTxt }} บาท</div><sc-if value="{{ campHas }}"><div style="font-size:15px;color:#D9D9D9">รวมแคมเปญแล้ว</div></sc-if></div>
     </div>
   </sc-if>
   <div style="flex:1;overflow-y:auto;padding:16px 20px 20px;display:flex;flex-direction:column;gap:14px">
     <sc-if value="{{ is.s08a }}">
       <div style="padding:20px;border-radius:24px;background:#FFFFFF;box-shadow:0 2px 4px rgba(26,26,26,.04),0 12px 32px rgba(26,26,26,.10);display:flex;flex-direction:column;gap:12px">
-        <div style="display:flex;align-items:center;min-height:30px"><span style="display:flex;gap:6px;align-items:center;font-size:15px;color:#5C5A55">{{ ic.lock }}ราคาระบบ แก้ไม่ได้</span></div>
-        <div style="font-family:Kanit,sans-serif;font-size:40px;font-weight:500;line-height:1.1;letter-spacing:-.5px">{{ sysTxt }} <span style="font-family:'IBM Plex Sans Thai',sans-serif;font-size:18px;font-weight:400;color:#5C5A55;letter-spacing:0">บาท</span></div>
+        <div style="display:flex;align-items:center;min-height:30px"><span style="display:flex;gap:6px;align-items:center;font-size:15px;color:#5C5A55">{{ ic.lock }}{{ sysLbl }}</span></div>
+        <div style="font-family:Kanit,sans-serif;font-size:40px;font-weight:500;line-height:1.1;letter-spacing:-.5px">{{ sysTxt }} <span style="font-family:'IBM Plex Sans Thai',sans-serif;font-size:18px;font-weight:400;color:#5C5A55;letter-spacing:0">{{ sysUnit }}</span></div>
         <div style="border-top:1px solid #F5F5F5;padding-top:8px;font-size:15px;color:#5C5A55">{{ imeiFlag }}</div>
       </div>
-      <div style="display:flex;align-items:center;gap:12px;padding:16px;border-radius:16px;background:#FFF1D6;color:#7A4A00">{{ spinA }}<div><div style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500">รอหลังบ้านยืนยันราคา</div><div style="font-size:15px">ส่งผลตรวจแล้ว 14:30 โทรคุยราคากับหลังบ้านได้เลย</div></div></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:16px;border-radius:16px;background:#FFF1D6;color:#7A4A00">{{ spinA }}<div><div style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500">{{ waitTitle }}</div><div style="font-size:15px">ส่งผลตรวจแล้ว 14:30 โทรคุยราคากับหลังบ้านได้เลย</div></div></div>
       <button onClick="{{ callBack }}" style="height:56px;border:1.5px solid #1A1A1A;border-radius:999px;background:#FFFFFF;font-size:18px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform 100ms" style-active="transform:scale(0.97)">{{ ic.call }}โทรหาหลังบ้าน</button>
     </sc-if>
     <sc-if value="{{ is.s08b }}">
@@ -511,16 +532,12 @@ select.yb-field{appearance:none;-webkit-appearance:none}
       </div>
     </div>
     <div style="display:flex;flex-direction:column;gap:12px">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><div style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500">รูปถ่าย</div><div style="font-size:15px;color:#5C5A55;white-space:nowrap">ถ่ายแล้ว {{ idShotCount }} จาก 2</div></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><div style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500">รูปถ่าย</div><div style="font-size:15px;color:#5C5A55;white-space:nowrap">ถ่ายแล้ว {{ idShotCount }} จาก 1</div></div>
+      <div style="display:grid;grid-template-columns:1fr;gap:12px">
         <sc-for list="{{ idShots }}" as="p">
           <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
             <sc-if value="{{ p.notTaken }}">
               <button onClick="{{ p.take }}" aria-label="{{ p.aria }}" style="position:relative;height:172px;border:none;border-radius:16px;background:#1A1A1A;cursor:pointer;overflow:hidden;padding:0">
-                <sc-if value="{{ p.isFace }}">
-                  <div style="position:absolute;left:18px;top:18px;width:62px;height:80px;border:2px dashed #FAD20E;border-radius:50%"></div>
-                  <div style="position:absolute;left:88px;top:50px;width:58px;height:38px;border:2px dashed #FAD20E;border-radius:8px"></div>
-                </sc-if>
                 <sc-if value="{{ p.isCard }}">
                   <div style="position:absolute;left:50%;top:22px;transform:translateX(-50%);width:126px;height:80px;border:2px dashed #FAD20E;border-radius:8px"></div>
                 </sc-if>
@@ -529,10 +546,6 @@ select.yb-field{appearance:none;-webkit-appearance:none}
             </sc-if>
             <sc-if value="{{ p.taken }}">
               <div style="position:relative;height:172px;border-radius:16px;background:#D9D9D9;overflow:hidden">
-                <sc-if value="{{ p.isFace }}">
-                  <div style="position:absolute;left:22px;top:28px;width:58px;height:74px;border-radius:50%;background:#B3B3B3"></div>
-                  <div style="position:absolute;left:88px;top:56px;width:58px;height:36px;border-radius:8px;background:#F5F5F5"></div>
-                </sc-if>
                 <sc-if value="{{ p.isCard }}">
                   <div style="position:absolute;left:50%;top:28px;transform:translateX(-50%);width:126px;height:78px;border-radius:8px;background:#F5F5F5;display:flex;gap:8px;padding:12px;box-sizing:border-box"><span style="width:28px;height:36px;border-radius:8px;background:#B3B3B3;flex:none"></span><span style="flex:1;display:flex;flex-direction:column;gap:6px"><span style="height:5px;border-radius:3px;background:#B3B3B3"></span><span style="height:5px;width:80%;border-radius:3px;background:#B3B3B3"></span><span style="height:5px;width:60%;border-radius:3px;background:#B3B3B3"></span></span></div>
                 </sc-if>
@@ -620,28 +633,9 @@ select.yb-field{appearance:none;-webkit-appearance:none}
     </div>
     <sc-if value="{{ payCash }}">
       <div style="display:flex;flex-direction:column;gap:12px">
-        <div style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500">เงินสด</div>
-        <div style="padding:4px 16px;border-radius:20px;background:#FFFFFF;box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05)">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid #F0F0F0;font-size:15px"><span style="color:#5C5A55">เงินสดที่ถืออยู่</span><span style="font-weight:500">28,200 บาท</span></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid #F0F0F0;font-size:15px"><span style="color:#5C5A55">จ่ายลูกค้ารายนี้</span><span style="font-weight:500">{{ payTxt }} บาท</span></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;font-size:15px"><span style="color:#5C5A55">คงเหลือหลังจ่าย</span><span style="font-weight:500;color:{{ cashLeftFg }}">{{ cashLeft }} บาท</span></div>
-        </div>
-        <div style="font-size:15px;color:#5C5A55">เบิกเช้านี้ 50,000 จ่ายไปแล้ว 21,800</div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:12px">
-        <div style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500">ถ่ายรูปตอนส่งมอบเงิน</div>
-        <sc-if value="{{ noCashPhoto }}">
-          <button onClick="{{ takeCash }}" style="height:132px;border:1.5px dashed #8A8A8A;border-radius:20px;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:500;cursor:pointer">{{ ic.camera }}ถ่ายรูป<span style="font-size:15px;font-weight:400;color:#5C5A55">ให้เห็นเงินและลูกค้ารับเงินในรูปเดียว</span></button>
-        </sc-if>
-        <sc-if value="{{ f.cashPhoto }}">
-          <div style="position:relative;height:132px;border-radius:20px;background:#D9D9D9;overflow:hidden">
-            <div style="position:absolute;left:96px;top:44px;width:86px;height:44px;border-radius:8px;background:#B9D7BF;transform:rotate(-8deg)"></div>
-            <div style="position:absolute;left:150px;top:50px;width:86px;height:44px;border-radius:8px;background:#CFE5D3;transform:rotate(6deg)"></div>
-            <span style="position:absolute;left:12px;top:12px;display:flex;gap:4px;align-items:center;padding:4px 10px;border-radius:999px;background:#E4F4E8;color:#1B6B33;font-size:15px">{{ ic.check }}ถ่ายแล้ว 14:49</span>
-            <button onClick="{{ retakeCash }}" aria-label="ถ่ายรูปส่งมอบเงินใหม่" style="position:absolute;right:12px;bottom:12px;height:44px;padding:0 16px;border:none;border-radius:999px;background:#FFFFFF;font-size:15px;cursor:pointer">ถ่ายใหม่</button>
-          </div>
-        </sc-if>
-        <label style="display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:14px 16px;border-radius:20px;background:#FFFFFF;font-size:15px;line-height:1.45;cursor:pointer;box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05)"><input type="checkbox" checked="{{ f.cashCounted }}" onChange="{{ toggleCashCounted }}" style="width:22px;height:22px;margin:1px 0 0;accent-color:#1A1A1A;flex:none"><span>ลูกค้านับเงินครบ {{ payTxt }} บาท</span></label>
+        <div style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500">บัญชีของคุณที่รับเงิน</div>
+        <div style="display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:20px;background:#FFFFFF;box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05)">{{ staff.mark }}<div style="flex:1;min-width:0;font-size:15px;line-height:1.5"><div style="font-weight:500">{{ staff.bank }}</div><div style="font-family:'IBM Plex Mono',monospace;color:#444">{{ staff.no }}</div><div>{{ staff.name }}</div></div></div>
+        <div style="font-size:15px;color:#5C5A55;line-height:1.5">หลังบ้านโอน {{ payTxt }} บาท เข้าบัญชีนี้ก่อน แล้วคุณถอนไปจ่ายลูกค้าเป็นเงินสด ถ่ายรูปตอนส่งมอบในขั้นถัดไป</div>
       </div>
     </sc-if>
     <sc-if value="{{ payBank }}">
@@ -685,21 +679,33 @@ select.yb-field{appearance:none;-webkit-appearance:none}
         <label style="display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:14px 16px;border-radius:20px;background:#FFFFFF;font-size:15px;line-height:1.45;cursor:pointer;box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05)"><input type="checkbox" checked="{{ f.acctOk }}" onChange="{{ toggleAcctOk }}" style="width:22px;height:22px;margin:1px 0 0;accent-color:#1A1A1A;flex:none"><span>ยืนยันเลขพร้อมเพย์กับลูกค้าแล้ว</span></label>
       </div>
     </sc-if>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500">เครื่องในรายการ</div>
+      <div style="border-radius:20px;background:#FFFFFF;padding:0 16px;box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05)">
+        <sc-for list="{{ cxRows }}" as="d">
+          <div style="display:flex;align-items:center;gap:12px;min-height:72px;padding:10px 0;box-sizing:border-box;border-bottom:1px solid {{ d.line }}">
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:500;color:{{ d.fg }};text-decoration:{{ d.td }}">{{ d.model }}</span><span style="font-size:15px;color:#5C5A55">{{ d.price }}</span></div>
+            <sc-if value="{{ d.can }}"><button onClick="{{ d.ask }}" aria-label="{{ d.aria }}" style="height:44px;padding:0 4px;border:none;background:transparent;font-size:15px;color:#5C5A55;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap;flex:none">ขอยกเลิก</button></sc-if>
+            <sc-if value="{{ d.has }}"><span style="max-width:150px;padding:2px 10px;border-radius:12px;font-size:15px;line-height:1.4;background:{{ d.bg }};color:{{ d.cfg }};text-align:center;flex:none">{{ d.st }}</span></sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <div style="font-size:15px;color:#5C5A55;line-height:1.5">ลูกค้าเซ็นแล้ว ยกเลิกเองไม่ได้ ส่งคำขอให้หลังบ้านยืนยันก่อน</div>
+    </div>
   </div>
   <div style="padding:12px 24px 34px;flex:none">
     <sc-if value="{{ bankOk }}"><button onClick="{{ next }}" style="width:100%;height:56px;border:none;border-radius:999px;background:#FAD20E;font-size:18px;font-weight:500;cursor:pointer;box-shadow:0 10px 24px rgba(200,150,0,.28);transition:transform 100ms" style-active="transform:scale(0.97)">ส่งให้หลังบ้านโอนเงิน</button></sc-if>
-    <sc-if value="{{ bankNotOk }}"><button disabled="disabled" style="width:100%;height:56px;border:none;border-radius:999px;background:#EDEDED;color:#5C5A55;font-size:18px;font-weight:500">{{ bankBlock }}</button></sc-if>
-    <sc-if value="{{ cashOk }}"><button onClick="{{ payCashDone }}" style="width:100%;height:56px;border:none;border-radius:999px;background:#FAD20E;font-size:18px;font-weight:500;cursor:pointer;box-shadow:0 10px 24px rgba(200,150,0,.28);transition:transform 100ms" style-active="transform:scale(0.97)">จ่ายเงินสดแล้ว</button></sc-if>
-    <sc-if value="{{ cashNotOk }}"><button disabled="disabled" style="width:100%;height:56px;border:none;border-radius:999px;background:#EDEDED;color:#5C5A55;font-size:18px;font-weight:500">{{ cashBlock }}</button></sc-if>
+    <sc-if value="{{ bankNotOk }}"><button disabled="disabled" style="width:100%;height:56px;border:none;border-radius:999px;background:#EDEDED;color:#5C5A55;font-size:18px;font-weight:500">{{ payBlock }}</button></sc-if>
+    <sc-if value="{{ cxEnd }}"><button onClick="{{ toHome }}" style="width:100%;height:56px;border:1.5px solid #1A1A1A;border-radius:999px;background:transparent;font-size:18px;font-weight:500;cursor:pointer">กลับหน้าแรก</button></sc-if>
   </div>
 </sc-if>
 
 <sc-if value="{{ is.s13 }}">
   <div style="flex:1;overflow-y:auto;padding:16px 20px 20px;display:flex;flex-direction:column;gap:14px">
     <div style="padding:18px;border-radius:28px;background:#FFFFFF;box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05)">
-      <div style="font-size:15px;color:#5C5A55">ยอดที่จะโอนให้ลูกค้า</div>
+      <div style="font-size:15px;color:#5C5A55">{{ s13amtK }}</div>
       <div style="font-family:Kanit,sans-serif;font-size:40px;font-weight:500;line-height:1.2">{{ payTxt }} <span style="font-family:'IBM Plex Sans Thai',sans-serif;font-size:18px;font-weight:400;color:#5C5A55">บาท</span></div>
-      
+      <sc-if value="{{ payCash }}"><div style="display:flex;gap:12px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid #F5F5F5">{{ staff.mark }}<div style="min-width:0;font-size:15px;line-height:1.5"><div style="font-weight:500">{{ staff.bank }} <span style="font-family:'IBM Plex Mono',monospace;font-weight:400;color:#444">{{ staff.no }}</span></div><div style="color:#5C5A55">บัญชี{{ staff.name }}</div></div></div></sc-if>
     </div>
     <sc-if value="{{ s13bad }}">
       <div role="alert" style="display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:16px;background:#FDECEC;color:#B3261E">
@@ -716,11 +722,43 @@ select.yb-field{appearance:none;-webkit-appearance:none}
         </div>
       </sc-for>
     </div>
-    <sc-if value="{{ s13ok }}"><div style="display:flex;gap:10px;padding:14px 16px;border-radius:16px;background:#FEF8CC;font-size:15px;line-height:1.5">{{ ic.info }}<div>บอกลูกค้าว่ากำลังโอนเงิน รับเครื่องเมื่อสลิปขึ้นในแอปแล้ว</div></div></sc-if>
+    <sc-if value="{{ s13cash }}">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;flex-direction:column;gap:4px"><div style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500">ถ่ายรูปตอนส่งมอบเงิน</div><div style="font-size:15px;color:#5C5A55;line-height:1.5">ถอนเงิน {{ payTxt }} บาท แล้วจ่ายลูกค้าเป็นเงินสด</div></div>
+        <sc-if value="{{ noCashPhoto }}">
+          <button onClick="{{ takeCash }}" style="height:132px;border:1.5px dashed #8A8A8A;border-radius:20px;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:500;cursor:pointer">{{ ic.camera }}ถ่ายรูป<span style="font-size:15px;font-weight:400;color:#5C5A55">ให้เห็นเงินและลูกค้ารับเงินในรูปเดียว</span></button>
+        </sc-if>
+        <sc-if value="{{ f.cashPhoto }}">
+          <div style="position:relative;height:132px;border-radius:20px;background:#D9D9D9;overflow:hidden">
+            <div style="position:absolute;left:96px;top:44px;width:86px;height:44px;border-radius:8px;background:#B9D7BF;transform:rotate(-8deg)"></div>
+            <div style="position:absolute;left:150px;top:50px;width:86px;height:44px;border-radius:8px;background:#CFE5D3;transform:rotate(6deg)"></div>
+            <span style="position:absolute;left:12px;top:12px;display:flex;gap:4px;align-items:center;padding:4px 10px;border-radius:999px;background:#E4F4E8;color:#1B6B33;font-size:15px">{{ ic.check }}ถ่ายแล้ว 14:53</span>
+            <button onClick="{{ retakeCash }}" aria-label="ถ่ายรูปส่งมอบเงินใหม่" style="position:absolute;right:12px;bottom:12px;height:44px;padding:0 16px;border:none;border-radius:999px;background:#FFFFFF;font-size:15px;cursor:pointer">ถ่ายใหม่</button>
+          </div>
+        </sc-if>
+        <label style="display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:14px 16px;border-radius:20px;background:#FFFFFF;font-size:15px;line-height:1.45;cursor:pointer;box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05)"><input type="checkbox" checked="{{ f.cashCounted }}" onChange="{{ toggleCashCounted }}" style="width:22px;height:22px;margin:1px 0 0;accent-color:#1A1A1A;flex:none"><span>ลูกค้านับเงินครบ {{ payTxt }} บาท</span></label>
+      </div>
+    </sc-if>
+    <sc-if value="{{ s13wait }}"><div style="display:flex;gap:10px;padding:14px 16px;border-radius:16px;background:#FEF8CC;font-size:15px;line-height:1.5">{{ ic.info }}<div>{{ s13tip }}</div></div></sc-if>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500">เครื่องในรายการ</div>
+      <div style="border-radius:20px;background:#FFFFFF;padding:0 16px;box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05)">
+        <sc-for list="{{ cxRows }}" as="d">
+          <div style="display:flex;align-items:center;gap:12px;min-height:72px;padding:10px 0;box-sizing:border-box;border-bottom:1px solid {{ d.line }}">
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:500;color:{{ d.fg }};text-decoration:{{ d.td }}">{{ d.model }}</span><span style="font-size:15px;color:#5C5A55">{{ d.price }}</span></div>
+            <sc-if value="{{ d.can }}"><button onClick="{{ d.ask }}" aria-label="{{ d.aria }}" style="height:44px;padding:0 4px;border:none;background:transparent;font-size:15px;color:#5C5A55;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap;flex:none">ขอยกเลิก</button></sc-if>
+            <sc-if value="{{ d.has }}"><span style="max-width:150px;padding:2px 10px;border-radius:12px;font-size:15px;line-height:1.4;background:{{ d.bg }};color:{{ d.cfg }};text-align:center;flex:none">{{ d.st }}</span></sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <div style="font-size:15px;color:#5C5A55;line-height:1.5">ลูกค้าเซ็นแล้ว ยกเลิกเองไม่ได้ ส่งคำขอให้หลังบ้านยืนยันก่อน</div>
+    </div>
   </div>
   <div style="padding:12px 24px 34px;flex:none">
-    <sc-if value="{{ s13ok }}"><button onClick="{{ toHome }}" style="width:100%;height:56px;border:1.5px solid #1A1A1A;border-radius:999px;background:transparent;font-size:18px;font-weight:500;cursor:pointer">กลับหน้าแรก แจ้งเตือนเมื่อเสร็จ</button></sc-if>
+    <sc-if value="{{ s13wait }}"><button onClick="{{ toHome }}" style="width:100%;height:56px;border:1.5px solid #1A1A1A;border-radius:999px;background:transparent;font-size:18px;font-weight:500;cursor:pointer">กลับหน้าแรก แจ้งเตือนเมื่อเสร็จ</button></sc-if>
     <sc-if value="{{ s13bad }}"><button onClick="{{ fixAcct }}" style="width:100%;height:56px;border:none;border-radius:999px;background:#FAD20E;font-size:18px;font-weight:500;cursor:pointer">แก้บัญชีรับเงิน</button></sc-if>
+    <sc-if value="{{ cashOk }}"><button onClick="{{ payCashDone }}" style="width:100%;height:56px;border:none;border-radius:999px;background:#FAD20E;font-size:18px;font-weight:500;cursor:pointer;box-shadow:0 10px 24px rgba(200,150,0,.28);transition:transform 100ms" style-active="transform:scale(0.97)">จ่ายเงินสดแล้ว</button></sc-if>
+    <sc-if value="{{ cashNotOk }}"><button disabled="disabled" style="width:100%;height:56px;border:none;border-radius:999px;background:#EDEDED;color:#5C5A55;font-size:18px;font-weight:500">{{ cashBlock }}</button></sc-if>
   </div>
 </sc-if>
 
@@ -741,7 +779,7 @@ select.yb-field{appearance:none;-webkit-appearance:none}
   </div>
   <div style="padding:12px 24px 34px;flex:none;display:flex;flex-direction:column;gap:8px">
     <sc-if value="{{ payTransfer }}"><button onClick="{{ toSlipCur }}" style="width:100%;height:56px;border:1.5px solid #1A1A1A;border-radius:999px;background:transparent;font-size:18px;font-weight:500;cursor:pointer">หลักฐานการจ่ายเงิน</button></sc-if>
-    <sc-if value="{{ payCash }}"><button onClick="{{ openCashProof }}" style="width:100%;height:56px;border:1.5px solid #1A1A1A;border-radius:999px;background:transparent;font-size:18px;font-weight:500;cursor:pointer">หลักฐานการจ่ายเงิน</button></sc-if>
+    <sc-if value="{{ payCash }}"><div style="display:flex;gap:8px"><button onClick="{{ toSlipCur }}" style="flex:1;min-width:0;height:56px;border:1.5px solid #1A1A1A;border-radius:999px;background:transparent;font-size:16px;font-weight:500;cursor:pointer">สลิปโอนเข้าบัญชี</button><button onClick="{{ openCashProof }}" style="flex:1;min-width:0;height:56px;border:1.5px solid #1A1A1A;border-radius:999px;background:transparent;font-size:16px;font-weight:500;cursor:pointer">รูปส่งมอบเงิน</button></div></sc-if>
     <button onClick="{{ toHomeDone }}" style="width:100%;height:56px;border:none;border-radius:999px;background:#FAD20E;font-size:18px;font-weight:500;cursor:pointer;box-shadow:0 10px 24px rgba(200,150,0,.28);transition:transform 100ms" style-active="transform:scale(0.97)">กลับหน้าแรก</button>
   </div>
 </sc-if>
@@ -749,12 +787,13 @@ select.yb-field{appearance:none;-webkit-appearance:none}
 <sc-if value="{{ is.s15 }}">
   <div style="display:flex;align-items:center;height:56px;padding:0 8px;gap:4px;flex:none">
     <button aria-label="ย้อนกลับ" onClick="{{ back }}" style="width:44px;height:44px;border:none;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05);display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.back }}</button>
-    <div style="font-size:17px;font-weight:500">สลิปการโอน</div>
+    <div style="font-size:17px;font-weight:500">{{ slip.title }}</div>
   </div>
   <div style="flex:1;overflow-y:auto;padding:8px 20px 20px">
     <div style="padding:20px;border-radius:28px;background:#FFFFFF;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05)">
-      <div style="display:flex;align-items:center;gap:8px;color:#1B6B33;font-size:16px;font-weight:500">{{ ic.check }}โอนเงินสำเร็จ</div>
+      <div style="display:flex;align-items:center;gap:8px;color:#1B6B33;font-size:16px;font-weight:500">{{ ic.check }}{{ slip.head }}</div>
       <div style="font-size:15px;color:#5C5A55">29 ต.ค. 2569 {{ slip.time }}</div>
+      <sc-if value="{{ slip.cash }}"><div style="font-size:15px;line-height:1.5">หลังบ้านโอนค่าเครื่องเข้าบัญชีพนักงาน ให้ถอนเป็นเงินสดไปจ่าย{{ slip.payee }}</div></sc-if>
       <div style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:16px;background:#E4F4E8;color:#1B6B33;font-size:15px;line-height:1.45">{{ shield }}<span><span style="font-weight:500">ตรวจสลิปแล้ว</span> ยอดเงินตรง เลขอ้างอิงไม่ซ้ำ</span></div>
       <div style="border-top:1px solid #F5F5F5;padding-top:12px;display:flex;gap:12px;align-items:center">{{ kbankMark }}<div style="min-width:0;font-size:15px;line-height:1.5"><div style="color:#5C5A55">จาก</div><div style="font-weight:500">กสิกรไทย</div><div style="font-family:'IBM Plex Mono',monospace;color:#444">xxx-x-x4821-x</div><div>บจก. เยลโลบี</div></div></div>
       <div style="display:flex;gap:12px;align-items:center">{{ slip.mark }}<div style="min-width:0;font-size:15px;line-height:1.5"><div style="color:#5C5A55">ถึง</div><div style="font-weight:500">{{ slip.toName }}</div><div style="font-family:'IBM Plex Mono',monospace;color:#444">{{ slip.toNo }}</div><div>{{ slip.seller }}</div></div></div>
@@ -849,6 +888,7 @@ select.yb-field{appearance:none;-webkit-appearance:none}
             <span style="padding:2px 10px;border-radius:999px;font-size:15px;background:{{ d.bg }};color:{{ d.pfg }};white-space:nowrap">{{ d.st }}</span>
             <span style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500;white-space:nowrap">{{ d.price }}</span>
             
+            <sc-if value="{{ d.ask }}"><button onClick="{{ d.ask }}" aria-label="{{ d.askAria }}" style="margin-left:auto;height:44px;padding:0 4px;border:none;background:transparent;font-size:15px;color:#5C5A55;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap">ขอยกเลิก</button></sc-if>
             <sc-if value="{{ d.active }}"><button onClick="{{ d.drop }}" style="margin-left:auto;height:44px;padding:0 4px;border:none;background:transparent;font-size:15px;color:#5C5A55;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap">ไม่ขายเครื่องนี้</button></sc-if>
             <sc-if value="{{ d.out }}"><button onClick="{{ d.back }}" style="margin-left:auto;height:44px;padding:0 14px;border:1.5px solid #D9D9D9;border-radius:999px;background:#FFFFFF;font-size:15px;cursor:pointer;white-space:nowrap">ใส่กลับเข้างาน</button></sc-if>
           </div>
@@ -868,40 +908,82 @@ select.yb-field{appearance:none;-webkit-appearance:none}
 </sc-if>
 
 <sc-if value="{{ is.s19 }}">
-  <div style="display:flex;align-items:center;height:56px;padding:0 16px 0 8px;gap:4px;flex:none">
-    <button aria-label="ย้อนกลับ" onClick="{{ back }}" style="width:44px;height:44px;border:none;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05);display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.back }}</button>
-    <div style="flex:1;font-size:17px;font-weight:500">รับเข้าคลัง</div>
-    <span style="padding:4px 10px;border-radius:999px;background:#EBEBEB;font-size:15px">บทบาทคลัง</span>
-  </div>
-  <div style="flex:none;padding:4px 20px 0;display:flex;flex-direction:column;gap:8px">
-    <div style="position:relative;height:160px;border-radius:20px;background:#1A1A1A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden">
-      <div style="position:relative;width:96px;height:96px;flex:none">
-        <div style="position:absolute;left:0;top:0;width:26px;height:26px;border-left:3px solid #FAD20E;border-top:3px solid #FAD20E;border-radius:10px 0 0 0"></div>
-        <div style="position:absolute;right:0;top:0;width:26px;height:26px;border-right:3px solid #FAD20E;border-top:3px solid #FAD20E;border-radius:0 10px 0 0"></div>
-        <div style="position:absolute;left:0;bottom:0;width:26px;height:26px;border-left:3px solid #FAD20E;border-bottom:3px solid #FAD20E;border-radius:0 0 0 10px"></div>
-        <div style="position:absolute;right:0;bottom:0;width:26px;height:26px;border-right:3px solid #FAD20E;border-bottom:3px solid #FAD20E;border-radius:0 0 10px 0"></div>
-        <div style="position:absolute;inset:18px;opacity:{{ whQrOp }};transition:opacity 200ms">{{ qrW }}</div>
+  <div style="flex:1;background:#1A1A1A;position:relative;display:flex;flex-direction:column;min-height:0">
+    <div style="display:flex;align-items:center;height:56px;padding:0 8px;color:#fff;flex:none">
+      <button aria-label="ปิด" onClick="{{ back }}" style="width:44px;height:44px;border:none;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.x }}</button>
+      <div style="flex:1;text-align:center;font-size:17px;font-weight:500">รับเข้าคลัง</div>
+      <span style="padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.12);font-size:15px;white-space:nowrap">บทบาทคลัง</span>
+    </div>
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px">
+      <div style="position:relative;width:200px;height:200px">
+        <div style="position:absolute;left:0;top:0;width:44px;height:44px;border-left:4px solid #FAD20E;border-top:4px solid #FAD20E;border-radius:16px 0 0 0"></div>
+        <div style="position:absolute;right:0;top:0;width:44px;height:44px;border-right:4px solid #FAD20E;border-top:4px solid #FAD20E;border-radius:0 16px 0 0"></div>
+        <div style="position:absolute;left:0;bottom:0;width:44px;height:44px;border-left:4px solid #FAD20E;border-bottom:4px solid #FAD20E;border-radius:0 0 0 16px"></div>
+        <div style="position:absolute;right:0;bottom:0;width:44px;height:44px;border-right:4px solid #FAD20E;border-bottom:4px solid #FAD20E;border-radius:0 0 16px 0"></div>
+        <div style="position:absolute;inset:32px;opacity:{{ whQrOp }};transition:opacity 200ms">{{ qrW }}</div>
       </div>
-      <div style="color:#FFFFFF;font-size:15px;display:flex;align-items:center;gap:8px">{{ whHintEl }}{{ whHint }}</div>
+      <div style="color:#fff;font-size:16px">วาง QR ที่ติดเครื่องทีละเครื่อง</div>
     </div>
-    <div role="status" style="display:flex;align-items:center;gap:12px;height:64px;padding:0 14px;border-radius:16px;background:{{ whMsg.bg }};color:{{ whMsg.fg }};box-sizing:border-box;overflow:hidden">{{ whMsg.icon }}<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ whMsg.title }}</div><div style="font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ whMsg.sub }}</div></div></div>
+    <div style="flex:none;background:#FFFFFF;border-radius:28px 28px 0 0;padding:20px 24px 34px;display:flex;flex-direction:column;gap:12px">
+      <div role="status" style="display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;border-radius:16px;background:{{ whMsg.bg }};color:{{ whMsg.fg }};box-sizing:border-box;box-shadow:inset 0 0 0 1px rgba(26,26,26,.06)">{{ whMsg.icon }}<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ whMsg.title }}</div><div style="font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ whMsg.sub }}</div></div></div>
+      <div role="tablist" aria-label="รายการเครื่อง" style="display:grid;grid-template-columns:1fr 1fr;background:#F0F0F0;border-radius:999px;padding:3px">
+        <sc-for list="{{ whTabs }}" as="t"><button role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}" style="height:40px;border:none;border-radius:999px;background:{{ t.bg }};font-size:15px;font-weight:{{ t.fw }};cursor:pointer;box-shadow:{{ t.sh }}">{{ t.k }}</button></sc-for>
+      </div>
+      <div style="height:186px;overflow-y:auto;border-radius:16px;background:#F5F5F5;padding:0 12px;box-sizing:border-box">
+        <sc-if value="{{ whShowScan }}">
+          <sc-if value="{{ whEmpty }}"><div style="height:100%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;color:#5C5A55;padding:0 12px">ส่อง QR ที่ติดเครื่อง ระบบเพิ่มเข้ารายการให้</div></sc-if>
+          <sc-for list="{{ whRows }}" as="d">
+            <div style="display:flex;align-items:center;gap:10px;min-height:62px;border-bottom:1px solid {{ d.line }}">
+              <span style="width:28px;height:28px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;flex:none">{{ d.n }}</span>
+              <div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ d.model }}</div><div style="font-size:15px;color:#5C5A55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span style="font-family:'IBM Plex Mono',monospace">IMEI …{{ d.imei4 }}</span> {{ d.who }}</div></div>
+              <button onClick="{{ d.remove }}" aria-label="{{ d.aria }}" style="width:44px;height:44px;border:none;border-radius:50%;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none">{{ ic.x }}</button>
+            </div>
+          </sc-for>
+        </sc-if>
+        <sc-if value="{{ whShowLate }}">
+          <sc-if value="{{ whLate.none }}"><div style="height:100%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;color:#5C5A55;padding:0 12px">เครื่องที่ส่งมาถึงคลังครบแล้ว</div></sc-if>
+          <sc-for list="{{ whLate.rows }}" as="d">
+            <div style="display:flex;flex-direction:column;justify-content:center;min-height:62px;padding:8px 0;box-sizing:border-box;border-bottom:1px solid {{ d.line }}">
+              <div style="font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ d.model }}</div>
+              <div style="font-size:15px;color:#5C5A55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span style="font-family:'IBM Plex Mono',monospace">IMEI …{{ d.imei4 }}</span> {{ d.who }}</div>
+              <div style="font-size:15px;color:#5C5A55">{{ d.when }}</div>
+            </div>
+          </sc-for>
+        </sc-if>
+      </div>
+      <sc-if value="{{ whHas }}"><button onClick="{{ whConfirm }}" style="width:100%;height:56px;border:none;border-radius:999px;background:#FAD20E;font-size:18px;font-weight:500;cursor:pointer;box-shadow:0 10px 24px rgba(200,150,0,.28);transition:transform 100ms" style-active="transform:scale(0.97)">ยืนยันรับเข้าคลัง ({{ whCount }} เครื่อง)</button></sc-if>
+      <sc-if value="{{ whEmpty }}"><button disabled="disabled" style="width:100%;height:56px;border:none;border-radius:999px;background:#EDEDED;color:#5C5A55;font-size:18px;font-weight:500">สแกน QR อย่างน้อย 1 เครื่อง</button></sc-if>
+    </div>
   </div>
-  <div style="flex:1;overflow-y:auto;padding:16px 20px 20px;display:flex;flex-direction:column;gap:8px">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><div style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500">สแกนแล้ว {{ whCount }} เครื่อง</div><div style="font-size:15px;color:#5C5A55;white-space:nowrap">เรียงตามลำดับที่สแกน</div></div>
-    <div style="border-radius:20px;background:#FFFFFF;padding:0 16px;box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05)">
-      <sc-if value="{{ whEmpty }}"><div style="min-height:88px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;color:#5C5A55">ยังไม่มีเครื่อง ส่อง QR ที่ติดเครื่องเพื่อเริ่ม</div></sc-if>
-      <sc-for list="{{ whRows }}" as="d">
-        <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid {{ d.line }}">
-          <span style="width:28px;height:28px;margin-top:2px;border-radius:50%;background:#F5F5F5;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;flex:none">{{ d.n }}</span>
-          <div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:500">{{ d.model }}</div><div style="font-family:'IBM Plex Mono',monospace;font-size:15px;color:#5C5A55">IMEI {{ d.imei }}</div><div style="font-size:15px;color:#5C5A55">{{ d.who }}</div><div style="font-size:15px;color:#5C5A55">{{ d.when }}</div></div>
-          <button onClick="{{ d.remove }}" aria-label="{{ d.aria }}" style="width:44px;height:44px;margin:-4px -10px 0 0;border:none;border-radius:50%;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none">{{ ic.x }}</button>
+</sc-if>
+
+<sc-if value="{{ is.hist }}">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px;padding:0 20px;flex:none"><h1 style="margin:0;font-size:26px;font-weight:500;font-family:Kanit,sans-serif">ประวัติรายการ</h1><div style="font-size:15px;color:#5C5A55">{{ hl.n }} รายการ</div></div>
+  <div style="flex:1;overflow-y:auto;padding:4px 20px 16px;display:flex;flex-direction:column;gap:12px">
+    <div class="yb-field" style="display:flex;align-items:center;gap:10px">{{ ic.search }}<input value="{{ hl.q }}" onInput="{{ hl.set }}" placeholder="ค้นหา IMEI เลข BUY หรือรุ่น" aria-label="ค้นหา IMEI เลข BUY หรือรุ่น"></div>
+    <div role="tablist" aria-label="ช่วงเวลา" style="flex:none;display:grid;grid-template-columns:repeat(5,auto);background:#EBEBEB;border-radius:999px;padding:3px"><sc-for list="{{ hl.periods }}" as="p"><button role="tab" aria-selected="{{ p.on }}" onClick="{{ p.pick }}" style="height:40px;border:none;border-radius:999px;background:{{ p.bg }};font-size:15px;font-weight:{{ p.fw }};box-shadow:{{ p.sh }};cursor:pointer">{{ p.k }}</button></sc-for></div>
+    <div role="group" aria-label="กรองตามสถานะ" style="flex:none;display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px">
+      <sc-for list="{{ hl.chips }}" as="c"><button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="height:40px;padding:0 14px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;white-space:nowrap;cursor:pointer;flex:none">{{ c.k }}</button></sc-for>
+    </div>
+    <sc-if value="{{ hl.none }}"><div style="min-height:120px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;color:#5C5A55">ไม่พบรายการที่ตรงกับที่ค้นหา</div></sc-if>
+    <sc-for list="{{ hl.days }}" as="g">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><div style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500">{{ g.k }}</div><div style="font-size:15px;color:#5C5A55">{{ g.n }}</div></div>
+        <div style="border-radius:20px;background:#FFFFFF;padding:0 16px;box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05)">
+          <sc-for list="{{ g.rows }}" as="r">
+            <button onClick="{{ r.open }}" aria-label="{{ r.aria }}" style="width:100%;display:flex;align-items:center;gap:10px;padding:12px 0;border:none;border-bottom:1px solid {{ r.line }};background:transparent;text-align:left;cursor:pointer">
+              <div style="flex:1;min-width:0">
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px"><span style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500;min-width:0">{{ r.model }}</span><span style="padding:2px 10px;border-radius:999px;font-size:15px;background:{{ r.bg }};color:{{ r.fg }};white-space:nowrap;flex:none">{{ r.st }}</span></div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:15px;color:#5C5A55;white-space:nowrap">{{ r.ref }}</div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:15px;color:#5C5A55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.idL }} {{ r.imei }}</div>
+                <div style="font-size:15px;color:#5C5A55">{{ r.note }}</div>
+              </div>
+              <span style="color:#8A8A8A;display:flex;flex:none">{{ ic.chev }}</span>
+            </button>
+          </sc-for>
         </div>
-      </sc-for>
-    </div>
-  </div>
-  <div style="padding:12px 24px 34px;flex:none">
-    <sc-if value="{{ whHas }}"><button onClick="{{ whConfirm }}" style="width:100%;height:56px;border:none;border-radius:999px;background:#FAD20E;font-size:18px;font-weight:500;cursor:pointer;box-shadow:0 10px 24px rgba(200,150,0,.28);transition:transform 100ms" style-active="transform:scale(0.97)">ยืนยันรับเข้าคลัง ({{ whCount }} เครื่อง)</button></sc-if>
-    <sc-if value="{{ whEmpty }}"><button disabled="disabled" style="width:100%;height:56px;border:none;border-radius:999px;background:#EDEDED;color:#5C5A55;font-size:18px;font-weight:500">สแกน QR อย่างน้อย 1 เครื่อง</button></sc-if>
+      </div>
+    </sc-for>
   </div>
 </sc-if>
 
@@ -922,7 +1004,7 @@ select.yb-field{appearance:none;-webkit-appearance:none}
       <div style="border-radius:20px;background:#FFFFFF;padding:0 16px;box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05)">
         <sc-for list="{{ hj.devs }}" as="d">
           <button onClick="{{ d.open }}" aria-label="{{ d.aria }}" style="width:100%;display:flex;align-items:center;gap:12px;min-height:72px;padding:12px 0;border:none;border-bottom:1px solid {{ d.line }};background:transparent;text-align:left;cursor:pointer">
-            <span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-size:15px;font-weight:500">{{ d.model }}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:15px;color:#5C5A55;white-space:nowrap">IMEI {{ d.imei }}</span></span>
+            <span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-size:15px;font-weight:500">{{ d.model }}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:15px;color:#5C5A55;white-space:nowrap">{{ d.idL }} {{ d.imei }}</span></span>
             <span style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500;white-space:nowrap;flex:none">{{ d.price }}</span>
             <span style="color:#8A8A8A;display:flex;flex:none">{{ ic.chev }}</span>
           </button>
@@ -939,8 +1021,8 @@ select.yb-field{appearance:none;-webkit-appearance:none}
           <sc-if value="{{ hj.hasTo }}">
             <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #F0F0F0">{{ hj.toMark }}<div style="flex:1;min-width:0;font-size:15px;line-height:1.5"><div style="font-weight:500">{{ hj.toLine1 }}</div><div style="font-family:'IBM Plex Mono',monospace;color:#444">{{ hj.toLine2 }}</div><div>{{ hj.toLine3 }}</div></div></div>
           </sc-if>
-          <sc-if value="{{ hj.hasSlip }}"><button onClick="{{ hj.openSlip }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border:none;background:transparent;font-size:15px;font-weight:500;text-align:left;cursor:pointer;padding:0"><span style="text-decoration:underline;text-underline-offset:3px">หลักฐานการจ่ายเงิน</span><span style="color:#8A8A8A;display:flex">{{ ic.chev }}</span></button></sc-if>
-          <sc-if value="{{ hj.isCash }}"><button onClick="{{ hj.openCash }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border:none;background:transparent;font-size:15px;font-weight:500;text-align:left;cursor:pointer;padding:0"><span style="text-decoration:underline;text-underline-offset:3px">หลักฐานการจ่ายเงิน</span><span style="color:#8A8A8A;display:flex">{{ ic.chev }}</span></button></sc-if>
+          <sc-if value="{{ hj.hasSlip }}"><button onClick="{{ hj.openSlip }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border:none;background:transparent;font-size:15px;font-weight:500;text-align:left;cursor:pointer;padding:0"><span style="text-decoration:underline;text-underline-offset:3px">{{ hj.slipLbl }}</span><span style="color:#8A8A8A;display:flex">{{ ic.chev }}</span></button></sc-if>
+          <sc-if value="{{ hj.isCash }}"><button onClick="{{ hj.openCash }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border:none;background:transparent;font-size:15px;font-weight:500;text-align:left;cursor:pointer;padding:0"><span style="text-decoration:underline;text-underline-offset:3px">รูปส่งมอบเงินสด</span><span style="color:#8A8A8A;display:flex">{{ ic.chev }}</span></button></sc-if>
           <sc-if value="{{ hj.slipNote }}"><div style="min-height:52px;display:flex;align-items:center;font-size:15px;color:#5C5A55">{{ hj.slipNote }}</div></sc-if>
         </div>
       </div>
@@ -951,6 +1033,118 @@ select.yb-field{appearance:none;-webkit-appearance:none}
         <sc-for list="{{ hj.info }}" as="d"><div style="display:flex;justify-content:space-between;gap:12px;min-height:52px;align-items:center;border-bottom:1px solid {{ d.line }};font-size:15px"><span style="color:#5C5A55;flex:none">{{ d.k }}</span><span style="text-align:right;font-family:{{ d.ff }}">{{ d.v }}</span></div></sc-for>
       </div>
     </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ is.m01 }}">
+  <div style="display:flex;align-items:center;height:56px;padding:0 8px;gap:4px;flex:none">
+    <button aria-label="ย้อนกลับ" onClick="{{ back }}" style="width:44px;height:44px;border:none;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05);display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.back }}</button>
+    <div style="font-size:17px;font-weight:500">สร้างใบงานกรอกเอง</div>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding:8px 20px 24px;display:flex;flex-direction:column;gap:14px">
+    <h1 style="margin:0;font-size:26px;font-weight:500;font-family:Kanit,sans-serif">อุปกรณ์ประเภทไหน</h1>
+    <div style="font-size:15px;color:#5C5A55;line-height:1.5">สำหรับเครื่องที่ลงแอปลูกค้าไม่ได้ พนักงานกรอกรุ่น Serial และตรวจสภาพเอง</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <sc-for list="{{ mxTypes }}" as="t">
+        <button onClick="{{ t.pick }}" style="display:flex;align-items:center;gap:14px;min-height:72px;padding:12px 16px;border-radius:20px;background:#FFFFFF;text-align:left;cursor:pointer;border:1.5px solid {{ t.bd }};box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05)">
+          <span style="width:44px;height:44px;border-radius:12px;background:#F5F5F5;display:flex;align-items:center;justify-content:center;flex:none">{{ t.icon }}</span>
+          <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:17px;font-weight:500">{{ t.name }}</span><span style="font-size:15px;color:#5C5A55;line-height:1.35">{{ t.sub }}</span></span>
+          <span style="display:flex">{{ ic.chev }}</span>
+        </button>
+      </sc-for>
+    </div>
+    <div style="font-size:15px;color:#5C5A55">ประเภท รุ่น และหัวข้อตรวจตั้งค่าในหลังบ้าน</div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ is.m02 }}">
+  <div style="display:flex;align-items:center;height:56px;padding:0 16px 0 8px;gap:4px;flex:none">
+    <button aria-label="ย้อนกลับ" onClick="{{ back }}" style="width:44px;height:44px;border:none;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05);display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.back }}</button>
+    <div style="flex:1;font-size:17px;font-weight:500">ข้อมูลเครื่อง</div>
+    <span style="padding:0 10px;border-radius:999px;background:#FEF8CC;font-size:15px;font-weight:500;line-height:26px">{{ mxTypeName }}</span>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding:8px 20px 20px;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500">รุ่น</div>
+      <sc-if value="{{ mxHasModels }}"><div role="radiogroup" aria-label="รุ่น" style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ mxModels }}" as="c"><button role="radio" aria-checked="{{ c.on }}" onClick="{{ c.pick }}" style="min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;cursor:pointer">{{ c.name }}</button></sc-for></div></sc-if>
+      <sc-if value="{{ mxTyping }}"><input class="yb-field" value="{{ mx.own }}" onInput="{{ setMxOwn }}" placeholder="{{ mxOwnPh }}" aria-label="พิมพ์รุ่นเอง"><span style="font-size:15px;color:#5C5A55">หลังบ้านเห็นป้าย “รุ่นที่พิมพ์เอง”</span></sc-if>
+    </div>
+    <sc-if value="{{ mxHasSizes }}">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500">ขนาดหน้าปัด</div>
+        <div role="radiogroup" aria-label="ขนาดหน้าปัด" style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ mxSizes }}" as="c"><button role="radio" aria-checked="{{ c.on }}" onClick="{{ c.pick }}" style="min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;cursor:pointer">{{ c.name }}</button></sc-for></div>
+      </div>
+    </sc-if>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><div style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500">Serial Number</div><div style="font-size:15px;color:#5C5A55">ต้องใส่</div></div>
+      <div style="padding:14px 16px;border-radius:20px;background:#FFFFFF;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05)">
+        <input class="yb-field mono {{ mxSnCls }}" value="{{ mx.sn }}" onInput="{{ setMxSn }}" autocapitalize="characters" spellcheck="false" placeholder="อยู่บนกล่องหรือตัวเครื่อง" aria-label="Serial Number">
+        <span style="font-size:15px;color:{{ mxSnHintFg }}">{{ mxSnHint }}</span>
+        <button onClick="{{ scanMxSn }}" style="height:48px;border:1.5px solid #1A1A1A;border-radius:999px;background:#FFFFFF;font-size:16px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px">{{ ic.scan }}สแกนบาร์โค้ดบนกล่อง</button>
+        <span style="font-size:15px;border-top:1px solid #F5F5F5;padding-top:10px">รูปป้ายเลข Serial</span>
+        <sc-if value="{{ mxNoSnPhoto }}"><button onClick="{{ takeMxSnPhoto }}" style="height:112px;border:1.5px dashed #8A8A8A;border-radius:16px;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:500;cursor:pointer">{{ ic.camera }}ถ่ายรูปป้ายเลข Serial<span style="font-weight:400;color:#5C5A55">หลังบ้านใช้เทียบกับเลขที่พิมพ์</span></button></sc-if>
+        <sc-if value="{{ mx.snPhoto }}"><div style="display:flex;align-items:center;gap:12px"><div style="width:72px;height:72px;border-radius:12px;background:#D9D9D9;display:flex;align-items:center;justify-content:center;flex:none">{{ ic.image }}</div><div style="flex:1;min-width:0;font-size:15px">ถ่ายแล้ว<div style="color:#5C5A55">IMG_2087.jpg</div></div><button onClick="{{ takeMxSnPhoto }}" style="min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #D9D9D9;background:#FFFFFF;font-size:15px;cursor:pointer">ถ่ายใหม่</button></div></sc-if>
+      </div>
+    </div>
+    <sc-if value="{{ mxHasImei }}">
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:15px">IMEI <span style="color:#5C5A55">ไม่บังคับ ใส่เฉพาะรุ่นที่มีซิม (Cellular)</span>
+        <input class="yb-field mono {{ mxImeiCls }}" inputmode="numeric" maxlength="15" value="{{ mx.imei }}" onInput="{{ setMxImei }}" placeholder="15 หลัก">
+      </label>
+    </sc-if>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:15px">สี <span style="color:#5C5A55">ไม่บังคับ</span><input class="yb-field" value="{{ f.color }}" onInput="{{ setMxColor }}" placeholder="เช่น ขาว หรือ Midnight" aria-label="สี"></label>
+  </div>
+  <div style="padding:12px 24px 34px;flex:none">
+    <sc-if value="{{ mxIdOk }}"><button onClick="{{ toS07Manual }}" style="width:100%;height:56px;border:none;border-radius:999px;background:#FAD20E;font-size:18px;font-weight:500;cursor:pointer;box-shadow:0 10px 24px rgba(200,150,0,.28);transition:transform 100ms" style-active="transform:scale(0.97)">ถัดไป</button></sc-if>
+    <sc-if value="{{ mxIdNotOk }}"><button disabled="disabled" style="width:100%;height:56px;border:none;border-radius:999px;background:#EDEDED;color:#5C5A55;font-size:18px;font-weight:500">{{ mxIdBlock }}</button></sc-if>
+  </div>
+</sc-if>
+
+<sc-if value="{{ is.m03 }}">
+  <div style="flex:1;overflow-y:auto;padding:16px 20px 20px;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;gap:10px;padding:12px 14px;border-radius:16px;background:#FEF8CC;font-size:15px;line-height:1.5">{{ ic.info }}<span>ใบงานกรอกเอง ไม่มีผลตรวจจากแอป หลังบ้านตั้งราคาจากรูปและผลตรวจในหน้านี้</span></div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500">สภาพภายนอก</div>
+      <div role="radiogroup" aria-label="สภาพภายนอก" style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ mxConds }}" as="c"><button role="radio" aria-checked="{{ c.on }}" onClick="{{ c.pick }}" style="min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;cursor:pointer">{{ c.name }}</button></sc-for></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><div style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500">รูปตัวเครื่อง</div><div style="font-size:15px;color:{{ mxShotFg }};white-space:nowrap">{{ mxShotCount }}</div></div>
+      <div style="font-size:15px;color:#5C5A55">ไม่บังคับจำนวน ถ่ายเพิ่มหรือแนบวิดีโอได้</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <sc-for list="{{ mxShots }}" as="p"><button onClick="{{ p.tap }}" aria-label="{{ p.aria }}" style="height:88px;border-radius:16px;border:{{ p.bd }};background:{{ p.bg }};color:{{ p.fg }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:15px;cursor:pointer">{{ p.icon }}{{ p.name }}</button></sc-for>
+      </div>
+      <button onClick="{{ mxMoreShot }}" style="height:48px;border:1.5px dashed #8A8A8A;border-radius:16px;background:transparent;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px">{{ ic.plus }}เพิ่มรูปหรือวิดีโอ</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><div style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500">รายการตรวจ</div><div style="font-size:15px;color:#5C5A55;white-space:nowrap">ตัวอย่าง รอรายการจริง</div></div>
+      <div style="border-radius:20px;background:#FFFFFF;padding:4px 16px;box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05)">
+        <sc-for list="{{ mxChecks }}" as="c">
+          <div style="display:flex;flex-direction:column;gap:8px;padding:8px 0;border-bottom:1px solid {{ c.line }}">
+            <div style="display:flex;align-items:center;gap:10px;min-height:44px">
+              <div style="flex:1;min-width:0;font-size:15px;line-height:1.3">{{ c.name }}<div style="font-size:15px;color:#5C5A55">{{ c.sub }}</div></div>
+              <div role="radiogroup" aria-label="{{ c.name }}" style="display:flex;background:#F5F5F5;border-radius:999px;padding:3px;flex:none">
+                <button role="radio" aria-checked="{{ c.aOn }}" onClick="{{ c.setA }}" style="min-width:64px;height:44px;border:none;border-radius:999px;background:{{ c.aBg }};color:{{ c.aFg }};font-size:15px;cursor:pointer">{{ c.a }}</button>
+                <button role="radio" aria-checked="{{ c.bOn }}" onClick="{{ c.setB }}" style="min-width:64px;height:44px;border:none;border-radius:999px;background:{{ c.bBg }};color:{{ c.bFg }};font-size:15px;cursor:pointer">{{ c.b }}</button>
+              </div>
+            </div>
+            <sc-if value="{{ c.showStop }}"><div role="alert" style="display:flex;gap:10px;padding:10px 12px;border-radius:12px;background:#FDECEC;color:#B3261E;font-size:15px;line-height:1.45">{{ ic.info }}<span>รับซื้อไม่ได้ ให้ลูกค้าออกจากบัญชีก่อน</span></div></sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500">กล่องและของที่ได้</div>
+      <div style="padding:14px 16px;border-radius:20px;background:#FFFFFF;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05)">
+        <div role="radiogroup" aria-label="กล่อง" style="display:flex;background:#F5F5F5;border-radius:999px;padding:3px"><sc-for list="{{ mxBoxOpts }}" as="b"><button role="radio" aria-checked="{{ b.on }}" onClick="{{ b.pick }}" style="flex:1;height:44px;border:none;border-radius:999px;background:{{ b.bg }};color:{{ b.fg }};font-size:15px;cursor:pointer">{{ b.name }}</button></sc-for></div>
+        <span style="font-size:15px;border-top:1px solid #F5F5F5;padding-top:10px">ของที่ได้ <span style="color:#5C5A55">เลือกได้หลายข้อ</span></span>
+        <div role="group" aria-label="ของที่ได้" style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ mxAccs }}" as="c"><button role="checkbox" aria-checked="{{ c.on }}" onClick="{{ c.toggle }}" style="min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;cursor:pointer">{{ c.name }}</button></sc-for></div>
+      </div>
+    </div>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:15px"><span style="font-family:Kanit,sans-serif;font-size:18px;font-weight:500">หมายเหตุ</span><textarea class="yb-field" value="{{ mx.note }}" onInput="{{ setMxNote }}" rows="2" placeholder="อธิบายข้อที่มีปัญหา เช่น หูขวาเสียงเบา"></textarea></label>
+  </div>
+  <div style="padding:12px 24px 34px;flex:none">
+    <sc-if value="{{ mxCanSend }}"><button onClick="{{ toS08a }}" style="width:100%;height:56px;border:none;border-radius:999px;background:#FAD20E;font-size:18px;font-weight:500;cursor:pointer;box-shadow:0 10px 24px rgba(200,150,0,.28);transition:transform 100ms" style-active="transform:scale(0.97)">ส่งให้หลังบ้านตั้งราคา</button></sc-if>
+    <sc-if value="{{ mxCannot }}"><button disabled="disabled" style="width:100%;height:56px;border:none;border-radius:999px;background:#EDEDED;color:#5C5A55;font-size:18px;font-weight:500">{{ mxBlock }}</button></sc-if>
+    <sc-if value="{{ mxStop }}"><button onClick="{{ askNotSellICloud }}" style="width:100%;height:56px;border:none;border-radius:999px;background:#1A1A1A;color:#fff;font-size:18px;font-weight:500;cursor:pointer">ลูกค้าไม่ขาย</button></sc-if>
   </div>
 </sc-if>
 
@@ -972,15 +1166,22 @@ select.yb-field{appearance:none;-webkit-appearance:none}
   <div onClick="{{ closeSheet }}" style="position:absolute;inset:0;z-index:6;background:rgba(0,0,0,.45);opacity:{{ sheetOp }};pointer-events:{{ sheetPe }};transition:opacity 280ms"></div>
   <div role="dialog" aria-modal="true" aria-label="{{ sheetLabel }}" style="height:{{ sheetH }};position:absolute;left:0;right:0;bottom:0;z-index:7;background:#FFFFFF;border-radius:24px 28px 0 0;padding:8px 24px 34px;max-height:calc(100% - 56px);overflow-y:auto;box-sizing:border-box;transform:{{ sheetTf }};transition:transform 280ms cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:12px">
     <button aria-label="ปิด" onClick="{{ closeSheet }}" style="align-self:center;width:64px;height:44px;margin:-8px 0 -8px;flex:none;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer"><span style="width:44px;height:5px;border-radius:3px;background:#D4D4D4"></span></button>
-    <sc-if value="{{ sheet.isCal }}">
-      <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:22px;font-weight:500;font-family:Kanit,sans-serif">ลูกค้าส่งกล่องภายใน</div><div style="font-size:15px;color:#5C5A55">เลือกวันที่ ตั้งแต่วันนี้เป็นต้นไป</div></div>
-      <div style="display:flex;gap:8px;flex:none">
-        <sc-for list="{{ calQuick }}" as="q"><button onClick="{{ q.pick }}" style="flex:1;height:44px;border-radius:999px;border:1.5px solid {{ q.bd }};background:{{ q.bg }};color:{{ q.fg }};font-size:15px;cursor:pointer">{{ q.name }}</button></sc-for>
+    <sc-if value="{{ sheet.isStart }}">
+      <div style="font-size:22px;font-weight:500;font-family:Kanit,sans-serif">เริ่มรับซื้อ</div>
+      <div style="display:flex;flex-direction:column;gap:8px;flex:none">
+        <button onClick="{{ startScan }}" style="display:flex;align-items:center;gap:14px;min-height:72px;padding:12px 16px;border-radius:20px;background:#FFFFFF;text-align:left;cursor:pointer;border:1.5px solid #1A1A1A"><span style="width:44px;height:44px;border-radius:12px;background:#FAD20E;display:flex;align-items:center;justify-content:center;flex:none">{{ ic.qr }}</span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:17px;font-weight:500">สแกน QR มือถือ</span><span style="font-size:15px;color:#5C5A55">ลูกค้าเช็กเครื่องผ่านแอปแล้ว</span></span></button>
+        <button onClick="{{ startManual }}" style="display:flex;align-items:center;gap:14px;min-height:72px;padding:12px 16px;border-radius:20px;background:#FFFFFF;text-align:left;cursor:pointer;border:1.5px solid #D9D9D9"><span style="width:44px;height:44px;border-radius:12px;background:#F5F5F5;display:flex;align-items:center;justify-content:center;flex:none">{{ ic.doc }}</span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:17px;font-weight:500">สร้างใบงานกรอกเอง</span><span style="font-size:15px;color:#5C5A55;line-height:1.35">หูฟัง นาฬิกา ปากกา และเครื่องที่ลงแอปไม่ได้</span></span></button>
       </div>
+    </sc-if>
+    <sc-if value="{{ sheet.isCal }}">
+      <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:22px;font-weight:500;font-family:Kanit,sans-serif">{{ calHead }}</div><div style="font-size:15px;color:#5C5A55">{{ calSub }}</div></div>
+      <sc-if value="{{ calHasQuick }}"><div style="display:flex;gap:8px;flex:none">
+        <sc-for list="{{ calQuick }}" as="q"><button onClick="{{ q.pick }}" style="flex:1;height:44px;border-radius:999px;border:1.5px solid {{ q.bd }};background:{{ q.bg }};color:{{ q.fg }};font-size:15px;cursor:pointer">{{ q.name }}</button></sc-for>
+      </div></sc-if>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none">
         <button onClick="{{ calPrev }}" aria-label="เดือนก่อน" style="width:44px;height:44px;border:none;border-radius:50%;background:#F5F5F5;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:{{ calPrevOp }}">{{ ic.back }}</button>
         <div aria-live="polite" style="font-size:17px;font-weight:500">{{ calTitle }}</div>
-        <button onClick="{{ calNext }}" aria-label="เดือนถัดไป" style="width:44px;height:44px;border:none;border-radius:50%;background:#F5F5F5;display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.chev }}</button>
+        <button onClick="{{ calNext }}" aria-label="เดือนถัดไป" style="opacity:{{ calNextOp }};width:44px;height:44px;border:none;border-radius:50%;background:#F5F5F5;display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.chev }}</button>
       </div>
       <div style="display:grid;grid-template-columns:repeat(7,1fr);row-gap:2px;flex:none" role="grid" aria-label="{{ calTitle }}">
         <sc-for list="{{ calDow }}" as="w"><div style="height:28px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#5C5A55">{{ w.n }}</div></sc-for>
@@ -990,7 +1191,7 @@ select.yb-field{appearance:none;-webkit-appearance:none}
           </div>
         </sc-for>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:0 4px;border-top:1px solid #F0F0F0;font-size:15px;flex:none"><span style="color:#5C5A55">ครบกำหนด</span><span style="display:flex;gap:8px"><span style="font-weight:500">{{ calPickDate }}</span><span style="color:#5C5A55">{{ calPickIn }}</span></span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:0 4px;border-top:1px solid #F0F0F0;font-size:15px;flex:none"><span style="color:#5C5A55">{{ calFootK }}</span><span style="display:flex;gap:8px"><span style="font-weight:500">{{ calPickDate }}</span><span style="color:#5C5A55">{{ calPickIn }}</span></span></div>
       <div style="display:flex;gap:8px;flex:none">
         <button onClick="{{ closeSheet }}" style="flex:1;height:56px;border:1.5px solid #1A1A1A;border-radius:999px;background:#FFFFFF;font-size:18px;font-weight:500;cursor:pointer">ยกเลิก</button>
         <button onClick="{{ calOk }}" style="flex:1.4;height:56px;border:none;border-radius:999px;background:#FAD20E;font-size:18px;font-weight:500;cursor:pointer">เลือกวันที่</button>
@@ -1007,7 +1208,7 @@ select.yb-field{appearance:none;-webkit-appearance:none}
     <sc-if value="{{ sheet.isNotSell }}">
       <div id="nsTitle" style="font-size:22px;font-weight:500;font-family:Kanit,sans-serif">{{ nsTitle }}</div>
       <div style="font-size:15px;color:#5C5A55;line-height:1.5">{{ nsSub }}</div>
-      <div role="radiogroup" aria-label="เหตุผลที่ลูกค้าไม่ขาย" style="display:flex;flex-direction:column;gap:6px">
+      <div role="radiogroup" aria-label="{{ nsAria }}" style="display:flex;flex-direction:column;gap:6px">
         <sc-for list="{{ reasons }}" as="r">
           <button role="radio" aria-checked="{{ r.on }}" onClick="{{ r.pick }}" style="display:flex;align-items:center;gap:12px;min-height:48px;padding:0 14px;border-radius:16px;border:1.5px solid {{ r.bd }};background:#FFFFFF;font-size:15px;text-align:left;cursor:pointer">
             <span style="width:22px;height:22px;border-radius:50%;border:2px solid #1A1A1A;display:flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box"><span style="width:10px;height:10px;border-radius:50%;background:{{ r.dot }}"></span></span>{{ r.name }}
@@ -1018,8 +1219,26 @@ select.yb-field{appearance:none;-webkit-appearance:none}
         <textarea class="yb-field {{ nsCls }}" value="{{ f.nsNote }}" onInput="{{ setNsNote }}" rows="2" placeholder="{{ nsNotePh }}"></textarea>
       </label>
       <button onClick="{{ closeSheet }}" style="height:48px;flex:none;border:none;background:transparent;font-size:16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer">กลับไปก่อน</button>
-      <sc-if value="{{ nsOk }}"><button onClick="{{ confirmNotSell }}" style="width:100%;height:56px;flex:none;border:none;border-radius:999px;background:#1A1A1A;color:#fff;font-size:18px;font-weight:500;cursor:pointer">ยืนยันลูกค้าไม่ขาย</button></sc-if>
+      <sc-if value="{{ nsOk }}"><button onClick="{{ confirmNotSell }}" style="width:100%;height:56px;flex:none;border:none;border-radius:999px;background:#1A1A1A;color:#fff;font-size:18px;font-weight:500;cursor:pointer">{{ nsGo }}</button></sc-if>
       <sc-if value="{{ nsNotOk }}"><button disabled="disabled" style="width:100%;height:56px;flex:none;border:none;border-radius:999px;background:#EDEDED;color:#5C5A55;font-size:18px;font-weight:500">{{ nsBlock }}</button></sc-if>
+    </sc-if>
+    <sc-if value="{{ sheet.isColor }}">
+      <div style="font-size:22px;font-weight:500;font-family:Kanit,sans-serif">เครื่องนี้สีอะไร</div>
+      <div style="font-size:15px;color:#5C5A55;line-height:1.5">พลิกดูฝาหลัง {{ cs.model }} แล้วแตะสีที่ตรงกัน รุ่นนี้มี {{ cs.n }} สี</div>
+      <div role="radiogroup" aria-label="สีเครื่อง" style="display:grid;grid-template-columns:repeat({{ cs.cols }},1fr);gap:8px;flex:none">
+        <sc-for list="{{ cs.opts }}" as="t">
+          <button role="radio" aria-checked="{{ t.on }}" onClick="{{ t.pick }}" style="position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px 10px;border-radius:16px;border:2px solid {{ t.bd }};background:{{ t.bg }};cursor:pointer;min-height:{{ cs.cardH }}">
+            <span aria-hidden="true" style="width:{{ cs.phW }};height:{{ cs.phW }};border-radius:50%;background:{{ t.sw }};box-shadow:inset 0 0 0 1px rgba(26,26,26,.16)"></span>
+            <span style="font-size:{{ cs.fs }};line-height:1.25;text-align:center">{{ t.name }}</span>
+            <sc-if value="{{ t.on }}"><span aria-hidden="true" style="position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:#1A1A1A;display:flex;align-items:center;justify-content:center">{{ t.ck }}</span></sc-if>
+          </button>
+        </sc-for>
+      </div>
+      <sc-if value="{{ cs.other }}"><label style="display:flex;flex-direction:column;gap:6px;font-size:15px;flex:none">ชื่อสีที่เห็น<input class="yb-field" value="{{ cs.otherVal }}" onInput="{{ cs.setOther }}" placeholder="เช่น ม่วงอ่อน หรือ Bora Purple" aria-label="ชื่อสีอื่น"></label></sc-if>
+      <div style="position:sticky;bottom:-34px;z-index:2;margin:0 -24px -34px;padding:12px 24px 34px;background:#FFFFFF;border-top:1px solid #F0F0F0;flex:none">
+        <sc-if value="{{ cs.ok }}"><button onClick="{{ cs.save }}" style="width:100%;height:56px;border:none;border-radius:999px;background:#1A1A1A;color:#fff;font-size:18px;font-weight:500;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 16px">ใช้สี {{ cs.pickName }}</button></sc-if>
+        <sc-if value="{{ cs.notOk }}"><button disabled="disabled" style="width:100%;height:56px;border:none;border-radius:999px;background:#EDEDED;color:#5C5A55;font-size:18px;font-weight:500">{{ cs.block }}</button></sc-if>
+      </div>
     </sc-if>
     <sc-if value="{{ sheet.isDev }}">
       <div style="position:sticky;top:-8px;z-index:2;margin:-8px -24px 0;padding:12px 12px 8px 24px;background:#FFFFFF;display:flex;align-items:center;gap:8px;flex:none;border-bottom:1px solid {{ dd.hdLine }}">
@@ -1027,10 +1246,10 @@ select.yb-field{appearance:none;-webkit-appearance:none}
         <button onClick="{{ closeSheet }}" aria-label="ปิดผลตรวจ" style="width:44px;height:44px;border:none;border-radius:50%;background:#F5F5F5;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none">{{ ic.x }}</button>
       </div>
       <div style="padding:16px 16px 14px;border-radius:24px;background:#FFFFFF;border:1px solid rgba(26,26,26,.06);box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05);display:flex;flex-direction:column;align-items:center;gap:4px;flex:none">
-        <div style="align-self:stretch"><div style="font-family:Kanit,sans-serif;font-size:22px;font-weight:500;line-height:1.2">{{ dd.model }}</div><div style="font-family:'IBM Plex Mono',monospace;font-size:15px;color:#5C5A55">IMEI {{ dd.imei }}</div></div>
+        <div style="align-self:stretch"><div style="font-family:Kanit,sans-serif;font-size:22px;font-weight:500;line-height:1.2">{{ dd.model }}</div><div style="font-family:'IBM Plex Mono',monospace;font-size:15px;color:#5C5A55">{{ dd.idL }} {{ dd.imei }}</div></div>
         <div style="position:relative;width:240px;height:136px;margin-top:8px">
           {{ dd.gauge }}
-          <div style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center"><div style="font-size:15px;color:#5C5A55">ผ่าน</div><div style="font-family:Kanit,sans-serif;font-size:44px;font-weight:500;line-height:1">21</div><div style="font-size:15px;color:#5C5A55">จาก 23</div></div>
+          <div style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center"><div style="font-size:15px;color:#5C5A55">ผ่าน</div><div style="font-family:Kanit,sans-serif;font-size:44px;font-weight:500;line-height:1">22</div><div style="font-size:15px;color:#5C5A55">จาก 24</div></div>
         </div>
         <div style="display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px 14px;border-radius:999px;background:#F5F5F5;font-size:15px;color:#444444">{{ ic.info }}<span>{{ dd.note }}</span></div>
       </div>
@@ -1087,7 +1306,7 @@ select.yb-field{appearance:none;-webkit-appearance:none}
                   <div style="width:104px;height:104px;flex:none">{{ p.qr }}</div>
                   <div style="min-width:0;display:flex;flex-direction:column;gap:2px;font-size:15px;line-height:1.3">
                     <span style="font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.model }}</span>
-                    <span style="color:#5C5A55">IMEI</span>
+                    <span style="color:#5C5A55">{{ p.idL }}</span>
                     <span style="font-family:'IBM Plex Mono',monospace;font-weight:500">{{ p.imei }}</span>
                   </div>
                 </div>
@@ -1121,6 +1340,10 @@ select.yb-field{appearance:none;-webkit-appearance:none}
         <button onClick="{{ closeViewer }}" aria-label="ปิดภาพเต็ม" style="width:44px;height:44px;border:none;border-radius:50%;background:rgba(255,255,255,.14);color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.x }}</button>
       </div>
       <div onClick="{{ closeViewer }}" style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:12px 24px">
+        <sc-if value="{{ vw.isCams }}"><div style="width:100%;max-width:342px;display:grid;grid-template-columns:1fr 1fr;gap:8px"><div role="img" aria-label="ภาพจากกล้องหลังหลัก" style="height:150px;border-radius:14px;background:linear-gradient(160deg,#C9CFC4,#8E968A);display:flex;align-items:flex-end;padding:8px;color:#fff;font-size:14px">หลังหลัก</div><div role="img" aria-label="ภาพจากกล้องหลังมุมกว้าง" style="height:150px;border-radius:14px;background:linear-gradient(160deg,#D8CFC2,#9C9080);display:flex;align-items:flex-end;padding:8px;color:#fff;font-size:14px">หลังมุมกว้าง</div><div role="img" aria-label="ภาพจากกล้องหน้า" style="height:150px;border-radius:14px;background:linear-gradient(160deg,#B9C3CC,#7C8892);display:flex;align-items:flex-end;padding:8px;color:#fff;font-size:14px">หน้า</div></div></sc-if>
+        <sc-if value="{{ vw.isFlash }}"><div style="width:100%;max-width:342px;display:grid;grid-template-columns:1fr 1fr;gap:8px"><div role="img" aria-label="กล้องหลังตอนไฟปิด" style="height:200px;border-radius:14px;background:linear-gradient(#2B2A27,#1C1B19);display:flex;align-items:flex-end;padding:8px;color:#fff;font-size:14px">ไฟปิด</div><div role="img" aria-label="กล้องหลังตอนไฟเปิด" style="height:200px;border-radius:14px;background:radial-gradient(circle at 50% 45%,#FFFDF0 0,#F7E9A8 32%,#6E6A5E 80%);display:flex;align-items:flex-end;padding:8px;color:#1A1A1A;font-size:14px">ไฟเปิด</div></div></sc-if>
+        <sc-if value="{{ vw.isTouch }}"><div role="img" aria-label="แผนที่จุดที่แตะติด ครบทุกช่อง" style="width:200px;height:400px;border-radius:20px;background:#FFFFFF;padding:8px;box-sizing:border-box;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(16,1fr);gap:2px"><sc-for list="{{ vw.cells }}" as="c"><span style="border-radius:2px;background:#7BC48F"></span></sc-for></div></sc-if>
+        <sc-if value="{{ vw.isGraph }}"><div style="width:100%;max-width:342px;padding:16px;border-radius:16px;background:#FFFFFF;box-sizing:border-box;display:flex;flex-direction:column;gap:10px"><div style="font-size:15px;color:#1A1A1A">{{ vw.graph.t }}</div><div role="img" aria-label="{{ vw.graph.t }}" style="height:96px;display:flex;align-items:flex-end;gap:4px;border-bottom:1px solid #D9D9D9"><sc-for list="{{ vw.graph.bars }}" as="b"><span style="flex:1;height:{{ b.h }};border-radius:3px 3px 0 0;background:#1A1A1A"></span></sc-for></div><div style="display:flex;justify-content:space-between;font-size:13px;color:#5C5A55"><span>{{ vw.graph.a }}</span><span>{{ vw.graph.b }}</span></div></div></sc-if>
         <sc-if value="{{ vw.isPhoto }}"><div role="img" aria-label="รูปตอนส่งมอบเงินสด" style="position:relative;width:100%;max-width:342px;height:260px;border-radius:16px;background:#D9D9D9;overflow:hidden"><div style="position:absolute;left:30%;top:36%;width:120px;height:62px;border-radius:10px;background:#B9D7BF;transform:rotate(-8deg)"></div><div style="position:absolute;left:46%;top:40%;width:120px;height:62px;border-radius:10px;background:#CFE5D3;transform:rotate(6deg)"></div></div></sc-if>
         <sc-if value="{{ vw.isShot }}"><div style="width:270px;height:540px;max-height:100%;border-radius:32px;background:#F2F2F7;box-shadow:0 0 0 6px #2A2A2A;padding:44px 14px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;overflow:hidden">
           <div style="font-size:15px;font-weight:600;color:#1A1A1A">{{ vw.head }}</div>
@@ -1272,7 +1495,7 @@ select.yb-field{appearance:none;-webkit-appearance:none}
 <script type="text/x-dc" data-dc-script>
 const RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const P = {
-  back:['M15 18l-6-6 6-6'], chev:['M9 18l6-6-6-6'], down:['M6 9l6 6 6-6'], check:['M5 12.5l4.5 4.5L19 7.5'], x:['M6 6l12 12M18 6L6 18'], minus:['M6 12h12'], plus:['M12 5v14M5 12h14'],
+  back:['M15 18l-6-6 6-6'], pods:['M4 15v-3a8 8 0 0 1 16 0v3','M4 15h3v5H5.5A1.5 1.5 0 0 1 4 18.5z','M20 15h-3v5h1.5a1.5 1.5 0 0 0 1.5-1.5z'], watch:['M7 8a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z','M9 6l.8-3h4.4l.8 3','M9 18l.8 3h4.4l.8-3'], pen:['M16 3.5l4.5 4.5L9 19.5 3.5 20.5l1-5.5z','M13.5 6l4.5 4.5'], chev:['M9 18l6-6-6-6'], down:['M6 9l6 6 6-6'], check:['M5 12.5l4.5 4.5L19 7.5'], x:['M6 6l12 12M18 6L6 18'], minus:['M6 12h12'], plus:['M12 5v14M5 12h14'],
   camera:['M4 8h3l2-3h6l2 3h3v11H4z','M12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z'],
   clock:['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z','M12 7v5l3 2'], info:['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z','M12 11v5','M12 7.8h.01'],
   bell:['M6 16V11a6 6 0 0 1 12 0v5l2 2H4z','M10 21h4'], lock:['M6 11h12v10H6z','M8 11V7a4 4 0 0 1 8 0v4'],
@@ -1317,11 +1540,24 @@ function qrSvg(seed, color) {
   [[0, 0], [18, 0], [0, 18]].forEach(([fx, fy], i) => { rects.push(React.createElement('rect', { key: 'o' + i, x: fx + 0.5, y: fy + 0.5, width: 6, height: 6, fill: 'none', stroke: col, strokeWidth: 1 })); rects.push(React.createElement('rect', { key: 'i' + i, x: fx + 2, y: fy + 2, width: 3, height: 3 })); });
   return React.createElement('svg', { viewBox: '0 0 25 25', width: '100%', height: '100%', fill: col, shapeRendering: 'crispEdges', 'aria-hidden': 'true' }, rects);
 }
+// FB-S12 (21 Dec): staff photograph the card or passport data page only, no photo of the seller holding it
+// manual job for devices that cannot run the customer app (meeting 18 Dec); check lists are samples until YelloBe sends theirs
+const MX_TYPES = [
+  { k: 'pods', n: 'หูฟัง', sub: 'หูฟังไร้สายและหูฟังครอบหู', ic: 'pods', models: ['AirPods Pro 2 (USB-C)', 'AirPods 4', 'AirPods Max', 'Galaxy Buds3 Pro'], shots: ['เคสด้านนอก', 'เปิดเคส', 'หูซ้าย', 'หูขวา'], checks: ['หูซ้ายมีเสียง', 'หูขวามีเสียง', 'ไมค์', 'เคสชาร์จเข้า', 'ไฟสถานะเคส'], acc: ['สายชาร์จ', 'จุกหูฟังสำรอง', 'อื่น ๆ'], lock: 'ล็อกบัญชีเจ้าของ', price: 3200, sn: 'H6KXJ2L9QK' },
+  { k: 'watch', n: 'นาฬิกา', sub: 'สมาร์ตวอทช์ทุกยี่ห้อ', ic: 'watch', models: ['Apple Watch Series 10', 'Apple Watch Series 9', 'Apple Watch Ultra 2', 'Galaxy Watch7'], sizes: ['41 มม.', '42 มม.', '45 มม.', '46 มม.', '49 มม.'], imei: true, shots: ['หน้าจอ', 'ด้านหลัง', 'ด้านปุ่ม', 'ด้านลำโพง'], checks: ['หน้าจอและทัช', 'ปุ่มหมุนหรือปุ่มกด', 'ปุ่มข้าง', 'ชาร์จเข้า', 'เซนเซอร์ด้านหลัง'], acc: ['สายชาร์จ', 'สายนาฬิกาเส้นที่สอง', 'อื่น ๆ'], lock: 'ล็อกบัญชีเจ้าของ', price: 6500, sn: 'K2WQ7MF4XR' },
+  { k: 'pencil', n: 'ปากกา', sub: 'ปากกาสำหรับแท็บเล็ต', ic: 'pen', models: ['Apple Pencil Pro', 'Apple Pencil 2', 'Apple Pencil (USB-C)', 'S Pen (Galaxy Tab)'], shots: ['ตัวปากกา', 'หัวปากกา', 'ด้านแบน', 'ปลายท้าย'], checks: ['เชื่อมต่อแท็บเล็ตได้', 'เขียนได้ไม่สะดุด', 'ชาร์จเข้า', 'หัวปากกาไม่สึก'], acc: ['หัวปากกาสำรอง', 'อื่น ๆ'], price: 2100, sn: 'MX2D8P0QLJ' },
+  { k: 'other', n: 'อื่น ๆ', sub: 'ระบุประเภทและรุ่นเอง', ic: 'box', models: [], shots: ['ด้านหน้า', 'ด้านหลัง', 'ด้านข้าง', 'ป้ายรุ่น'], checks: ['เปิดติด', 'ใช้งานได้ปกติ', 'ชาร์จเข้า'], acc: ['สายชาร์จ', 'อื่น ๆ'], price: 1500, sn: 'SN20419877' }
+];
+const mxType = f => MX_TYPES.find(t => t.k === f.mx.type) || MX_TYPES[0];
+const mxName = f => { const t = mxType(f), m = f.mx; const base = t.models.length && m.model >= 0 ? t.models[m.model] : m.own.trim(); return base && t.sizes && m.size >= 0 ? base + ' ' + t.sizes[m.size] : base; };
+const freshMx = k => ({ type: k, model: -1, own: '', size: -1, sn: '', snPhoto: false, imei: '', cond: -1, shots: [], chk: {}, lock: 0, box: 0, acc: [(MX_TYPES.find(t => t.k === k) || MX_TYPES[0]).acc[0]], note: '' });
+const SN_OK = v => /^[A-Z0-9]{8,14}$/.test(v);
 const FLOW = [
   ['s01','S-01','เข้าสู่ระบบพนักงาน'],['s02','S-02','หน้าแรก'],['s03','S-03','สแกน QR ลูกค้า'],['s07','S-07','ที่มาของเครื่อง'],['s05','S-05','ผลตรวจจากแอป'],['s06','S-06','ตรวจตัวเครื่อง'],
   ['s08a','S-08','ราคาล็อก รอหลังบ้าน'],['s08b','S-08','ราคาล็อก ยืนยันแล้ว'],['s10','S-10','รูปบัตรและยินยอม'],['s11','S-11','ลูกค้าเซ็นชื่อ'],['s12','S-12','วิธีจ่ายเงิน'],
   ['s13','S-13','รอโอนและตรวจสลิป'],['s14','S-14','รับซื้อสำเร็จ'],['s15','S-15','สลิปการโอน'],['s18','S-18','รับซื้อหลายเครื่อง'],['s16','S-16','เครื่องที่ถืออยู่'],['s17','S-17','รอบส่งเข้าคลัง'],
-  ['s19','S-19','รับเข้าคลัง'],['s21','S-21','รายละเอียดรายการ']
+  ['s19','S-19','รับเข้าคลัง'],['hist','S-21','ประวัติรายการ'],['s21','S-21','รายละเอียดรายการ'],
+  ['m01','M-01','ใบงานกรอกเอง เลือกประเภท'],['m02','M-02','ใบงานกรอกเอง ข้อมูลเครื่อง'],['m03','M-03','ใบงานกรอกเอง ตรวจสภาพ']
 ];
 const IDX = id => FLOW.findIndex(f => f[0] === id);
 // Device status flow, same labels as Device Passport (W2)
@@ -1329,20 +1565,20 @@ const STATUS = ['เช็กในแอป', 'สแกน QR ที่บ้�
 function tone(st) {
   if (st === 'รับซื้อสำเร็จ' || st === 'เข้าคลังสำเร็จ' || st === 'ยืนยันราคาแล้ว') return { bg: '#E4F4E8', fg: '#1B6B33' };
   if (st === 'ส่งเข้าคลัง') return { bg: '#E6EEFC', fg: '#1D4F91' };
-  if (st === 'ไม่ขาย' || st === 'รอตรวจ') return { bg: '#F0F0F0', fg: '#444' };
+  if (st === 'ไม่ขาย' || st === 'รอตรวจ' || st === 'ยกเลิกแล้ว') return { bg: '#F0F0F0', fg: '#444' };
   return { bg: '#FFF1D6', fg: '#7A4A00' };
 }
 const REASONS = ['ราคาต่ำกว่าที่ลูกค้าคาด', 'ได้ราคาดีกว่าที่อื่น', 'ลูกค้าเปลี่ยนใจ ยังไม่ขาย', 'เอกสารหรือบัตรไม่พร้อม', 'เครื่องติด iCloud ออกไม่ได้', 'อื่น ๆ'];
 const ID_SHOTS = {
-  id: [['face', 'รูปลูกค้าถือบัตรประชาชน', 'เห็นหน้าและบัตรในรูปเดียว'], ['card', 'รูปบัตรประชาชนด้านหน้า', 'วางราบ อ่านตัวหนังสือได้']],
-  passport: [['face', 'รูปลูกค้าถือหนังสือเดินทาง', 'เห็นหน้าและเล่มในรูปเดียว'], ['card', 'หน้าข้อมูลหนังสือเดินทาง', 'วางราบ อ่านแถบล่างได้']]
+  id: [['card', 'รูปบัตรประชาชนด้านหน้า', 'วางราบ อ่านตัวหนังสือได้']],
+  passport: [['card', 'หน้าข้อมูลหนังสือเดินทาง', 'วางราบ อ่านแถบล่างได้']]
 };
 const OCR_ID = { name: 'นายธนกร วงศ์ใจดี', idNo: '1103700482316' };
 // seller of the multi-device job (FIXTURES.md BUY-2610-6014)
 const OCR_ID_M = { name: 'นายสมศักดิ์ แสงทอง', idNo: '3100500411724' };
 const ocrIdOf = f => f.multi ? OCR_ID_M : OCR_ID;
 const OCR_PASS = { pName: 'MR. AUNG KYAW MIN', pNo: 'MD482917', pNat: 'เมียนมา' };
-const STEP = { s07: 0, s05: 1, s06: 1, s08a: 2, s08b: 2, s10: 3, s11: 3, s12: 4, s13: 4, s14: 5 };
+const STEP = { m03: 1, s07: 0, s05: 1, s06: 1, s08a: 2, s08b: 2, s10: 3, s11: 3, s12: 4, s13: 4, s14: 5 };
 const CONDS = [['ไม่มีรอย', 0], ['รอยขนแมว', 500], ['รอยชัด', 1500], ['บุบ', 2500], ['ร้าว', 4000]];
 const CHECKS = [
   { k: 'screen', n: 'หน้าจอ', a: 'ปกติ', b: 'มีปัญหา', d: 3000 },
@@ -1353,11 +1589,16 @@ const CHECKS = [
 ];
 const chkList = os => CHECKS.map(c => c.k === 'lock' ? Object.assign({}, c, c[os]) : c);
 const DEVS = {
-  ios: { model: 'iPhone 13 128GB', color: 'Midnight', imei: '354071152084632', dc: 'DC-2610-0482', bat: '87%', parts: 'ของแท้ทุกชิ้น', ocrRead: { bat: '78%' }, base: 12900, box: 2, camps: [['โปรรับซื้อปลายปี', 300]], acc: ['สายชาร์จ', 'หัวชาร์จ', 'หูฟัง', 'อื่น ๆ'] },
-  android: { model: 'Galaxy S22 Ultra 256GB', color: 'Phantom Black', imei: '352719384401276', dc: 'DC-2610-0482', bat: '91%', parts: 'ของแท้ทุกชิ้น', base: 12900, box: 2, camps: [['Galaxy S เทิร์นเครื่อง', 500]], acc: ['สายชาร์จ', 'หัวชาร์จ', 'หูฟัง', 'ปากกา S Pen', 'อื่น ๆ'] }
+  ios: { model: 'iPhone 13 128GB', color: 'Midnight', colors: [['Midnight', '#1F2430'], ['Starlight', '#F1EBE1'], ['Blue', '#2E4A6B'], ['Pink', '#F4D9D6'], ['Green', '#3F5446'], ['(PRODUCT)RED', '#B11E2E']], imei: '354071152084632', mdl: 'MLPF3TH/A', sn: 'G6TH2KQ1N7', dc: 'DC-2610-0482', bat: '87%', cyc: '412', parts: 'ของแท้ทุกชิ้น', ocrRead: { bat: '78%' }, base: 12900, box: 2, camps: [['โปรรับซื้อปลายปี', 300]], acc: ['สายชาร์จ', 'หัวชาร์จ', 'หูฟัง', 'อื่น ๆ'] },
+  android: { model: 'Galaxy S22 Ultra 256GB', color: 'Phantom Black', colors: [['Phantom Black', '#1E1E1E'], ['Phantom White', '#F2F2EF'], ['Green', '#4A5D50'], ['Burgundy', '#6B2B35']], imei: '352719384401276', mdl: 'SM-S908E/DS', sn: 'R5CT21ABCDE', dc: 'DC-2610-0482', bat: '91%', cyc: '286', parts: 'ของแท้ทุกชิ้น', base: 12900, box: 2, camps: [['Galaxy S เทิร์นเครื่อง', 500]], acc: ['สายชาร์จ', 'หัวชาร์จ', 'หูฟัง', 'ปากกา S Pen', 'อื่น ๆ'] }
 };
-const SHOTS = [['bat', 'สุขภาพแบต', 'การตั้งค่า › แบตเตอรี่', 'สุขภาพแบตเตอรี่', 'ความจุสูงสุด'], ['imei', 'IMEI', 'กด *#06#', 'ข้อมูลเครื่อง', 'IMEI'], ['parts', 'ประวัติอะไหล่', 'การตั้งค่า › ทั่วไป › เกี่ยวกับ', 'เกี่ยวกับ', 'ประวัติอะไหล่และการซ่อม']];
-const TAMPER = ['จอไม่แท้', 'แบตไม่แท้', 'กล้องไม่แท้', 'ฝาหลังเปลี่ยน', 'น็อตแกะ', 'อื่น ๆ'];
+// demo only: a model with many colours, to show the picker at 10
+const MANY_COLORS = [['Phantom Black', '#1E1E1E'], ['Phantom White', '#F2F2EF'], ['Green', '#4A5D50'], ['Burgundy', '#6B2B35'], ['Graphite', '#4B4D50'], ['Sky Blue', '#A9C6DE'], ['Red', '#B3262E'], ['Bora Purple', '#B7A6D4'], ['Cream', '#EFE6D2'], ['Lavender', '#CFC6E6']];
+const SHOTS = [['bat', 'สุขภาพแบต', 'การตั้งค่า › แบตเตอรี่', 'สุขภาพแบตเตอรี่', 'ความจุสูงสุด'], ['cyc', 'รอบชาร์จ', 'การตั้งค่า › แบตเตอรี่', 'สุขภาพแบตเตอรี่', 'จำนวนรอบ'], ['imei', 'IMEI', 'กด *#06#', 'ข้อมูลเครื่อง', 'IMEI'], ['parts', 'ประวัติอะไหล่', 'การตั้งค่า › ทั่วไป › เกี่ยวกับ', 'เกี่ยวกับ', 'ประวัติอะไหล่และการซ่อม'], ['mdl', 'Model', 'การตั้งค่า › ทั่วไป › เกี่ยวกับ', 'เกี่ยวกับ', 'Model'], ['sn', 'Serial', 'การตั้งค่า › ทั่วไป › เกี่ยวกับ', 'เกี่ยวกับ', 'Serial']];
+const TAMPER = ['จอไม่แท้', 'แบตไม่แท้', 'กล้องไม่แท้', 'ฝาหลังเปลี่ยน', 'ฝาหลังอ้า / บวม', 'น็อตแกะ', 'อื่น ๆ'];
+// S-06 extra groups from customer feedback 17 Dec (order follows the YelloBe purchase form once we get it)
+const SCREEN_OPTS = ['ปกติ', 'จุดเดด', 'มีเส้น', 'จอเบิร์น', 'สีเพี้ยน', 'ทัชเสียบางจุด']; const CAM_OPTS = ['ปกติ', 'จุดเดด', 'กล้องช้ำ / ฝ้า', 'โฟกัสไม่ได้', 'เลนส์แตก'];
+const DTYPES = ['เครื่องศูนย์ไทย', 'เครื่องนอก', 'เครื่องเคลม', 'เครื่องเดโม']; const SIMLOCK = ['ไม่ล็อก', 'ล็อกเครือข่าย'];
 const BOX = [['มีกล่อง', 0], ['ไม่มีกล่อง', 400], ['รอกล่อง', 400]];
 // mock phone library for the native pickers, newest first: [type, tile colour, video length]
 const PK_LIB = [['p', '#C9CFC4'], ['v', '#5E6670', '0:18'], ['p', '#D8CFC2'], ['p', '#B9C3CC'], ['v', '#4F5A52', '0:41'], ['p', '#E0DCD3'], ['p', '#A9B3A6'], ['p', '#CEC5D1'], ['v', '#5A5560', '0:09'], ['p', '#D3C9B6'], ['p', '#BCC6C0'], ['p', '#DDD6CC'], ['v', '#606A66', '0:27'], ['p', '#B5BBC5'], ['p', '#CFCAC0'], ['p', '#C2B8AA'], ['p', '#D6DBDF'], ['p', '#AEB8B0']];
@@ -1397,25 +1638,47 @@ function bankMark(id, size) {
   return React.createElement('span', { 'aria-hidden': 'true', style: { width: z, height: z, borderRadius: '50%', background: b[3], color: b[4], display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none', fontWeight: 500, fontSize: Math.round(z * (b[2].length > 2 ? 0.3 : 0.4)), lineHeight: 1 } }, b[2]);
 }
 // jobs closed earlier today (FIXTURES.md): devs [model, IMEI, DC, price]; to [bank id, account, account name]; camps = campaign names
+// FB-S13 (21 Dec): cash payout goes back office -> staff's own account, staff withdraws and pays the seller; staff hold no company cash
+const STAFF_TO = ['kbank', 'xxx-x-x2207-x'], STAFF_NAME = 'คุณสมชาย ทีมลาดพร้าว';
+const CX_REASONS = ['ลูกค้าเปลี่ยนใจ', 'ราคาไม่ตรงที่ตกลง', 'อื่น ๆ'];
 const JOBS = [
   { buy: 'BUY-2610-6012', devs: [['iPhone 14 Pro 256GB', '356623116620589', 'DC-2610-0450', 22600]], st: 'รับซื้อสำเร็จ', time: '13:05', pay: 'transfer', to: ['kbank', 'xxx-x-x7712-x'], seller: 'นางสาวพิมพ์ชนก แสงทอง', camps: ['โปรรับซื้อปลายปี'], src: 'YelloBe (เว็บหรือแอป)', slips: [['13:05', '2026102913050450']] },
   { buy: 'BUY-2610-6010', devs: [['Galaxy S23 256GB', '350984223170016', 'DC-2610-0460', 14200]], st: 'รอโอนเงิน', time: '12:18', note: 'คุณวรรณกำลังโอนเงิน', pay: 'transfer', to: ['scb', 'xxx-x-x0917-x'], seller: 'นายภาคิน ศรีสุข', camps: [], src: 'True', slips: [] },
   { buy: 'BUY-2610-6011', devs: [['iPhone 12 64GB', '353071289907412', 'DC-2610-0463', 9200], ['iPhone XR 64GB', '357341092218846', 'DC-2610-0464', 4100]], st: 'รับซื้อสำเร็จ', time: '12:40', pay: 'transfer', to: ['bbl', 'xxx-x-x6634-x'], seller: 'นายชัยวัฒน์ พรหมมา', camps: [], src: 'ติดต่อตรง (โทร หรือ LINE)', slips: [['12:40', '2026102912400463']] },
   { buy: '', devs: [['iPhone 11 128GB', '352918116647009', 'DC-2610-0452', 0]], st: 'ไม่ขาย', time: '10:15', reason: 'ราคาต่ำกว่าที่ลูกค้าคาด', seller: '-', camps: [], src: 'Shopee', slips: [] },
-  { buy: 'BUY-2610-6002', devs: [['iPhone 12 mini 128GB', '353071289903318', 'DC-2610-0441', 6800]], st: 'รับซื้อสำเร็จ', time: '09:40', pay: 'cash', to: null, seller: 'นายวีรพล ทองดี', camps: [], src: 'ติดต่อตรง (โทร หรือ LINE)', slips: [] },
+  { buy: 'BUY-2610-6002', devs: [['iPhone 12 mini 128GB', '353071289903318', 'DC-2610-0441', 6800]], st: 'รับซื้อสำเร็จ', time: '09:40', pay: 'cash', to: STAFF_TO, seller: 'นายวีรพล ทองดี', camps: [], src: 'ติดต่อตรง (โทร หรือ LINE)', slips: [['09:34', '2026102909340441']] },
   { buy: 'BUY-2610-6009', devs: [['iPhone 11 64GB', '352918113377410', 'DC-2610-0458', 5900]], st: 'รอโอนเงิน', time: '11:52', note: 'บัญชีมีปัญหา ขอเลขใหม่จากลูกค้า', problem: 'เลขพร้อมเพย์นี้ไม่ได้ผูกบัญชี', pay: 'promptpay', to: ['pp', '08x-xxx-2291'], seller: 'นางสาวอรุณี ใจงาม', camps: [], src: 'ติดต่อตรง (โทร หรือ LINE)', slips: [] }
 ];
 // devices that can arrive at the warehouse: [model, IMEI, staff, team, bought]
+const JOBS_OLD = [
+  { date: '28 ต.ค. 2569', buy: 'BUY-2610-5996', devs: [['Galaxy A55 128GB', '358211090472210', 'DC-2610-0431', 7800]], st: 'รับซื้อสำเร็จ', time: '16:20', pay: 'transfer', to: ['ktb', 'xxx-x-x2048-x'], seller: 'นายธนพล ศรีทอง', camps: [], src: 'YelloBe (เว็บหรือแอป)', slips: [['16:20', '2026102816200431']] },
+  { date: '28 ต.ค. 2569', buy: '', devs: [['Galaxy S22 256GB', '352208116604418', 'DC-2610-0429', 0]], st: 'ไม่ขาย', time: '14:05', reason: 'ลูกค้าขอคิดดูก่อน', seller: '-', camps: [], src: 'True', slips: [] },
+  { date: '28 ต.ค. 2569', buy: 'BUY-2610-5993', devs: [['iPhone 13 128GB', '354071152099120', 'DC-2610-0426', 12100]], st: 'รับซื้อสำเร็จ', time: '11:30', pay: 'cash', to: STAFF_TO, seller: 'นางสาวกมลวรรณ แก้วใส', camps: ['โปรรับซื้อปลายปี'], src: 'ติดต่อตรง (โทร หรือ LINE)', slips: [['11:24', '2026102811240426']] },
+  { date: '27 ต.ค. 2569', buy: 'BUY-2610-5988', devs: [['iPhone 12 Pro 128GB', '353104271102290', 'DC-2610-0418', 13400]], st: 'รับซื้อสำเร็จ', time: '15:45', pay: 'promptpay', to: ['pp', '08x-xxx-5518'], seller: 'นายอดิศร มีสุข', camps: [], src: 'AIS', slips: [['15:45', '2026102715450418']] },
+  { date: '12 ต.ค. 2569', buy: 'BUY-2610-5902', devs: [['Galaxy A34 128GB', '352208114415520', 'DC-2610-0371', 4300]], st: 'รับซื้อสำเร็จ', time: '14:25', pay: 'cash', to: STAFF_TO, seller: 'นายสุรชัย ทองมา', camps: [], src: 'True', slips: [['14:18', '2026101214180371']] },
+  { date: '27 ต.ค. 2569', buy: 'BUY-2610-5985', devs: [['iPhone 11 128GB', '352918116650021', 'DC-2610-0415', 6100]], st: 'รับซื้อสำเร็จ', time: '10:10', pay: 'transfer', to: ['kbank', 'xxx-x-x8820-x'], seller: 'นางวิไล ศรีวงศ์', camps: [], src: 'ติดต่อตรง (โทร หรือ LINE)', slips: [['10:10', '2026102710100415']] }
+];
+// sent to the warehouse in earlier rounds and not scanned in yet (S-19 "ยังไม่ถึงคลัง")
+const WH_LATE = [['Galaxy S21 FE 128GB', '355911120087734', 'คุณกิตติ', 'ทีมบางนา', '27 ต.ค. 17:20'], ['vivo V30 5G 256GB', '862014070332218', 'คุณสมชาย', 'ทีมลาดพร้าว', '28 ต.ค. 17:40']];
 const WH_POOL = [['iPhone 12 Pro 256GB', '353104270923416', 'คุณสมชาย', 'ทีมลาดพร้าว', '19 ต.ค.'], ['iPhone 14 128GB', '357211093318460', 'คุณกิตติ', 'ทีมบางนา', '28 ต.ค.'], ['Galaxy A54 128GB', '358211094471205', 'คุณสมชาย', 'ทีมลาดพร้าว', '11 ต.ค.'], ['Xiaomi 14T 256GB', '864420071301985', 'คุณประวิทย์', 'ทีมบางแค', '29 ต.ค.'], ['iPhone 11 64GB', '352918113318072', 'คุณสมชาย', 'ทีมลาดพร้าว', '24 ต.ค.'], ['OPPO Reno12 5G 256GB', '861234050198812', 'คุณอนันต์', 'ทีมรามอินทรา', '29 ต.ค.']];
 // scan order in the demo: a repeated index is a duplicate scan, -1 is a QR the system does not know
 const WH_SEQ = [0, 1, 0, 2, -1, 3, 4, 5];
 const GROUPS = [
-  ['ระบบตรวจอัตโนมัติ', '8/8', [['รุ่น ความจุ และ RAM', 'p'], ['กล้องทุกเลนส์', 'p'], ['ไมโครโฟน', 'p'], ['ลำโพงและลำโพงสนทนา', 'p', 'ฟังเอง'], ['ระบบสั่น', 'p'], ['ไฟฉาย', 'p'], ['เซ็นเซอร์การเคลื่อนไหว', 'p'], ['การดัดแปลงระบบ', 'p']]],
+  ['ระบบตรวจอัตโนมัติ', '8/8', [['รุ่น ความจุ และ RAM', 'p'], ['กล้องทุกเลนส์', 'p'], ['ไมโครโฟน', 'p'], ['ลำโพงและลำโพงสนทนา', 'p'], ['ระบบสั่น', 'p'], ['ไฟฉาย', 'p'], ['เซ็นเซอร์การเคลื่อนไหว', 'p'], ['การดัดแปลงระบบ', 'p']]],
   ['การเชื่อมต่อ', '4/5', [['Wi-Fi', 'p'], ['Bluetooth', 'p'], ['GPS', 'p'], ['ซิมและสัญญาณ', 's'], ['NFC', 'p']]],
-  ['หน้าจอ', '4/4', [['ทัชสกรีน', 'p', 'ครบ 100%'], ['สีและความสว่าง', 'p'], ['เซ็นเซอร์ระยะใกล้', 'p'], ['เซ็นเซอร์แสง', 'p']]],
+  ['หน้าจอ', '4/4', [['ทัชสกรีน', 'p', '100%'], ['สีและความสว่าง', 'p'], ['เซ็นเซอร์ระยะใกล้', 'p'], ['เซ็นเซอร์แสง', 'p']]],
   ['สแกน ชาร์จ และปุ่ม', '2/3', [['Face ID', 'p'], ['การชาร์จ', 's'], ['ปุ่มกด', 'p']]],
   ['ข้อมูลเสริม', '3/3', [['สุขภาพแบตเตอรี่', 'p', '87%'], ['IMEI', 'p'], ['ประวัติอะไหล่', 'p', 'ของแท้']]]
 ];
+// evidence kept by the customer app for each automatic check: [no, name, measured value, kind]
+// kind: audio key (mic/bot/top) plays a clip, cams/flash/touch open photos, vib/motion/prox/light open a graph, '' = value only
+const EV = [
+  ['ระบบตรวจอัตโนมัติ', [[1, 'รุ่น ความจุ และ RAM', 'iPhone 13 128GB RAM 4GB อ่านจากระบบ', ''], [2, 'กล้องทุกเลนส์', 'ได้ภาพครบ 3 เลนส์', 'cams'], [3, 'ไมโครโฟน', 'รับเสียงทดสอบได้ชัด 31 dB', 'mic'], [4, 'ลำโพงล่าง', 'ดัง ไม่แตก 78 dB', 'bot'], [4, 'ลำโพงบน (ลำโพงสนทนา)', 'ได้ยินชัด 64 dB', 'top'], [5, 'ระบบสั่น', 'สั่น 0.42 g ตอนนิ่ง 0.02 g', 'vib'], [6, 'ไฟฉาย', 'กล้องหลังสว่างขึ้น 3.4 เท่าตอนเปิดไฟ', 'flash'], [7, 'เซ็นเซอร์การเคลื่อนไหว', 'เข็มทิศ ไจโร แรงโน้มถ่วง มีค่าครบ', 'motion'], [8, 'การดัดแปลงระบบ', 'ไม่พบร่องรอย Jailbreak 12 จุดตรวจ', '']]],
+  ['การเชื่อมต่อ', [[9, 'Wi-Fi', 'ดาวน์โหลด 48 Mbps ping 18 ms', ''], [10, 'Bluetooth', 'พบอุปกรณ์รอบตัว 6 เครื่อง', ''], [11, 'GPS', 'แม่นยำ 8 เมตร ใช้ 6 วินาที', ''], [12, 'ซิมและสัญญาณ', 'ไม่มีซิม ข้ามแล้ว', ''], [13, 'NFC', 'อ่านบัตรได้', '']]],
+  ['หน้าจอ', [[14, 'ทัชสกรีน', 'แตะติดครบ 128 จาก 128 ช่อง', 'touch'], [16, 'เซ็นเซอร์ระยะใกล้', 'จอดับเมื่อบัง 2 จาก 2 ครั้ง', 'prox'], [17, 'เซ็นเซอร์แสง', '312 lux ลดเหลือ 4 lux ตอนบัง', 'light']]],
+  ['สแกน ชาร์จ และปุ่ม', [[18, 'Face ID', 'ผ่าน ผลจากระบบของเครื่อง', ''], [19, 'การชาร์จ', 'ไม่มีสาย ข้ามแล้ว', ''], [20, 'ปุ่มกด', 'เพิ่มเสียง 14:31:02 ลดเสียง 14:31:04 Power 14:31:07', '']]]
+];
+const EV_GRAPH = { vib: ['แรงสั่นจากเซ็นเซอร์ (g)', 'นิ่ง', 'สั่น', [2, 3, 2, 3, 2, 40, 44, 41, 43, 42, 3, 2]], motion: ['ค่าเซ็นเซอร์ระหว่างตรวจ', 'เริ่ม', 'จบ', [12, 18, 25, 31, 22, 15, 28, 35, 30, 20, 14, 19]], prox: ['เซ็นเซอร์ระยะใกล้ (0 ไม่บัง 1 บัง)', 'เริ่ม', 'จบ', [2, 2, 40, 40, 40, 2, 2, 40, 40, 2, 2, 2]], light: ['ความสว่างรอบตัว (lux)', 'ปกติ', 'บัง', [31, 32, 31, 30, 6, 1, 1, 1, 7, 30, 31, 31]] };
 const fmt = n => n.toLocaleString('en-US');
 const pad2 = n => (n < 10 ? '0' : '') + n;
 const isoOf = d => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
@@ -1426,7 +1689,7 @@ const thDate = iso => { try { return new Date(iso + 'T00:00:00').toLocaleDateStr
 const spaced = s => s && s.length === 15 ? s.slice(0, 2) + ' ' + s.slice(2, 8) + ' ' + s.slice(8, 14) + ' ' + s.slice(14) : s;
 const chip = on => on ? { bg: '#1A1A1A', fg: '#fff', bd: '#1A1A1A' } : { bg: '#fff', fg: '#1A1A1A', bd: '#D9D9D9' };
 
-const freshCheck = (os, D) => ({ extras: ['', ''], cond: 1, photos: [1, 1, 1, 1, 1, 1], others: [], src: 'direct', srcOther: '', ref: '', os, ocr: { bat: D.bat, imei: D.imei, parts: D.parts },
+const freshCheck = (os, D) => ({ manual: false, mx: freshMx('pods'), extras: ['', ''], cond: 1, photos: [1, 1, 1, 1, 1, 1], others: [], src: 'direct', srcOther: '', ref: '', os, ocr: { bat: D.bat, cyc: D.cyc || '', imei: D.imei, parts: D.parts, mdl: D.mdl || '', sn: D.sn || '' },
   chk: { screen: 0, water: 0, lock: 0, imei: 0, power: 0 }, chkNote: {}, imeiReal: '', tamper: [], tamperNote: '', box: D.box || 0, boxDue: PLUS3_ISO, acc: ['สายชาร์จ'], accOther: '',
   media: [{ t: 'p' }, { t: 'p' }, { t: 'v', d: '0:18' }] });
 const addDays = (iso, n) => isoOf(new Date(new Date(iso + 'T00:00:00').getTime() + n * 86400000 + 3600000));
@@ -1449,12 +1712,12 @@ class Component extends DCLogic {
     confirmed: false, done: false, doneJob: null, expand: {}, cancelled: '', s13p: 0, more: {},
     printSt: 'idle', printJob: null, printIdx: 0, printed: {}, printing: -1,
     hist: null, devView: null, ddExp: {}, slipJob: null, slipIdx: 0, slipBack: 's14', viewer: null, calM: '', calPick: '',
-    whList: [], whPos: 0, whLast: null, whFlash: false,
+    whList: [], whPos: 0, whLast: null, whFlash: false, whDone: [], histQ: '', histF: 'all', histP: 'all', histFrom: 's02',
     pk: null, pkOut: false, pSeg: 'photos', pAlbum: '', pSel: [], pkPlat: this.osInit, rec: false, recS: 0,
     f: Object.assign(freshCheck(this.osInit, DEVS[this.osInit]), { emp: 'LP-0142', pw: 'yellobe01', remember: true,
       doc: 'id', idPhoto: false, idCard: false, name: '', idNo: '', pName: '', pNo: '', pNat: '', minor: false, minorAuto: false, birthMinor: false, gPhoto: false,
       owner: false, pdpa: false, signed: false, pay: 'transfer', bankMode: 'up', bankImg: false, bankFile: 'IMG_2041.jpg', bank: '', acct: '', acctOk: false, ppMode: 'phone', ppPhone: '', ppId: '',
-      cashPhoto: false, cashCounted: false, nsR: -1, nsNote: '', search: '', sel: [0, 1, 2], code: '',
+      cashPhoto: false, cashCounted: false, cx: '', cxWhy: '', nsR: -1, nsNote: '', search: '', sel: [0, 1, 2], code: '',
       multi: false, mDev: [], mCur: -1 })
   };
   componentDidMount() {
@@ -1482,6 +1745,7 @@ class Component extends DCLogic {
     if (id === 's06' && st === 'imei') this.setF({ chk: Object.assign({}, f.chk, { imei: 1 }) });
     if (id === 's06' && st === 'waitbox') this.setF({ box: 2 });
     if (id === 's06' && st === 'cal') { this.setF({ box: 2 }); this.setState({ sheet: { isCal: true }, calM: f.boxDue.slice(0, 7), calPick: f.boxDue }); }
+    if (id === 's06' && st === 'color') { this.setF({ color: '' }); this.openColor(); }
     if (id === 's08b' && st === 'cancel') this.setState({ sheet: { isNotSell: true } });
     if (id === 's10' && st === 'filled') this.fillId('id');
     if (id === 's10' && st === 'passport') this.fillId('passport');
@@ -1493,6 +1757,9 @@ class Component extends DCLogic {
     if (id === 's12' && st === 'cash') this.setF({ pay: 'cash' });
     if (id === 's13' && st === 'verified') { stop(); this.setState({ s13p: 2 }); }
     if (id === 's13' && st === 'problem') { stop(); this.setState({ s13p: -1 }); }
+    if (id === 's13' && st === 'cash') { stop(); this.setF({ pay: 'cash' }); this.setState({ s13p: 2 }); }
+    if ((id === 's12' || id === 's13') && st === 'cancel') { stop(); this.setF({ signed: true, cx: 'wait', cxWhy: 'ลูกค้าเปลี่ยนใจ' }); }
+    if (id === 's18' && st === 'cancel') { this.seedMulti([4, 4, 4]); this.setF({ multi: true, signed: true, mDev: this.state.f.mDev.map((d, k) => k === 1 ? Object.assign({}, d, { cx: 'wait', cxWhy: 'ราคาไม่ตรงที่ตกลง' }) : d) }); }
     if (['s10', 's11', 's12', 's13', 's14', 's15'].includes(id) && (st === 'multi' || st === 'multiprint')) { this.seedMulti([4, 4, 4]); this.setF({ multi: true, pay: 'promptpay', ppMode: 'phone', ppPhone: '0812344417', acctOk: true }); }
     if (id === 's14' && st === 'cash') this.setF({ pay: 'cash', cashPhoto: true, cashCounted: true });
     if (id === 's14') this.setState(s => ({ doneJob: this.snapshotJob(s.f) }));
@@ -1511,8 +1778,8 @@ class Component extends DCLogic {
   t(ms, fn) { this.timers.push(setTimeout(fn, ms)); }
   toastMsg(m) { this.setState({ toast: m }); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: '' }), 2200); }
   setF(o) { this.setState(s => ({ f: Object.assign({}, s.f, o) })); }
-  fillId(doc) { const o = { doc, idPhoto: true, idCard: true, owner: true, pdpa: true }; Object.assign(o, doc === 'passport' ? OCR_PASS : ocrIdOf(this.state.f)); this.setF(o); }
-  setOs(os) { const D = DEVS[os]; this.setState(s => ({ f: Object.assign({}, s.f, { os, ocr: { bat: D.bat, imei: D.imei, parts: D.parts }, acc: ['สายชาร์จ'], accOther: '', chk: Object.assign({}, s.f.chk, { lock: 0 }) }) })); this.toastMsg('เครื่องตัวอย่างเป็น ' + D.model); }
+  fillId(doc) { const o = { doc, idCard: true, owner: true, pdpa: true }; Object.assign(o, doc === 'passport' ? OCR_PASS : ocrIdOf(this.state.f)); this.setF(o); }
+  setOs(os) { const D = DEVS[os]; this.setState(s => ({ f: Object.assign({}, s.f, { os, ocr: { bat: D.bat, cyc: D.cyc || '', imei: D.imei, parts: D.parts, mdl: D.mdl || '', sn: D.sn || '' }, acc: ['สายชาร์จ'], accOther: '', chk: Object.assign({}, s.f.chk, { lock: 0 }) }) })); this.toastMsg('เครื่องตัวอย่างเป็น ' + D.model); }
   // multi-device job
   seedMulti(sts) { this.setF({ mDev: sts.map((st, k) => ({ i: k, st, out: false, price: st === 4 ? this.defPrice(k) : 0, snap: null })), mCur: -1 }); }
   defPrice(i) { return M_DEV[i].base - 500 + this.campAmt(M_DEV[i]); }
@@ -1555,7 +1822,7 @@ class Component extends DCLogic {
     this.go(st === 3 ? 's08a' : st === 4 ? 's08b' : 's07', 1);
   }
   leaveDev(msg) { this.saveCur(); this.setF({ mCur: -1 }); if (msg) this.toastMsg(msg); this.go('s18', -1); }
-  curDev(f) { const d = f.mCur >= 0 && f.mDev[f.mCur]; return d ? Object.assign({}, DEVS[M_DEV[d.i].os], M_DEV[d.i]) : DEVS[f.os]; }
+  curDev(f) { if (f.manual) { const t = mxType(f); return { model: mxName(f) || t.n, base: t.price, camps: [], dc: 'DC-2610-0519', acc: t.acc, imei: f.mx.sn }; } const d = f.mCur >= 0 && f.mDev[f.mCur]; return d ? Object.assign({}, DEVS[M_DEV[d.i].os], M_DEV[d.i]) : DEVS[f.os]; }
   // print stickers
   printList() { const s = this.state; const j = s.printJob || s.doneJob || this.snapshotJob(s.f); return j.devs; }
   scrollCar(i, smooth) { if (i !== this.state.printIdx) this.setState({ printIdx: i }); const el = this.carRef.current; if (!el) return; const left = i * el.clientWidth; if (smooth && !this.reduce && el.scrollTo) el.scrollTo({ left, behavior: 'smooth' }); else el.scrollLeft = left; }
@@ -1623,7 +1890,12 @@ class Component extends DCLogic {
     if (dir > 0) { layer.style.zIndex = 0; el.animate([{ transform: 'translateX(100%)' }, { transform: 'translateX(0)' }], Object.assign({}, o, { fill: 'none' })); clone.animate([{ transform: 'translateX(0)', opacity: 1 }, { transform: 'translateX(-30%)', opacity: 0.5 }], o).onfinish = done; }
     else { layer.style.zIndex = 3; el.animate([{ transform: 'translateX(-30%)', opacity: 0.6 }, { transform: 'translateX(0)', opacity: 1 }], Object.assign({}, o, { fill: 'none' })); clone.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(100%)' }], o).onfinish = done; }
   }
+  colsOf(dev) { return this.state.manyCol ? MANY_COLORS : (dev.colors || [[dev.color || 'สีอื่น', '#C9C5BE']]); }
+  openColor() { const c = this.state.f.color || '', known = !c || this.colsOf(this.curDev(this.state.f)).some(x => x[0] === c);
+    this.setState({ sheet: { isColor: true }, colPick: known ? c : 'สีอื่น', colOther: known ? '' : c }); }
   enter(id) {
+    if (/^m0/.test(id) && !this.state.f.manual) this.setF({ manual: true, color: '' });
+    if (['s03', 's05', 's06'].includes(id) && this.state.f.manual) this.setF({ manual: false });
     const live = () => !this.state.playing && !this.bare;
     if (id === 's03') {
       if (this.state.scanMode === 'batch') this.batchRun();
@@ -1635,7 +1907,7 @@ class Component extends DCLogic {
       else this.setState({ confirmed: true, cancelled: '' });
       this.t(20, () => { const b = this.bannerRef.current; if (b) b.animate(this.reduce ? [{ opacity: 0 }, { opacity: 1 }] : [{ transform: 'translateY(-130%)' }, { transform: 'translateY(0)' }], { duration: this.reduce ? 300 : 250, easing: 'ease-out' }); });
     }
-    if (id === 's13') { if (this.state.f.pay === 'cash') this.setF({ pay: 'transfer' }); this.setState({ s13p: 0 }); if (!this.bare) this.s13Run(0); }
+    if (id === 's13') { this.setState({ s13p: 0 }); if (!this.bare) this.s13Run(0); }
     if (id === 's14') this.setState(s => ({ done: true, doneJob: this.snapshotJob(s.f), printed: {}, printSt: 'idle' }));
     if (id === 's11' && this.state.f.signed) this.t(50, () => this.drawSample());
     if (id === 's18' && !this.state.f.mDev.length) this.seedMulti([1, 1, 1]);
@@ -1646,21 +1918,31 @@ class Component extends DCLogic {
     const d = from < 1 ? 2200 : 0; const live = () => !this.state.playing && !this.bare;
     if (from < 1) this.t(d, () => this.setState({ s13p: 1 }));
     this.t(d + 1400, () => this.setState({ s13p: 2 }));
-    this.t(d + 2800, () => { if (live()) this.go('s14', 1); });
+    // cash stops after the slip: staff withdraws, hands over and takes the photo
+    this.t(d + 2800, () => { if (live() && this.state.f.pay !== 'cash' && this.payTotal(this.state.f) > 0) this.go('s14', 1); });
   }
-  next() { const nx = FLOW[IDX(this.state.screen) + 1]; if (nx) this.go(nx[0], 1); }
+  next() { if (this.state.f.manual && this.state.screen === 's07') return this.go('m03', 1); const nx = FLOW[IDX(this.state.screen) + 1]; if (nx) this.go(nx[0], 1); }
   back() {
     const s = this.state.screen, f = this.state.f;
     if (f.mCur >= 0 && (s === 's07' || s === 's08a' || s === 's08b')) return this.leaveDev();
     if (s === 's10' && f.multi) return this.go('s18', -1);
     if (s === 's15') return this.go(this.state.slipBack || 's14', -1);
-    const map = { s13: 's02', s14: 's02', s17: 's16', s16: 's02', s03: 's02', s18: 's02', s19: 's02', s21: 's02' }; if (map[s]) return this.go(map[s], -1);
+    if (f.manual && (s === 's07' || s === 's08a')) return this.go(s === 's07' ? 'm02' : 'm03', -1);
+    const map = { s13: 's02', s14: 's02', s17: 's16', s16: 's02', s03: 's02', s18: 's02', s19: 's02', s21: this.state.histFrom === 'hist' ? 'hist' : 's02', hist: 's02', m01: 's02', m02: 'm01', m03: 's07' }; if (map[s]) return this.go(map[s], -1);
     const i = IDX(s); if (i > 0) this.go(FLOW[i - 1][0], -1);
   }
+  // demo stand-in for the clip the customer app keeps during the auto test
+  playEv(k) { try { this.evCtx && this.evCtx.close(); } catch (e) {} this.evCtx = null; if (this.state.evPlay === k) return this.setState({ evPlay: null });
+    try { const A = new (window.AudioContext || window.webkitAudioContext)(); this.evCtx = A; const o = A.createOscillator(), g = A.createGain();
+      o.type = k === 'mic' ? 'sine' : 'triangle'; o.frequency.setValueAtTime(k === 'top' ? 660 : k === 'bot' ? 440 : 1000, A.currentTime); if (k !== 'mic') o.frequency.linearRampToValueAtTime(k === 'top' ? 880 : 660, A.currentTime + 2.4);
+      g.gain.setValueAtTime(0.0001, A.currentTime); g.gain.exponentialRampToValueAtTime(0.18, A.currentTime + 0.05); g.gain.setValueAtTime(0.18, A.currentTime + 2.3); g.gain.exponentialRampToValueAtTime(0.0001, A.currentTime + 2.5);
+      o.connect(g); g.connect(A.destination); o.start(); o.stop(A.currentTime + 2.5); } catch (e) {}
+    this.setState({ evPlay: k }); clearTimeout(this.evT); this.evT = setTimeout(() => this.setState({ evPlay: null }), 2500); }
   photoCount(f) { return f.photos.filter(Boolean).length + f.media.filter(m => m.t === 'p').length; }
   imeiShown(f) { return f.chk.imei === 1 && /^\d{15}$/.test(f.imeiReal) ? f.imeiReal : f.ocr.imei; }
   price(f) {
-    f = f || this.state.f; let total = this.curDev(f).base; let block = '', stop = '';
+    f = f || this.state.f; if (f.manual) return { total: this.curDev(f).base, block: '', stop: f.mx.lock === 1 ? 'icloud' : '' };
+    let total = this.curDev(f).base; let block = '', stop = '';
     if (f.cond < 0) block = 'เลือกสภาพตัวเครื่อง'; else total -= CONDS[f.cond][1];
     chkList(f.os).forEach(c => {
       if (f.chk[c.k] !== 1) return;
@@ -1673,18 +1955,18 @@ class Component extends DCLogic {
     if (this.photoCount(f) < 6) block = block || 'ถ่ายรูปอย่างน้อย 6 รูป';
     return { total, block, stop };
   }
-  mActive(f) { return f.mDev.filter(d => !d.out); }
+  mActive(f) { return f.mDev.filter(d => !d.out && !d.cx); }
   campAmt(D) { return (D.camps || []).reduce((a, c) => a + c[1], 0); }
-  payTotal(f) { return f.multi ? this.mActive(f).reduce((a, d) => a + (d.price || 0), 0) : this.price(f).total + this.campAmt(this.curDev(f)); }
+  payTotal(f) { return f.multi ? this.mActive(f).reduce((a, d) => a + (d.price || 0), 0) : f.cx ? 0 : this.price(f).total + this.campAmt(this.curDev(f)); }
   sellerName(f) { return f.doc === 'passport' ? (f.pName || OCR_PASS.pName) : (f.name || ocrIdOf(f).name); }
   ppMasked(f) { if (f.ppMode === 'phone') { const v = f.ppPhone || '0812344417'; return v.slice(0, 2) + 'x-xxx-' + v.slice(-4); } const v = f.ppId || ocrIdOf(f).idNo; return v[0] + '-xxxx-xxxxx-' + v.slice(10, 12) + '-' + v[12]; }
   snapshotJob(f) {
     const snap = {}; CHECK_KEYS.forEach(k => { snap[k] = f[k]; });
-    const devs = f.multi ? this.mActive(f).map(d => { const M = M_DEV[d.i]; return [M.model, M.imei, M.dc, d.price || 0, d.snap]; }) : [[DEVS[f.os].model, this.imeiShown(f), DEVS[f.os].dc, this.payTotal(f), snap]];
+    const devs = f.multi ? this.mActive(f).map(d => { const M = M_DEV[d.i]; return [M.model, M.imei, M.dc, d.price || 0, d.snap]; }) : [[this.curDev(f).model, f.manual ? f.mx.sn : this.imeiShown(f), this.curDev(f).dc, this.payTotal(f), snap, f.manual ? 'Serial' : 'IMEI']];
     const camps = [...new Set((f.multi ? this.mActive(f).map(d => M_DEV[d.i]) : [DEVS[f.os]]).reduce((a, D) => a.concat((D.camps || []).map(c => c[0])), []))];
     const isCash = f.pay === 'cash'; const src = SOURCES.find(o => o[0] === f.src);
-    const to = isCash ? null : f.pay === 'promptpay' ? ['pp', this.ppMasked(f)] : f.bankMode === 'manual' && f.bank && f.acct.length >= 10 ? [f.bank, 'xxx-x-x' + f.acct.slice(-5, -1) + '-x'] : ['kbank', 'xxx-x-x5316-x'];
-    return { cur: true, devs, st: 'รับซื้อสำเร็จ', time: isCash ? '14:49' : '14:51', pay: f.pay, to, seller: this.sellerName(f), buy: f.multi ? BUY_MULTI : BUY_MAIN, camps, src: f.multi ? 'ตามแต่ละเครื่อง' : (src ? src[1] : '-'), slips: isCash ? [] : [['14:51', '2026102914510482']] };
+    const to = isCash ? STAFF_TO : f.pay === 'promptpay' ? ['pp', this.ppMasked(f)] : f.bankMode === 'manual' && f.bank && f.acct.length >= 10 ? [f.bank, 'xxx-x-x' + f.acct.slice(-5, -1) + '-x'] : ['kbank', 'xxx-x-x5316-x'];
+    return { cur: true, devs, st: 'รับซื้อสำเร็จ', time: isCash ? '14:53' : '14:51', pay: f.pay, to, seller: this.sellerName(f), buy: f.multi ? BUY_MULTI : BUY_MAIN, camps, src: f.multi ? 'ตามแต่ละเครื่อง' : (src ? src[1] : '-'), slips: [['14:51', '2026102914510482']] };
   }
   sigPos(e) { const cv = this.sigRef.current; const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; }
   drawSample() {
@@ -1692,6 +1974,45 @@ class Component extends DCLogic {
     ctx.beginPath(); ctx.moveTo(120, 240); ctx.bezierCurveTo(180, 100, 230, 320, 290, 200); ctx.bezierCurveTo(340, 110, 380, 300, 450, 210); ctx.bezierCurveTo(500, 150, 540, 260, 590, 190); ctx.stroke();
   }
 
+  mxVals(f, chip, segBtn) {
+    const t = mxType(f), mx = f.mx, setMx = o => this.setF({ mx: Object.assign({}, f.mx, o) });
+    const typing = !t.models.length || mx.model === -2, name = mxName(f);
+    const snBad = mx.sn && !SN_OK(mx.sn), imeiBad = mx.imei && !/^\d{15}$/.test(mx.imei);
+    const idBlock = !name ? (typing ? 'พิมพ์รุ่นก่อน' : 'เลือกรุ่นก่อน') : t.sizes && mx.size < 0 ? 'เลือกขนาดหน้าปัด' : !mx.sn ? 'กรอก Serial ก่อน' : snBad ? 'Serial ยังไม่ครบ' : !mx.snPhoto ? 'ถ่ายรูปป้ายเลข Serial' : imeiBad ? 'IMEI ต้องครบ 15 หลัก' : '';
+    const shotN = mx.shots.length, stop = mx.lock === 1;
+    const block = mx.cond < 0 ? 'เลือกสภาพภายนอก' : '';
+    const pickC = (on, fn, name2) => Object.assign({ name: name2, on, pick: fn }, chip(on));
+    const seg = (v, i, set, row) => { const A = segBtn(v === 0, false), B = segBtn(v === 1, true); return Object.assign({ aOn: v === 0, bOn: v === 1, aBg: A.bg, aFg: A.fg, bBg: B.bg, bFg: B.fg, setA: () => set(0), setB: () => set(1), showStop: false }, row); };
+    const checks = t.checks.map((n, i) => seg(mx.chk[i] || 0, i, v => setMx({ chk: Object.assign({}, mx.chk, { [i]: v }) }), { name: n, sub: '', a: 'ปกติ', b: 'มีปัญหา' }));
+    if (t.lock) checks.push(seg(mx.lock, 0, v => setMx({ lock: v }), { name: t.lock, sub: 'ยังติด รับซื้อไม่ได้', a: 'ออกแล้ว', b: 'ยังติด' }));
+    checks.forEach((c, i) => { c.line = i === checks.length - 1 ? 'transparent' : '#F5F5F5'; if (t.lock && i === checks.length - 1) c.showStop = stop; });
+    return {
+      mx, mxTypeName: t.n,
+      mxTypes: MX_TYPES.map(x => ({ name: x.n, sub: x.sub, icon: I(x.ic, 26), bd: f.manual && mx.type === x.k && name ? '#1A1A1A' : 'transparent',
+        pick: () => { if (mx.type !== x.k) this.setF({ mx: freshMx(x.k), color: '' }); this.go('m02', 1); } })),
+      mxHasModels: t.models.length > 0, mxTyping: typing, mxOwnPh: t.models.length ? 'พิมพ์ยี่ห้อและรุ่น' : 'พิมพ์ประเภทและรุ่น เช่น ลำโพง JBL Flip 6',
+      mxModels: t.models.map((n, i) => [n, i]).concat([['พิมพ์รุ่นเอง', -2]]).map(m => pickC(mx.model === m[1], () => setMx({ model: m[1] }), m[0])),
+      setMxOwn: e => setMx({ own: e.target.value }),
+      mxHasSizes: !!t.sizes, mxSizes: (t.sizes || []).map((n, i) => pickC(mx.size === i, () => setMx({ size: i }), n)),
+      setMxSn: e => setMx({ sn: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 14) }), scanMxSn: () => { setMx({ sn: t.sn }); this.toastMsg('อ่าน Serial จากบาร์โค้ดแล้ว'); },
+      mxSnCls: snBad ? 'warn' : '', mxSnHint: SN_OK(mx.sn) ? 'Serial ครบ ' + mx.sn.length + ' ตัว' : 'ตัวอักษรอังกฤษและตัวเลข 8 ถึง 14 ตัว', mxSnHintFg: SN_OK(mx.sn) ? '#1B6B33' : '#5C5A55',
+      mxNoSnPhoto: !mx.snPhoto, takeMxSnPhoto: () => setMx({ snPhoto: true }),
+      mxHasImei: !!t.imei, setMxImei: e => setMx({ imei: e.target.value.replace(/\D/g, '').slice(0, 15) }), mxImeiCls: imeiBad ? 'warn' : '',
+      setMxColor: e => this.setF({ color: e.target.value }),
+      mxIdOk: !idBlock, mxIdNotOk: !!idBlock, mxIdBlock: idBlock, toS07Manual: () => this.go('s07', 1),
+      mxConds: CONDS.map((c, i) => pickC(mx.cond === i, () => setMx({ cond: i }), c[0])),
+      mxShotCount: 'ถ่ายแล้ว ' + shotN + ' รูป', mxShotFg: shotN ? '#1B6B33' : '#5C5A55',
+      mxShots: t.shots.map((n, i) => { const on = mx.shots.includes(i); return { name: n, aria: (on ? 'ถ่ายแล้ว ' : 'ถ่ายรูป ') + n, icon: I(on ? 'check' : 'camera', 22, on ? '#1B6B33' : '#1A1A1A'), bg: on ? '#E4F4E8' : '#fff', fg: on ? '#1B6B33' : '#1A1A1A', bd: on ? '1.5px solid #E4F4E8' : '1.5px dashed #8A8A8A', tap: () => { if (!on) setMx({ shots: mx.shots.concat([i]) }); } }; }),
+      mxMoreShot: () => this.toastMsg('เปิดกล้องหรือคลังรูป'),
+      mxChecks: checks,
+      mxBoxOpts: ['มีกล่อง', 'ไม่มีกล่อง'].map((n, i) => { const B2 = segBtn(mx.box === i, false); return { name: n, on: mx.box === i, bg: B2.bg, fg: B2.fg, pick: () => setMx({ box: i }) }; }),
+      mxAccs: t.acc.map(n => { const on = mx.acc.includes(n); return Object.assign({ name: n, on, toggle: () => setMx({ acc: on ? mx.acc.filter(x => x !== n) : mx.acc.concat([n]) }) }, chip(on)); }),
+      setMxNote: e => setMx({ note: e.target.value }),
+      mxCanSend: !stop && !block, mxCannot: !stop && !!block, mxBlock: block, mxStop: stop,
+      startScan: () => this.go('s03', 1),
+      startManual: () => { this.setF(Object.assign(freshCheck(f.os, DEVS[f.os]), { multi: false, mCur: -1, manual: true, color: '' })); this.go('m01', 1); }
+    };
+  }
   renderVals() {
     const s = this.state, f = s.f, id = s.screen; const is = {}; is[id] = true;
     const ic = {}; Object.keys(P).forEach(k => ic[k] = I(k)); ic.xs = I('x', 14, '#1A1A1A', 2.4);
@@ -1699,16 +2020,23 @@ class Component extends DCLogic {
     const step = STEP[id]; const isJob = step !== undefined;
     const dev = this.curDev(f);
     const pr = this.price();
+    // Q-07/Q-08: after signing, a device can only be cancelled through back-office approval
+    const cxSrc = f.multi ? f.mDev.map((d, k) => ({ d, k })).filter(x => !x.d.out).map(x => [x.k, M_DEV[x.d.i].model, x.d.price || 0, x.d.cx || '']) : [[-1, dev.model, pr.total + this.campAmt(dev), f.cx]];
+    const cxWaitN = cxSrc.filter(r => r[3] === 'wait').length, cxAllDone = cxSrc.length > 0 && cxSrc.every(r => r[3] === 'done');
+    const cxFlip = to => this.setF(Object.assign({ mDev: f.mDev.map(d => d.cx === 'wait' ? Object.assign({}, d, { cx: to }) : d) }, f.cx === 'wait' ? { cx: to } : {}));
+    const askCx = (k, model) => { this.setF({ nsR: -1, nsNote: '' }); this.setState({ sheet: { isNotSell: true, cx: true, k, model } }); };
+    const cxSt = c => c === 'wait' ? 'รอหลังบ้านยืนยันยกเลิก' : c === 'done' ? 'ยกเลิกแล้ว' : '';
     const active = this.mActive(f); const multiJob = f.multi;
     const mCurOn = f.mCur >= 0 && !!f.mDev[f.mCur];
     const payTotal = this.payTotal(f); const payTxt = fmt(payTotal); const finTxt = fmt(pr.total + this.campAmt(dev));
     const imeiShown = this.imeiShown(f);
     const sellerName = this.sellerName(f);
     let jobPrice, jobPriceLabel;
-    if (id === 's05' || id === 's07') { jobPrice = fmt(dev.base); jobPriceLabel = 'ราคาประเมิน'; }
+    if (f.manual && ['s07', 'm03', 's08a'].includes(id)) { jobPrice = '-'; jobPriceLabel = 'รอตั้งราคา'; }
+    else if (id === 's05' || id === 's07') { jobPrice = fmt(dev.base); jobPriceLabel = 'ราคาประเมิน'; }
     else if (id === 's06' || id === 's08a') { jobPrice = pr.stop ? '-' : fmt(pr.total); jobPriceLabel = 'ราคาระบบ'; }
     else if (id === 's08b' && mCurOn) { jobPrice = finTxt; jobPriceLabel = 'ราคาสุดท้าย'; }
-    else { jobPrice = payTxt; jobPriceLabel = multiJob ? 'รวม ' + active.length + ' เครื่อง' : 'ราคาสุดท้าย'; }
+    else { jobPrice = multiJob ? payTxt : finTxt; jobPriceLabel = multiJob ? 'รวม ' + active.length + ' เครื่อง' : 'ราคาสุดท้าย'; }
     const multiHead = multiJob && ['s10', 's11', 's12', 's13', 's14'].includes(id);
     const osLabel = f.os === 'ios' ? 'สลับเครื่องเป็น Android' : 'สลับเครื่องเป็น iPhone';
     const osDemo = { label: osLabel, fn: () => this.setOs(f.os === 'ios' ? 'android' : 'ios') };
@@ -1718,26 +2046,29 @@ class Component extends DCLogic {
     if (id === 's03' && !batch) { demos.push({ label: 'จำลอง QR หมดอายุ', fn: () => this.setState({ scan: 'expired' }) }); demos.push({ label: 'จำลอง QR ใช้ไปแล้ว', fn: () => this.setState({ scan: 'used' }) }); demos.push(osDemo); }
     if (id === 's03' && batch) demos.push({ label: 'สแกนอีกเครื่อง', fn: () => this.addScan(this.nextUnscanned(f)) });
     if (id === 's05') { if (!mCurOn) demos.push(osDemo); demos.push({ label: 'เปิดภาพแคปเต็มจอ', fn: () => this.setState({ viewer: { k: 'bat', title: 'ภาพแคป สุขภาพแบต', path: SHOTS[0][2], head: SHOTS[0][3], label: SHOTS[0][4], val: dev.bat } }) }); }
-    if (id === 's06') { if (!mCurOn) { demos.push(osDemo); demos.push({ label: 'จำลอง iCloud ยังติด', fn: () => this.setF({ os: 'ios', ocr: { bat: DEVS.ios.bat, imei: DEVS.ios.imei, parts: DEVS.ios.parts }, chk: Object.assign({}, f.chk, { lock: 1 }) }) }); } demos.push({ label: 'จำลอง IMEI ไม่ตรง', fn: () => this.setF({ chk: Object.assign({}, f.chk, { imei: 1 }) }) }); demos.push({ label: 'จำลองรอกล่อง', fn: () => this.setF({ box: 2 }) }); }
+    if (id === 's06') { if (!mCurOn) { demos.push(osDemo); demos.push({ label: 'จำลอง iCloud ยังติด', fn: () => this.setF({ os: 'ios', ocr: { bat: DEVS.ios.bat, imei: DEVS.ios.imei, parts: DEVS.ios.parts, mdl: DEVS.ios.mdl, sn: DEVS.ios.sn }, chk: Object.assign({}, f.chk, { lock: 1 }) }) }); } demos.push({ label: 'จำลอง IMEI ไม่ตรง', fn: () => this.setF({ chk: Object.assign({}, f.chk, { imei: 1 }) }) }); demos.push({ label: 'จำลองรอกล่อง', fn: () => this.setF({ box: 2 }) }); demos.push({ label: s.manyCol ? 'กลับเป็นสีตามรุ่น' : 'จำลองรุ่นที่มี 10 สี', fn: () => { if (!s.manyCol && f.os === 'ios' && !mCurOn) this.setOs('android'); this.setState({ manyCol: !s.manyCol }); this.setF({ color: '' }); } }); }
+    if (id === 'm02') demos.push({ label: 'กรอกให้ครบ', fn: () => { const t = mxType(f); this.setF({ mx: Object.assign({}, f.mx, { model: t.models.length ? 0 : -2, own: t.models.length ? '' : 'ลำโพง JBL Flip 6', size: t.sizes ? 2 : -1, sn: t.sn, snPhoto: true }) }); } });
+    if (id === 'm03') { demos.push({ label: 'ถ่ายรูปและเลือกสภาพ', fn: () => this.setF({ mx: Object.assign({}, f.mx, { cond: 1, shots: [0, 1, 2, 3] }) }) }); demos.push({ label: 'จำลองติดบัญชี', fn: () => this.setF({ mx: Object.assign({}, f.mx, { type: f.mx.type === 'pencil' || f.mx.type === 'other' ? 'pods' : f.mx.type, lock: 1 }) }) }); }
     if (id === 's08a') demos.push({ label: 'หลังบ้านยืนยันราคา', fn: () => this.go('s08b', 1) });
     if (id === 's08b') demos.push({ label: 'ลูกค้าไม่ขาย เลือกเหตุผล', fn: () => this.setState({ sheet: { isNotSell: true } }) });
     if (id === 's10') { demos.push({ label: 'กรอกให้ครบ', fn: () => this.fillId(f.doc) }); demos.push({ label: f.doc === 'id' ? 'ดูแบบหนังสือเดินทาง' : 'ดูแบบบัตรประชาชน', fn: () => this.fillId(f.doc === 'id' ? 'passport' : 'id') }); demos.push({ label: 'จำลองผู้ขายอายุ 18 ปี', fn: () => { this.fillId(f.doc); this.setF({ birthMinor: true, minor: true, minorAuto: true }); } }); }
     if (id === 's11') demos.push({ label: 'เซ็นชื่อตัวอย่าง', fn: () => { this.drawSample(); this.setF({ signed: true }); } });
-    if (id === 's12') { demos.push({ label: 'โอนเงิน กรอกให้ครบ', fn: () => this.setF({ pay: 'transfer', bankImg: true, acctOk: true }) }); demos.push({ label: 'โอนเงิน เลือกธนาคารเอง', fn: () => this.setF({ pay: 'transfer', bankMode: 'manual', bank: 'kbank', acct: '0418853162', acctOk: true }) }); demos.push({ label: 'พร้อมเพย์ กรอกให้ครบ', fn: () => this.setF({ pay: 'promptpay', ppMode: 'phone', ppPhone: '0812344417', acctOk: true }) }); demos.push({ label: 'เงินสด กรอกให้ครบ', fn: () => this.setF({ pay: 'cash', cashPhoto: true, cashCounted: true }) }); }
-    if (id === 's13') { demos.push({ label: 'หลังบ้านแนบสลิป', fn: () => this.s13Run(1) }); demos.push({ label: 'หลังบ้านแจ้งบัญชีมีปัญหา', fn: () => { this.timers.forEach(clearTimeout); this.timers = []; this.setState({ s13p: -1 }); } }); }
+    if (id === 's12') { demos.push({ label: 'โอนเงิน กรอกให้ครบ', fn: () => this.setF({ pay: 'transfer', bankImg: true, acctOk: true }) }); demos.push({ label: 'โอนเงิน เลือกธนาคารเอง', fn: () => this.setF({ pay: 'transfer', bankMode: 'manual', bank: 'kbank', acct: '0418853162', acctOk: true }) }); demos.push({ label: 'พร้อมเพย์ กรอกให้ครบ', fn: () => this.setF({ pay: 'promptpay', ppMode: 'phone', ppPhone: '0812344417', acctOk: true }) }); demos.push({ label: 'เลือกเงินสด', fn: () => this.setF({ pay: 'cash' }) }); }
+    if (id === 's13') { demos.push({ label: f.pay === 'cash' ? 'หลังบ้านโอนเข้าบัญชีพนักงาน' : 'หลังบ้านแนบสลิป', fn: () => this.s13Run(1) }); if (f.pay === 'cash') demos.push({ label: 'ถ่ายรูปส่งมอบและติ๊กนับเงิน', fn: () => this.setF({ cashPhoto: true, cashCounted: true }) }); else demos.push({ label: 'หลังบ้านแจ้งบัญชีมีปัญหา', fn: () => { this.timers.forEach(clearTimeout); this.timers = []; this.setState({ s13p: -1 }); } }); demos.push({ label: f.pay === 'cash' ? 'ดูแบบโอนให้ลูกค้า' : 'ดูแบบเงินสด', fn: () => this.setF({ pay: f.pay === 'cash' ? 'transfer' : 'cash' }) }); }
+    if (cxWaitN) { demos.push({ label: 'หลังบ้านยืนยันยกเลิก', fn: () => { cxFlip('done'); this.toastMsg('หลังบ้านยืนยันยกเลิกแล้ว'); } }); demos.push({ label: 'หลังบ้านไม่ยืนยันยกเลิก', fn: () => { cxFlip(''); this.toastMsg('หลังบ้านไม่ยืนยันยกเลิก เครื่องกลับเข้ารายการ'); } }); }
     if (id === 's14') { demos.push({ label: 'พิมพ์ QR ติดเครื่อง', fn: () => this.openPrint(null, 0) }); demos.push({ label: multiJob ? 'ดูแบบเครื่องเดียว' : 'ดูแบบหลายเครื่อง 3 ใบ', fn: () => { const nf = Object.assign({}, f, multiJob ? { multi: false } : { multi: true, mDev: [4, 4, 4].map((st, k) => ({ i: k, st, out: false, price: this.defPrice(k), snap: null })) }); this.setState({ f: nf, doneJob: this.snapshotJob(nf), printed: {} }); } }); demos.push({ label: f.pay === 'cash' ? 'ดูแบบโอนเงิน' : 'ดูแบบจ่ายเงินสด', fn: () => { const nf = Object.assign({}, f, { pay: f.pay === 'cash' ? 'transfer' : 'cash' }); this.setState({ f: nf, doneJob: this.snapshotJob(nf) }); } }); }
     if (id === 's18') { demos.push({ label: 'หลังบ้านยืนยันเครื่องที่ส่งแล้ว', fn: () => this.setF({ mDev: f.mDev.map(d => d.st === 3 ? Object.assign({}, d, { st: 4, price: d.price || this.defPrice(d.i) }) : d) }) }); demos.push({ label: 'ทางลัด ตรวจครบทุกเครื่อง', fn: () => this.setF({ mDev: f.mDev.map(d => d.out ? d : Object.assign({}, d, { st: 4, price: d.price || this.defPrice(d.i) })) }) }); }
     if (id === 's19') { demos.push({ label: 'จำลองสแกนซ้ำ', fn: () => { if (!s.whList.length) { this.setState({ whList: [0] }); } this.setState({ whLast: { kind: 'dup', k: s.whList[0] || 0, n: 1 } }); } }); demos.push({ label: 'จำลอง QR ไม่พบ', fn: () => this.whScanOne(-1) }); }
     if (id === 's21') { demos.push({ label: 'ดูงานเครื่องเดียว', fn: () => this.setState({ hist: JOBS[0] }) }); demos.push({ label: 'ดูงานหลายเครื่อง', fn: () => this.setState({ hist: JOBS[2] }) }); demos.push({ label: 'ดูงานรอโอนเงิน', fn: () => this.setState({ hist: JOBS[1] }) }); demos.push({ label: 'ดูงานจ่ายเงินสด', fn: () => this.setState({ hist: JOBS[4] }) }); }
-    const pkTarget = id === 's06' ? 'media' : id === 's10' ? 'idCard' : id === 's12' ? (f.pay === 'cash' ? 'cash' : 'bank') : '';
+    const pkTarget = id === 's06' ? 'media' : id === 's10' ? 'idCard' : id === 's12' ? (f.pay === 'cash' ? '' : 'bank') : id === 's13' && f.pay === 'cash' ? 'cash' : '';
     if (pkTarget) { demos.push({ label: 'เปิดตัวเลือกอัปโหลด', fn: () => { if (id === 's12' && f.pay !== 'cash') this.setF({ pay: 'transfer', bankMode: 'up' }); this.openPk(pkTarget, pkTarget === 'idCard' ? ID_SHOTS[f.doc][1][1] : ''); } }); demos.push({ label: s.pkPlat === 'android' ? 'ตัวเลือกแบบ iPhone' : 'ตัวเลือกแบบ Android', fn: () => this.setState({ pkPlat: s.pkPlat === 'android' ? 'ios' : 'android' }) }); }
     const mkSrc = sid => { try { const u = new URL(location.href); u.searchParams.set('bare', '1'); u.searchParams.set('screen', sid); u.searchParams.delete('state'); u.hash = ''; return u.toString(); } catch (e) { return '?bare=1&screen=' + sid; } };
     const segBtn = (on, bad) => on ? { bg: bad ? '#B3261E' : '#1A1A1A', fg: '#fff' } : { bg: 'transparent', fg: '#444' };
     // S-10 identity
     const isPass = f.doc === 'passport';
     const idValid = /^\d{13}$/.test(f.idNo); const pNoValid = /^[A-Z0-9]{6,9}$/.test(f.pNo);
-    const idShotCount = (f.idPhoto ? 1 : 0) + (f.idCard ? 1 : 0);
-    const idBlock = idShotCount < 2 ? 'ถ่ายรูปให้ครบ 2 รูป'
+    const idShotCount = f.idCard ? 1 : 0;
+    const idBlock = !f.idCard ? (isPass ? 'ถ่ายหน้าข้อมูลหนังสือเดินทางก่อน' : 'ถ่ายรูปบัตรประชาชนด้านหน้าก่อน')
       : !isPass && !f.name.trim() ? 'กรอกชื่อ-นามสกุล' : !isPass && !idValid ? 'กรอกเลขบัตรให้ครบ 13 หลัก'
       : isPass && !f.pName.trim() ? 'กรอกชื่อตามหนังสือเดินทาง' : isPass && !pNoValid ? 'กรอกเลขหนังสือเดินทางให้ถูก' : isPass && !f.pNat.trim() ? 'กรอกสัญชาติ'
       : f.minor && !f.gPhoto ? 'ถ่ายรูปบัตรผู้ปกครองก่อน' : !f.owner || !f.pdpa ? 'ติ๊กยืนยันทั้ง 2 ข้อ' : '';
@@ -1749,9 +2080,10 @@ class Component extends DCLogic {
     const ppValid = ppIsPhone ? /^0\d{9}$/.test(f.ppPhone) : /^\d{13}$/.test(f.ppId);
     const bankHas = isPP ? ppValid : f.bankMode === 'up' ? f.bankImg : (!!f.bank && f.acct.length >= 10);
     const bankBlock = !bankHas ? (isPP ? (ppIsPhone ? 'กรอกเบอร์พร้อมเพย์ให้ครบ 10 หลัก' : 'กรอกเลขบัตรให้ครบ 13 หลัก') : f.bankMode === 'up' ? 'อัปโหลดรูปบัญชีก่อน' : !f.bank ? 'เลือกธนาคารก่อน' : 'กรอกเลขบัญชีให้ครบ') : !f.acctOk ? (isPP ? 'ติ๊กยืนยันเลขพร้อมเพย์ก่อน' : 'ติ๊กยืนยันชื่อบัญชีก่อน') : '';
-    const cashBlock = payTotal > 28200 ? 'เงินสดไม่พอ ใช้โอนเงิน' : !f.cashPhoto ? 'ถ่ายรูปตอนส่งมอบเงินก่อน' : !f.cashCounted ? 'ติ๊กว่าลูกค้านับเงินครบ' : '';
+    const cashBlock = !f.cashPhoto ? 'ถ่ายรูปตอนส่งมอบเงินก่อน' : !f.cashCounted ? 'ติ๊กว่าลูกค้านับเงินครบ' : '';
     const selBank = bankOf(f.bank);
-    const nsOther = f.nsR === REASONS.length - 1; const nsBlock = f.nsR < 0 ? 'เลือกเหตุผลก่อน' : nsOther && !f.nsNote.trim() ? 'ใส่รายละเอียดเพิ่มเติมก่อน' : '';
+    const payBlock = cxAllDone ? '' : payTotal === 0 ? 'รอหลังบ้านยืนยันยกเลิก' : isCash ? '' : bankBlock;
+    const nsList = s.sheet && s.sheet.cx ? CX_REASONS : REASONS; const nsOther = f.nsR === nsList.length - 1; const nsBlock = f.nsR < 0 ? 'เลือกเหตุผลก่อน' : nsOther && !f.nsNote.trim() ? 'ใส่รายละเอียดเพิ่มเติมก่อน' : '';
     const src = SOURCES.find(o => o[0] === f.src); const refNeed = src && src[2];
     const srcBlock = !src ? 'เลือกช่องทาง' : f.src === 'other' && !f.srcOther.trim() ? 'ระบุช่องทาง' : refNeed && !f.ref.trim() ? 'ช่องทางนี้ต้องใส่เลขอ้างอิง' : '';
     const tlEl = st => st === 'done' ? badge('#1B6B33', '#fff', 'check') : st === 'fail' ? stEl('f') : st === 'run' ? stEl('run') : stEl('wait');
@@ -1759,10 +2091,10 @@ class Component extends DCLogic {
     const searchQ = f.search.replace(/\D/g, '');
     const stockList = STOCK.map((d, i) => ({ d, i })).filter(x => !searchQ || x.d[1].includes(searchQ));
     const selCount = f.sel.length; const allSel = STOCK.every((_, i) => f.sel.includes(i));
-    const tabs = [['s02', 'หน้าแรก', 'home'], ['list', 'รายการ', 'list'], ['s03', 'สแกน', 'scan'], ['s16', 'เครื่องที่ถือ', 'box'], ['acct', 'บัญชี', 'user']].map(t => {
+    const tabs = [['s02', 'หน้าแรก', 'home'], ['hist', 'รายการ', 'list'], ['s03', 'สแกน', 'scan'], ['s16', 'เครื่องที่ถือ', 'box'], ['acct', 'บัญชี', 'user']].map(t => {
       const center = t[0] === 's03', cur = id === t[0];
       return { name: t[1], label: center ? '' : t[1], icon: I(t[2], center ? 28 : 24, center ? '#1A1A1A' : cur ? '#1A1A1A' : '#5C5A55'), fg: cur ? '#1A1A1A' : '#5C5A55', cur: cur ? 'page' : 'false',
-        bg: center ? '#FAD20E' : 'transparent', sz: center ? '60px' : '28px', mt: center ? '-22px' : '0', go: () => { if (t[0] === 'list') return this.toastMsg('ตัวอย่างนี้ใช้รายการวันนี้ในหน้าแรก'); if (t[0] === 'acct') return this.toastMsg('ตัวอย่างนี้ไม่มีหน้าบัญชี'); this.go(t[0], IDX(t[0]) > IDX(id) ? 1 : -1); } };
+        bg: center ? '#FAD20E' : 'transparent', sz: center ? '60px' : '28px', mt: center ? '-22px' : '0', go: () => { if (center) return this.setState({ sheet: { isStart: true } }); if (t[0] === 'acct') return this.toastMsg('ตัวอย่างนี้ไม่มีหน้าบัญชี'); this.go(t[0], IDX(t[0]) > IDX(id) ? 1 : -1); } };
     });
     const sheet = s.sheet || {};
     // S-06 media
@@ -1771,7 +2103,7 @@ class Component extends DCLogic {
     const curJob = s.done && s.doneJob ? s.doneJob : s.cancelled ? { cur: true, devs: [[dev.model, imeiShown, dev.dc, 0]], st: 'ไม่ขาย', time: '14:40', reason: s.cancelled, seller: '-', buy: '', camps: [], src: src ? src[1] : '-', slips: [] } : null;
     const allJobs = (curJob ? [curJob] : []).concat(JOBS.slice().sort((a, b) => b.time.localeCompare(a.time)));
     const boughtJobs = allJobs.filter(j => j.st === 'รับซื้อสำเร็จ');
-    const mDoneN = active.filter(d => d.st === 4).length, mPending = active.length - mDoneN, mOut = f.mDev.length - active.length;
+    const mDoneN = active.filter(d => d.st === 4).length, mPending = active.length - mDoneN, mOut = f.mDev.filter(d => d.out).length, mCx = f.mDev.filter(d => !d.out && d.cx).length;
     const mTotal = active.filter(d => d.st === 4).reduce((a, d) => a + (d.price || 0), 0);
     const hasMultiJob = f.mDev.length > 0 && !(s.done && multiJob);
     const hasTodo = s.confirmed && !s.done && !s.cancelled;
@@ -1794,14 +2126,14 @@ class Component extends DCLogic {
       : whL.kind === 'dup' ? { bg: '#FFF1D6', fg: '#7A4A00', icon: I('info', 24, '#7A4A00'), title: 'สแกนซ้ำ อยู่ในรายการแล้ว', sub: whP[0] + ' ลำดับที่ ' + whL.n }
       : { bg: '#FDECEC', fg: '#B3261E', icon: I('x', 24, '#B3261E', 2.2), title: 'ไม่พบ QR นี้', sub: 'ไม่มีในระบบ ตรวจสติกเกอร์ หรือแจ้งหลังบ้าน' };
     // calendar sheet
-    const calM = s.calM || f.boxDue.slice(0, 7); const cy = +calM.slice(0, 4), cm = +calM.slice(5, 7); const calPick = s.calPick || f.boxDue;
+    const isH = s.calFor === 'hist'; const calM = s.calM || f.boxDue.slice(0, 7); const cy = +calM.slice(0, 4), cm = +calM.slice(5, 7); const calPick = s.calPick || (isH ? (s.histDay || TODAY_ISO) : f.boxDue);
     const calCells = (() => { const off = new Date(cy, cm - 1, 1).getDay(), days = new Date(cy, cm, 0).getDate(); const out = [];
       for (let k = 0; k < 42; k++) { const d = k - off + 1; if (d < 1 || d > days) { out.push({ real: false }); continue; }
-        const iso = cy + '-' + pad2(cm) + '-' + pad2(d); const dis = iso < TODAY_ISO, on = iso === calPick, today = iso === TODAY_ISO;
+        const iso = cy + '-' + pad2(cm) + '-' + pad2(d); const dis = isH ? iso > TODAY_ISO : iso < TODAY_ISO, on = iso === calPick, today = iso === TODAY_ISO;
         out.push({ real: true, d, on: on ? 'true' : 'false', aria: thDate(iso) + (dis ? ' เลือกไม่ได้' : ''), bg: on ? '#1A1A1A' : 'transparent', fg: on ? '#FFFFFF' : dis ? '#B3B3B3' : '#1A1A1A', bd: on || today ? '#1A1A1A' : 'transparent', fw: on || today ? 500 : 400, cur: dis ? 'default' : 'pointer', pick: () => { if (!dis) this.setState({ calPick: iso }); } }); }
       return out; })();
     const shiftM = n => { const d = new Date(cy, cm - 1 + n, 1); return d.getFullYear() + '-' + pad2(d.getMonth() + 1); };
-    const calPrevOk = calM > TODAY_ISO.slice(0, 7);
+    const calPrevOk = isH || calM > TODAY_ISO.slice(0, 7); const calNextOk = !isH || calM < TODAY_ISO.slice(0, 7);
     const boxN = daysFromToday(f.boxDue);
     const payTo = (s.doneJob || this.snapshotJob(f)).to; const payToB = payTo ? bankOf(payTo[0]) : null;
     const payRow = isCash || !payTo ? ['วิธีจ่ายเงิน', 'เงินสด', 0, 0, I('cash', 20, '#1A1A1A')] : ['วิธีจ่ายเงิน', payTo[0] === 'pp' ? 'พร้อมเพย์' : payToB ? payToB[1] : '-', 0, 0, bankMark(payTo[0], 28), payTo[1], sellerName];
@@ -1844,11 +2176,11 @@ class Component extends DCLogic {
     })();
     return {
       is, ic, isJob, isPrice: id === 's08a' || id === 's08b', jobPrice, jobPriceLabel, dev,
-      jobTitle: multiHead ? 'รับซื้อ ' + active.length + ' เครื่อง' : dev.model, jobChip: mCurOn && !multiHead ? (f.mCur + 1) + '/' + f.mDev.length : '',
-      jobSub: multiHead ? 'IMEI ' + active.map(d => '…' + M_DEV[d.i].imei.slice(-4)).join(' ') : 'IMEI ' + imeiShown,
+      jobTitle: multiHead ? 'รับซื้อ ' + active.length + ' เครื่อง' : dev.model + (f.color ? ' ' + f.color : ''), jobChip: mCurOn && !multiHead ? (f.mCur + 1) + '/' + f.mDev.length : '',
+      jobSub: multiHead ? 'IMEI ' + active.map(d => '…' + M_DEV[d.i].imei.slice(-4)).join(' ') : f.manual ? 'Serial ' + (f.mx.sn || '-') : 'IMEI ' + imeiShown,
       jobSteps: ['ที่มา', 'ตรวจ', 'ราคา', 'ผู้ขาย', 'จ่ายเงิน'].map((n, i) => ({ name: n, bar: i < step ? '#1B6B33' : i === step ? '#FAD20E' : '#EBEBEB', fg: i <= step ? '#1A1A1A' : '#5C5A55', fw: i === step ? 500 : 400 })),
       showPanel: !this.bare, mainPad: this.bare ? '0' : '20px 16px', scale: s.scale, frameW: Math.round(414 * s.scale), frameH: Math.round(868 * s.scale),
-      padTop: 47, screenBg: id === 's03' ? '#1A1A1A' : '#F5F5F5', sbFg: id === 's03' || s.viewer || (s.pk && (s.pk.kind === 'cam' || s.pk.kind === 'vid')) ? '#fff' : '#1A1A1A', showTabs: id === 's02' || id === 's16',
+      padTop: 47, screenBg: id === 's03' || id === 's19' ? '#1A1A1A' : '#F5F5F5', sbFg: id === 's03' || id === 's19' || s.viewer || (s.pk && (s.pk.kind === 'cam' || s.pk.kind === 'vid')) ? '#fff' : '#1A1A1A', showTabs: id === 's02' || id === 's16' || id === 'hist',
       spin: spinner(), spinA: spinner('#7A4A00'), checkL: I('check', 44, '#fff', 2.6), qrW: qrSvg(482, '#fff'), qrS: qrSvg(77),
       playLabel: s.playing ? 'หยุด' : 'เล่น flow', playIcon: I(s.playing ? 'stop' : 'play', 16, '#fff'),
       togglePlay: () => {
@@ -1861,6 +2193,8 @@ class Component extends DCLogic {
       gridItems: FLOW.map(x => ({ code: x[1], name: x[2], src: mkSrc(x[0]), go: () => { this.setState({ grid: false }); this.go(x[0], 0); } })),
       screens: FLOW.map(x => ({ code: x[1], name: x[2], bg: x[0] === id ? '#FAD20E' : 'transparent', fw: x[0] === id ? 500 : 400, go: () => { clearInterval(this.playIv); this.setState({ playing: false }); this.go(x[0], IDX(x[0]) > IDX(id) ? 1 : -1); } })),
       demos, hasDemos: demos.length > 0 && !this.bare,
+      // manual job M-01 to M-03
+      ...this.mxVals(f, chip, segBtn),
       next: () => this.next(), back: () => this.back(), toHome: () => this.go('s02', -1), toHomeDone: () => { this.setF({ multi: false, mDev: [], mCur: -1 }); this.go('s02', -1); }, toS08b: () => this.go('s08b', 1),
       toS07: () => { this.setF(Object.assign(freshCheck(f.os, DEVS[f.os]), { multi: false, mCur: -1 })); this.go('s07', 1); },
       toMulti: () => this.startBatch(false), toBatch: () => this.startBatch(true), toWh: () => this.go('s19', 1), toBell: () => this.toastMsg('ยังไม่มีการแจ้งเตือนใหม่'), toS18: () => this.go(multiJob ? 's13' : 's18', 1),
@@ -1869,10 +2203,10 @@ class Component extends DCLogic {
       multiQuickSub: f.mDev.length ? 'งานค้าง ' + f.mDev.length + ' เครื่อง' : 'สแกนหลาย QR',
       mJobCount: active.length, mJobSub: multiJob ? 'รอโอนเงิน ยอดรวม ' + payTxt + ' บาท' : 'ยืนยันราคาแล้ว ' + mDoneN + ' จาก ' + active.length + ' เครื่อง',
       todayList: allJobs.slice(0, s.more.today ? 99 : 3).map((j, i, a) => { const tn = tone(j.st); const n = j.devs.length; const tot = jobTotal(j);
-        return { ref: j.buy || j.devs[0][2], model: n > 1 ? 'รับซื้อ ' + n + ' เครื่อง' : j.devs[0][0], imei: n > 1 ? j.devs.map(d => '…' + d[1].slice(-4)).join(' ') : j.devs[0][1], st: j.st,
+        return { ref: j.buy || j.devs[0][2], model: n > 1 ? 'รับซื้อ ' + n + ' เครื่อง' : j.devs[0][0], idL: n > 1 ? 'IMEI' : j.devs[0][5] || 'IMEI', imei: n > 1 ? j.devs.map(d => '…' + d[1].slice(-4)).join(' ') : j.devs[0][1], st: j.st,
           note: j.st === 'ไม่ขาย' ? j.time : j.problem ? 'บัญชีมีปัญหา' : fmt(tot) + ' บาท ' + j.time,
           line: i === a.length - 1 ? 'transparent' : '#F0F0F0', bg: tn.bg, fg: tn.fg, aria: 'ดูรายละเอียด ' + (n > 1 ? 'รับซื้อ ' + n + ' เครื่อง' : j.devs[0][0]) + ' ' + j.st,
-          open: () => { this.setState({ hist: j }); this.go('s21', 1); } }; }),
+          open: () => { this.setState({ hist: j, histFrom: 's02' }); this.go('s21', 1); } }; }),
       scan: { isScanning: !batch && s.scan === 'scanning', isManual: !batch && s.scan === 'manual', isFound: !batch && s.scan === 'found', isBad: !batch && (s.scan === 'expired' || s.scan === 'used'), isBatch: batch, code: f.code,
         badTitle: s.scan === 'expired' ? 'QR นี้หมดอายุแล้ว' : 'QR นี้ใช้ไปแล้ว', badSub: s.scan === 'expired' ? 'ให้ลูกค้าเช็กใหม่ในแอปเพื่อรับ QR ใหม่' : 'ตรวจรหัสกับลูกค้าอีกครั้ง' },
       scanTitle: batch ? 'สแกนหลายเครื่อง' : 'สแกน QR ลูกค้า',
@@ -1895,11 +2229,17 @@ class Component extends DCLogic {
           cust: !edited && custRead, cap: edited ? 'แก้โดยพนักงาน' : 'อ่านจากภาพแล้ว', capFg: edited ? '#7A4A00' : '#5C5A55', aria: 'ดูภาพแคป ' + x[1] + ' เต็มจอ',
           set: e => this.setF({ ocr: Object.assign({}, f.ocr, { [k]: e.target.value }) }),
           open: () => this.setState({ viewer: { k, title: 'ภาพแคป ' + x[1], path: x[2], head: x[3], label: x[4], val: orig } }) }; }),
-      viewerOn: !!s.viewer, vw: s.viewer ? Object.assign({ isShot: !s.viewer.photo, isPhoto: !!s.viewer.photo, cap: s.viewer.photo ? 'ถ่ายตอนส่งมอบเงินให้ลูกค้า' : 'ภาพแคปจากแอปลูกค้า กรอบเหลืองคือค่าที่ระบบอ่าน' }, s.viewer, { size: s.viewer.k === 'imei' ? '20px' : '22px', ff: s.viewer.k === 'imei' ? "'IBM Plex Mono',monospace" : 'inherit' }) : {}, closeViewer: () => this.setState({ viewer: null }),
+      viewerOn: !!s.viewer, vw: s.viewer ? Object.assign({ isShot: !s.viewer.photo && !s.viewer.ev, isPhoto: !!s.viewer.photo, isCams: s.viewer.ev === 'cams', isFlash: s.viewer.ev === 'flash', isTouch: s.viewer.ev === 'touch', isGraph: !!EV_GRAPH[s.viewer.ev],
+        graph: EV_GRAPH[s.viewer.ev] ? { t: EV_GRAPH[s.viewer.ev][0], a: EV_GRAPH[s.viewer.ev][1], b: EV_GRAPH[s.viewer.ev][2], bars: EV_GRAPH[s.viewer.ev][3].map(v => ({ h: v * 2 + 'px' })) } : {}, cells: Array.from({ length: 128 }, () => ({})),
+        cap: s.viewer.ev ? 'เก็บจากแอปลูกค้าตอนตรวจอัตโนมัติ 29 ต.ค. 2569 14:30' : s.viewer.photo ? 'ถ่ายตอนส่งมอบเงินให้ลูกค้า' : 'ภาพแคปจากแอปลูกค้า กรอบเหลืองคือค่าที่ระบบอ่าน' }, s.viewer, { size: ['imei', 'sn', 'mdl'].includes(s.viewer.k) ? '20px' : '22px', ff: ['imei', 'sn', 'mdl'].includes(s.viewer.k) ? "'IBM Plex Mono',monospace" : 'inherit' }) : {}, closeViewer: () => this.setState({ viewer: null }),
+      evGroups: EV.map(g => ({ name: g[0], rows: g[1].map((r, i, a) => { const k = r[3], au = ['mic', 'bot', 'top'].includes(k), on = s.evPlay === k;
+        return { no: 'ข้อ ' + r[0], name: r[1], val: r[2], line: i === a.length - 1 ? 'transparent' : '#F0F0F0', has: !!k, label: au ? (on ? 'หยุด' : 'ฟัง 0:03') : ['cams', 'flash', 'touch'].includes(k) ? 'ดูรูป' : 'ดูกราฟ',
+          icon: I(au ? (on ? 'stop' : 'play') : ['cams', 'flash', 'touch'].includes(k) ? 'image' : 'zoom', 18, '#1A1A1A'), bg: on ? '#FAD20E' : '#FFFFFF', aria: (au ? (on ? 'หยุดเสียง ' : 'ฟังเสียงที่อัดได้ ') : 'ดูหลักฐาน ') + r[1],
+          act: () => au ? this.playEv(k) : this.setState({ viewer: { ev: k, title: 'ข้อ ' + r[0] + ' ' + r[1] } }) }; }) })),
       groups: GROUPS.map((g, gi) => { const open = !!s.expand[gi]; return { name: g[0], score: g[1], open, icon: I(['list', 'scan', 'grid', 'user', 'box'][gi], 22, '#1A1A1A'), bars: g[2].map((it, k) => ({ k, c: it[1] === 'p' ? '#FAD20E' : '#E3E3E3' })), rot: open ? 'rotate(180deg)' : 'none', toggle: () => this.setState({ expand: Object.assign({}, s.expand, { [gi]: !open }) }),
         items: g[2].map(it => ({ n: it[0], v: it[0] === 'สุขภาพแบตเตอรี่' ? f.ocr.bat : it[0] === 'ประวัติอะไหล่' ? f.ocr.parts : (it[2] || ''), el: stEl(it[1]) })) }; }),
       priceTotal: pr.stop ? 'รับซื้อไม่ได้' : fmt(pr.total), priceTotalLabel: pr.stop ? 'iCloud ยังติด' : 'ราคาระบบ', priceBg: pr.stop ? '#B3261E' : '#1A1A1A',
-      canBuy: !pr.block && !pr.stop, cannotBuy: !!pr.block && !pr.stop, stopBuy: !!pr.stop, blockText: pr.block,
+      canBuy: !pr.block && !!f.color && !pr.stop, cannotBuy: (!!pr.block || !f.color) && !pr.stop, stopBuy: !!pr.stop, blockText: pr.block || 'เลือกสีเครื่องก่อน',
       toS08a: () => { if (f.mCur >= 0) this.saveCur({ st: 3 }); this.go('s08a', 1); },
       askNotSellICloud: () => { this.setF({ nsR: REASONS.indexOf('เครื่องติด iCloud ออกไม่ได้') }); this.setState({ sheet: { isNotSell: true } }); },
       conds: CONDS.map((c, i) => { const on = f.cond === i; return { name: c[0], on, bg: on ? '#1A1A1A' : '#fff', fg: on ? '#fff' : '#1A1A1A', bd: on ? '#1A1A1A' : '#D9D9D9', pick: () => this.setF({ cond: i }) }; }),
@@ -1916,16 +2256,23 @@ class Component extends DCLogic {
       imeiCls: f.imeiReal && !/^\d{15}$/.test(f.imeiReal) ? 'warn' : '', imeiHint: /^\d{15}$/.test(f.imeiReal) ? 'ครบ 15 หลัก' : 'กรอกแล้ว ' + f.imeiReal.length + ' จาก 15 หลัก', imeiHintFg: /^\d{15}$/.test(f.imeiReal) ? '#1B6B33' : '#5C5A55',
       tamper: TAMPER.map(t => { const on = f.tamper.includes(t); const c = chip(on); return { name: t, on, bg: c.bg, fg: c.fg, bd: c.bd, toggle: () => this.setF({ tamper: on ? f.tamper.filter(x => x !== t) : f.tamper.concat([t]) }) }; }),
       setTamperNote: e => this.setF({ tamperNote: e.target.value }),
+      scrOpts: SCREEN_OPTS.map(t => { const cur = f.scr || ['ปกติ']; const on = cur.includes(t); const c = chip(on); return { name: t, on, bg: c.bg, fg: c.fg, bd: c.bd, toggle: () => { const rest = cur.filter(x => x !== 'ปกติ'); const nx = t === 'ปกติ' ? ['ปกติ'] : on ? cur.filter(x => x !== t) : rest.concat([t]); this.setF({ scr: nx.length ? nx : ['ปกติ'] }); } }; }),
+      camOpts: CAM_OPTS.map(t => { const cur = f.cam || ['ปกติ']; const on = cur.includes(t); const c = chip(on); return { name: t, on, bg: c.bg, fg: c.fg, bd: c.bd, toggle: () => { const rest = cur.filter(x => x !== 'ปกติ'); const nx = t === 'ปกติ' ? ['ปกติ'] : on ? cur.filter(x => x !== t) : rest.concat([t]); this.setF({ cam: nx.length ? nx : ['ปกติ'] }); } }; }),
+      dtypeOpts: DTYPES.map(t => { const on = (f.dtype || DTYPES[0]) === t; const c = chip(on); return { name: t, on, bg: c.bg, fg: c.fg, bd: c.bd, pick: () => this.setF({ dtype: t }) }; }),
+      simOpts: SIMLOCK.map(t => { const on = (f.sim || SIMLOCK[0]) === t; const B2 = segBtn(on, false); return { name: t, on, bg: B2.bg, fg: B2.fg, pick: () => this.setF({ sim: t }) }; }),
+      colorSw: (this.colsOf(dev).find(c => c[0] === f.color) || [0, '#E6E3DE'])[1], colorOther: !!f.color && !this.colsOf(dev).some(c => c[0] === f.color), colorNone: !f.color, colorSet: !!f.color, colorName: f.color, openColor: () => this.openColor(),
+      warranty: f.warranty || '', setWarranty: e => this.setF({ warranty: e.target.value }),
       boxOpts: BOX.map((b, i) => { const B2 = segBtn(f.box === i, false); return { name: b[0], on: f.box === i, bg: B2.bg, fg: B2.fg, pick: () => this.setF({ box: i }) }; }),
       waitBox: f.box === 2,
       boxDueLong: (() => { try { return new Date(f.boxDue + 'T00:00:00').toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return f.boxDue; } })(),
       boxDueText: (boxN >= 0 ? 'อีก ' + boxN + ' วัน' : '') + (f.boxDue === PLUS3_ISO ? ' ค่าเริ่มต้น วันนี้บวก 3 วัน' : ''),
-      openCal: () => this.setState({ sheet: { isCal: true }, calM: f.boxDue.slice(0, 7), calPick: f.boxDue }),
+      openCal: () => this.setState({ sheet: { isCal: true }, calFor: 'box', calM: f.boxDue.slice(0, 7), calPick: f.boxDue }),
+      calHead: isH ? 'เลือกวันที่ของรายการ' : 'ลูกค้าส่งกล่องภายใน', calSub: isH ? 'ดูรายการของวันที่เลือก ย้อนหลังได้ เลือกวันในอนาคตไม่ได้' : 'เลือกวันที่ ตั้งแต่วันนี้เป็นต้นไป', calFootK: isH ? 'วันที่' : 'ครบกำหนด', calHasQuick: !isH,
       calTitle: new Date(cy, cm - 1, 1).toLocaleDateString('th-TH', { month: 'long', year: 'numeric' }), calDow: TH_DOW.map(n => ({ n })), calCells,
-      calPrev: () => { if (calPrevOk) this.setState({ calM: shiftM(-1) }); }, calNext: () => this.setState({ calM: shiftM(1) }), calPrevOp: calPrevOk ? 1 : 0.35,
+      calPrev: () => { if (calPrevOk) this.setState({ calM: shiftM(-1) }); }, calNext: () => { if (calNextOk) this.setState({ calM: shiftM(1) }); }, calNextOp: calNextOk ? 1 : 0.35, calPrevOp: calPrevOk ? 1 : 0.35,
       calQuick: [3, 7, 14].map(n => { const iso = addDays(TODAY_ISO, n); const c = chip(calPick === iso); return { name: 'อีก ' + n + ' วัน', bg: c.bg, fg: c.fg, bd: c.bd, pick: () => this.setState({ calPick: iso, calM: iso.slice(0, 7) }) }; }),
-      calPickDate: thDate(calPick), calPickIn: 'อีก ' + daysFromToday(calPick) + ' วัน',
-      calOk: () => { this.setF({ boxDue: calPick }); this.setState({ sheet: null }); },
+      calPickDate: thDate(calPick), calPickIn: isH ? '' : 'อีก ' + daysFromToday(calPick) + ' วัน',
+      calOk: () => { if (isH) return this.setState({ histDay: calPick, histP: 'day', sheet: null, calFor: null }); this.setF({ boxDue: calPick }); this.setState({ sheet: null }); },
       accs: dev.acc.map(t => { const on = f.acc.includes(t); const c = chip(on); return { name: t, on, bg: c.bg, fg: c.fg, bd: c.bd, toggle: () => this.setF({ acc: on ? f.acc.filter(x => x !== t) : f.acc.concat([t]) }) }; }),
       accOther: f.acc.includes('อื่น ๆ'), setAccOther: e => this.setF({ accOther: e.target.value }),
       others: f.others.map((o, i) => ({ t: o.t, n: o.n, n1: i + 1, aria: 'ลบรายการที่ ' + (i + 1), tAria: 'รายการที่ ' + (i + 1), nAria: 'หมายเหตุรายการที่ ' + (i + 1),
@@ -1935,22 +2282,25 @@ class Component extends DCLogic {
       sources: SOURCES.map(o => { const on = f.src === o[0]; return { name: o[1], on, bd: on ? '#1A1A1A' : '#EBEBEB', dot: on ? '#1A1A1A' : 'transparent', pick: () => this.setF({ src: o[0] }) }; }),
       srcOther: f.src === 'other', setSrcOther: e => this.setF({ srcOther: e.target.value }), setRef: e => this.setF({ ref: e.target.value }),
       refHint: refNeed ? '(ต้องใส่)' : '(ถ้ามี)', refCls: refNeed && !f.ref.trim() ? 'warn' : '', srcOk: !srcBlock, srcNotOk: !!srcBlock, srcBlock,
-      sysTxt: fmt(pr.total), imeiFlag: f.chk.imei === 1 ? 'หลังบ้านเห็นป้าย IMEI ไม่ตรง ก่อนยืนยัน' : 'หลังบ้านเห็นรายละเอียดของราคา',
+      sysTxt: f.manual ? 'ยังไม่มี' : fmt(pr.total), sysUnit: f.manual ? '' : 'บาท', sysLbl: f.manual ? 'ราคาจากหลังบ้าน' : 'ราคาระบบ แก้ไม่ได้', waitTitle: f.manual ? 'รอหลังบ้านตั้งราคา' : 'รอหลังบ้านยืนยันราคา', boTitle: f.manual ? 'หลังบ้านตั้งราคาแล้ว' : 'หลังบ้านยืนยันราคาแล้ว',
+      imeiFlag: f.manual ? 'ใบงานกรอกเอง หลังบ้านดูรูปและผลตรวจแล้วตั้งราคา' : f.chk.imei === 1 ? 'หลังบ้านเห็นป้าย IMEI ไม่ตรง ก่อนยืนยัน' : 'หลังบ้านเห็นรายละเอียดของราคา',
       callBack: () => this.toastMsg('กำลังโทร 02-114-5500'), askNotSell: () => this.setState({ sheet: { isNotSell: true } }),
       campHas: (dev.camps || []).length > 0, campList: (dev.camps || []).map(c => ({ n: c[0] })), boMsg: (dev.camps || []).length ? 'ลูกค้าตกลงราคา เข้าแคมเปญ ' + dev.camps.map(c => c[0]).join(' และ ') : 'ลูกค้าตกลงราคาตามผลตรวจ',
       mCurOn, mCurN: f.mCur + 1, mCurTotal: f.mDev.length, notSellLabel: mCurOn ? 'ลูกค้าไม่ขายเครื่องนี้' : 'ลูกค้าไม่ขาย',
       s08bGo: () => { if (mCurOn) return this.leaveDev('ยืนยันราคา ' + dev.model + ' แล้ว'); this.go('s10', 1); },
-      reasons: REASONS.map((r, i) => { const on = f.nsR === i; return { name: r, on, bd: on ? '#1A1A1A' : '#EBEBEB', dot: on ? '#1A1A1A' : 'transparent', pick: () => this.setF({ nsR: i }) }; }),
-      nsTitle: mCurOn ? 'ลูกค้าไม่ขายเครื่องนี้ใช่ไหม' : 'ลูกค้าไม่ขายใช่ไหม',
-      nsSub: mCurOn ? 'เอาเฉพาะ ' + dev.model + ' ออกจากงาน เครื่องอื่นในงานรับซื้อต่อได้' : 'เลือกเหตุผลให้หลังบ้านทราบ งานจะปิดเป็น “ไม่ขาย” แล้วคืนเครื่องให้ลูกค้า',
+      reasons: nsList.map((r, i) => { const on = f.nsR === i; return { name: r, on, bd: on ? '#1A1A1A' : '#EBEBEB', dot: on ? '#1A1A1A' : 'transparent', pick: () => this.setF({ nsR: i }) }; }),
+      nsAria: sheet.cx ? 'เหตุผลที่ขอยกเลิก' : 'เหตุผลที่ลูกค้าไม่ขาย', nsGo: sheet.cx ? 'ส่งคำขอยกเลิก' : 'ยืนยันลูกค้าไม่ขาย',
+      nsTitle: sheet.cx ? 'ขอยกเลิก ' + sheet.model : mCurOn ? 'ลูกค้าไม่ขายเครื่องนี้ใช่ไหม' : 'ลูกค้าไม่ขายใช่ไหม',
+      nsSub: sheet.cx ? 'ลูกค้าเซ็นแล้ว หลังบ้านต้องยืนยันก่อน ระหว่างรอเครื่องนี้ไม่นับในยอดจ่าย' : mCurOn ? 'เอาเฉพาะ ' + dev.model + ' ออกจากงาน เครื่องอื่นในงานรับซื้อต่อได้' : 'เลือกเหตุผลให้หลังบ้านทราบ งานจะปิดเป็น “ไม่ขาย” แล้วคืนเครื่องให้ลูกค้า',
       setNsNote: e => this.setF({ nsNote: e.target.value }), nsNoteHint: nsOther ? '(ต้องใส่)' : '(ถ้ามี)', nsCls: nsOther && !f.nsNote.trim() ? 'warn' : '',
-      nsNotePh: nsOther ? 'ระบุเหตุผล' : 'เช่น ลูกค้าจะกลับมาขายสัปดาห์หน้า', nsOk: !nsBlock, nsNotOk: !!nsBlock, nsBlock,
-      confirmNotSell: () => { if (nsBlock) return; const r = nsOther ? f.nsNote.trim() : REASONS[f.nsR];
+      nsNotePh: nsOther ? 'ระบุเหตุผล' : sheet.cx ? 'รายละเอียดให้หลังบ้าน' : 'เช่น ลูกค้าจะกลับมาขายสัปดาห์หน้า', nsOk: !nsBlock, nsNotOk: !!nsBlock, nsBlock,
+      confirmNotSell: () => { if (nsBlock) return; const r = nsOther ? f.nsNote.trim() : nsList[f.nsR];
+        if (sheet.cx) { if (id === 's13') { this.timers.forEach(clearTimeout); this.timers = []; } const o = { cx: 'wait', cxWhy: r }; this.setF(Object.assign({ nsR: -1, nsNote: '' }, sheet.k < 0 ? o : { mDev: f.mDev.map((d, j) => j === sheet.k ? Object.assign({}, d, o) : d) })); this.setState({ sheet: null }); this.toastMsg('ส่งคำขอยกเลิกแล้ว รอหลังบ้านยืนยัน'); return; }
         if (mCurOn) { this.saveCur({ out: true }); this.setF({ nsR: -1, nsNote: '' }); this.setState({ sheet: null }); this.leaveDev('เอา ' + dev.model + ' ออกจากงานแล้ว'); return; }
         this.setState({ sheet: null, cancelled: r }); this.toastMsg('ปิดงานเป็นไม่ขายแล้ว'); this.go('s02', -1); },
       docOpts: [['id', 'บัตรประชาชน'], ['passport', 'หนังสือเดินทาง']].map(o => { const on = f.doc === o[0]; const g = segOn(on); return { name: o[1], on, bg: g.bg, sh: g.sh, fg: g.fg, pick: () => { if (!on) this.setF({ doc: o[0], idPhoto: false, idCard: false, birthMinor: false, minor: false, minorAuto: false, gPhoto: false }); } }; }),
       docId: !isPass, docPass: isPass,
-      idShotCount, idShots: ID_SHOTS[f.doc].map(x => { const k = x[0] === 'face' ? 'idPhoto' : 'idCard'; const on = !!f[k]; return { name: x[1], hint: x[2], isFace: x[0] === 'face', isCard: x[0] === 'card', taken: on, notTaken: !on, aria: 'ถ่าย' + x[1], retakeAria: 'ถ่ายใหม่ ' + x[1],
+      idShotCount, idShots: ID_SHOTS[f.doc].map(x => { const k = 'idCard'; const on = !!f[k]; return { name: x[1], hint: x[2], isCard: true, taken: on, notTaken: !on, aria: 'ถ่าย' + x[1], retakeAria: 'ถ่ายใหม่ ' + x[1],
         take: () => this.openPk(k, x[1]), retake: () => this.openPk(k, x[1]) }; }),
       ocrLine: f.idCard ? 'ระบบอ่านจากรูปแล้ว ตรวจแล้วแก้ได้' : (isPass ? 'ถ่ายหน้าข้อมูล ระบบอ่านแล้วกรอกให้' : 'ถ่ายบัตรด้านหน้า ระบบอ่านแล้วกรอกให้'),
       ocrFg: f.idCard ? '#1B6B33' : '#5C5A55', ocrIcon: f.idCard ? I('check', 18, '#1B6B33', 2.4) : I('info', 18, '#5C5A55'),
@@ -1960,13 +2310,13 @@ class Component extends DCLogic {
       birthDate: !f.idCard ? 'รอรูปเอกสาร' : f.birthMinor ? '2 ก.ย. 2551' : isPass ? '3 ก.พ. 2533' : '14 มี.ค. 2541', birthAge: !f.idCard ? '' : f.birthMinor ? 'อายุ 18 ปี' : isPass ? 'อายุ 36 ปี' : 'อายุ 28 ปี',
       toggleMinor: () => this.setF({ minor: !f.minor, minorAuto: false }), minorHint: f.minorAuto ? 'ระบบติ๊กให้จากวันเกิดบนเอกสาร' : 'ระบบติ๊กให้จากวันเกิด หรือติ๊กเอง',
       noGPhoto: !f.gPhoto, takeG: () => this.openPk('gPhoto'), retakeG: () => this.openPk('gPhoto'),
-      pdpaText: 'ยินยอมให้เก็บรูป' + (isPass ? 'หนังสือเดินทาง' : 'บัตร') + 'ทั้ง 2 รูป' + (f.minor ? ' และบัตรผู้ปกครอง' : '') + ' ตามนโยบาย PDPA',
+      pdpaText: 'ยินยอมให้เก็บรูป' + (isPass ? 'หน้าข้อมูลหนังสือเดินทาง' : 'บัตร') + (f.minor ? ' และบัตรผู้ปกครอง' : '') + ' ตามนโยบาย PDPA',
       idCls: f.idNo && !idValid ? 'warn' : '', idHint: idValid ? 'ครบ 13 หลัก' : 'กรอกแล้ว ' + f.idNo.length + ' จาก 13 หลัก', idHintFg: idValid ? '#1B6B33' : '#5C5A55',
       toggleOwner: () => this.setF({ owner: !f.owner }), togglePdpa: () => this.setF({ pdpa: !f.pdpa }), idOk: !idBlock, idNotOk: !!idBlock, idBlock,
       sellerName, docName, docNoLabel: isPass ? 'หนังสือเดินทาง' : 'เลขบัตร',
       idMasked: isPass ? pNoEff.slice(0, 2) + 'xxxx' + pNoEff.slice(-2) : idNoEff[0] + '-' + idNoEff.slice(1, 5) + '-xxxxx-' + idNoEff.slice(10, 12) + '-' + idNoEff[12],
       sumDevs: multiJob ? active.map(d => ({ k: M_DEV[d.i].model, v: fmt(d.price || 0) })) : [{ k: 'เครื่อง', v: dev.model + ' ' + dev.color }],
-      payLabel: multiJob ? 'รวม ' + active.length + ' เครื่อง' : 'ราคารับซื้อ', devWord: multiJob ? 'เครื่องทั้ง ' + active.length + ' เครื่อง' : 'เครื่องนี้', payTxt, cashLeft: fmt(28200 - payTotal), cashLeftFg: payTotal > 28200 ? '#B3261E' : '#1A1A1A',
+      payLabel: multiJob ? 'รวม ' + active.length + ' เครื่อง' : 'ราคารับซื้อ', devWord: multiJob ? 'เครื่องทั้ง ' + active.length + ' เครื่อง' : 'เครื่องนี้', payTxt, 
       sigRef: this.sigRef, notSigned: !f.signed,
       sigDown: e => { const cv = this.sigRef.current; if (!cv) return; this.sigOn = true; try { cv.setPointerCapture(e.pointerId); } catch (_) {} const ctx = cv.getContext('2d'); ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1A1A1A'; const [x, y] = this.sigPos(e); ctx.beginPath(); ctx.moveTo(x, y); },
       sigMove: e => { if (!this.sigOn) return; const ctx = this.sigRef.current.getContext('2d'); const [x, y] = this.sigPos(e); ctx.lineTo(x, y); ctx.stroke(); if (!f.signed) this.setF({ signed: true }); },
@@ -1987,28 +2337,36 @@ class Component extends DCLogic {
       setPpVal: e => { const v = e.target.value.replace(/\D/g, '').slice(0, ppMax); this.setF(ppIsPhone ? { ppPhone: v } : { ppId: v }); },
       ppCls: ppVal.length === ppMax && !ppValid ? 'warn' : '',
       ppHint: ppValid ? 'ครบ ' + ppMax + ' หลัก' : ppVal.length === ppMax ? 'เบอร์ต้องขึ้นต้นด้วย 0' : 'กรอกแล้ว ' + ppVal.length + ' จาก ' + ppMax + ' หลัก', ppHintFg: ppValid ? '#1B6B33' : '#5C5A55',
-      bankOk: !isCash && !bankBlock, bankNotOk: !isCash && !!bankBlock, bankBlock,
+      bankOk: !cxAllDone && !payBlock, bankNotOk: !!payBlock, bankBlock, payBlock, cxEnd: cxAllDone,
+      staff: { mark: bankMark(STAFF_TO[0], 40), bank: bankOf(STAFF_TO[0])[1], no: STAFF_TO[1], name: STAFF_NAME },
+      cxRows: cxSrc.map((r, i, a) => { const st = cxSt(r[3]); const tn = tone(st); return { model: r[1], price: fmt(r[2]) + ' บาท', can: !r[3], has: !!r[3], st, bg: tn.bg, cfg: tn.fg, fg: r[3] === 'done' ? '#8A8A8A' : '#1A1A1A', td: r[3] === 'done' ? 'line-through' : 'none', line: i === a.length - 1 ? 'transparent' : '#F0F0F0', aria: 'ขอยกเลิก ' + r[1], ask: () => askCx(r[0], r[1]) }; }),
       noCashPhoto: !f.cashPhoto, takeCash: () => this.openPk('cash'), retakeCash: () => this.openPk('cash'), toggleCashCounted: () => this.setF({ cashCounted: !f.cashCounted }),
-      cashOk: isCash && !cashBlock, cashNotOk: isCash && !!cashBlock, cashBlock, payCashDone: () => { if (!cashBlock) this.go('s14', 1); },
-      tl13: s.s13p < 0 ? mkTl([[isPP ? 'ส่งเลขพร้อมเพย์แล้ว' : 'ส่งข้อมูลบัญชีแล้ว', '14:45', 'done'], ['หลังบ้านโอนไม่ได้', 'คุณวรรณแจ้ง 14:48', 'fail'], ['ตรวจสลิปอัตโนมัติ', 'รอหลังบ้านโอนใหม่', 'wait'], ['รับซื้อสำเร็จ', 'แอปแจ้งเตือนเมื่อเสร็จ', 'wait']]) : mkTl([[isPP ? 'ส่งเลขพร้อมเพย์แล้ว' : 'ส่งข้อมูลบัญชีแล้ว', '14:45', 'done'],
+      cashOk: isCash && s.s13p >= 2 && !cashBlock, cashNotOk: isCash && s.s13p >= 2 && !!cashBlock, cashBlock,
+      s13cash: isCash && s.s13p >= 2, s13wait: s.s13p >= 0 && !(isCash && s.s13p >= 2), s13amtK: isCash ? 'ยอดที่หลังบ้านโอนเข้าบัญชีคุณ' : 'ยอดที่จะโอนให้ลูกค้า',
+      s13tip: isCash ? 'บอกลูกค้าว่ารอหลังบ้านโอนเงิน สลิปขึ้นแล้วถอนเงินไปจ่ายลูกค้า' : 'บอกลูกค้าว่ากำลังโอนเงิน รับเครื่องเมื่อสลิปขึ้นในแอปแล้ว', payCashDone: () => { if (!cashBlock) this.go('s14', 1); },
+      tl13: isCash ? mkTl([['ส่งคำขอเงินสดแล้ว', '14:45', 'done'],
+        s.s13p < 1 ? ['รอหลังบ้านโอนเข้าบัญชีคุณ', 'คุณวรรณรับงาน 14:47', 'run'] : ['คุณวรรณโอนเข้าบัญชีคุณแล้ว', 'แนบสลิป 14:51', 'done'],
+        s.s13p < 1 ? ['ตรวจสลิปอัตโนมัติ', 'เช็กยอดเงินและเลขอ้างอิงซ้ำ', 'wait'] : s.s13p < 2 ? ['ตรวจสลิปอัตโนมัติ', 'กำลังเช็กยอดเงินและเลขอ้างอิง', 'run'] : ['ตรวจสลิปอัตโนมัติ ผ่าน', 'ยอดเงินตรง เลขอ้างอิงไม่ซ้ำ', 'done'],
+        ['ถอนเงินแล้วจ่ายลูกค้า', 'ถ่ายรูปตอนส่งมอบเงิน', s.s13p < 2 ? 'wait' : 'run'], ['รับซื้อสำเร็จ', 'หลังส่งมอบเงิน', 'wait']])
+        : s.s13p < 0 ? mkTl([[isPP ? 'ส่งเลขพร้อมเพย์แล้ว' : 'ส่งข้อมูลบัญชีแล้ว', '14:45', 'done'], ['หลังบ้านโอนไม่ได้', 'คุณวรรณแจ้ง 14:48', 'fail'], ['ตรวจสลิปอัตโนมัติ', 'รอหลังบ้านโอนใหม่', 'wait'], ['รับซื้อสำเร็จ', 'แอปแจ้งเตือนเมื่อเสร็จ', 'wait']]) : mkTl([[isPP ? 'ส่งเลขพร้อมเพย์แล้ว' : 'ส่งข้อมูลบัญชีแล้ว', '14:45', 'done'],
         s.s13p < 1 ? ['รอโอนเงิน', 'คุณวรรณรับงาน 14:47', 'run'] : ['คุณวรรณโอนเงินแล้ว', 'แนบสลิป 14:51', 'done'],
         s.s13p < 1 ? ['ตรวจสลิปอัตโนมัติ', 'เช็กยอดเงินและเลขอ้างอิงซ้ำ', 'wait'] : s.s13p < 2 ? ['ตรวจสลิปอัตโนมัติ', 'กำลังเช็กยอดเงินและเลขอ้างอิง', 'run'] : ['ตรวจสลิปอัตโนมัติ ผ่าน', 'ยอดเงินตรง เลขอ้างอิงไม่ซ้ำ', 'done'],
         ['รับซื้อสำเร็จ', s.s13p < 2 ? 'แอปแจ้งเตือนเมื่อเสร็จ' : 'กำลังเปิดหน้าสรุป', s.s13p < 2 ? 'wait' : 'run']]),
       s13ok: s.s13p >= 0, s13bad: s.s13p < 0, s13why: isPP ? 'เลขพร้อมเพย์นี้ไม่ได้ผูกบัญชี โอนไม่ได้' : 'ชื่อบัญชีไม่ตรงกับ' + docName + ' โอนไม่ได้', fixAcct: () => { this.setF({ acctOk: false }); this.go('s12', -1); },
-      doneSub: (isCash ? 'จ่ายเงินสดแล้ว 14:49 ลูกค้านับเงินครบ' : 'หลังบ้านแนบสลิปแล้ว 14:51 ตรวจสลิปผ่าน'),
+      doneSub: (isCash ? 'จ่ายเงินสดแล้ว 14:53 ลูกค้านับเงินครบ' : 'หลังบ้านแนบสลิปแล้ว 14:51 ตรวจสลิปผ่าน'),
       details: (multiJob
         ? active.map(d => [M_DEV[d.i].model, fmt(d.price || 0) + ' บาท']).concat([['รวม ' + active.length + ' เครื่อง', payTxt + ' บาท', 0, 500], ['แคมเปญ', [...new Set(active.reduce((a, d) => a.concat((M_DEV[d.i].camps || []).map(c => c[0])), []))].join(', ') || 'ไม่มี'], payRow, ['ผู้ขาย', sellerName], ['เลขที่รายการ', BUY_MULTI, 1]])
-        : [['รุ่น', dev.model], ['สี', dev.color], ['แบต', f.ocr.bat], ['กล่อง', f.box === 2 ? 'รอกล่อง ภายใน ' + thDate(f.boxDue) : BOX[f.box][0]], ['อุปกรณ์', f.acc.map(a => a === 'อื่น ๆ' && f.accOther.trim() ? f.accOther.trim() : a).join(', ') || 'ไม่มี'], ['แคมเปญ', campNames.join(', ') || 'ไม่มี'], ['ราคารับซื้อ', payTxt + ' บาท', 0, 500], payRow, ['IMEI', imeiShown, 1], ['QR ขายเครื่อง', dev.dc, 1], ['ผู้ขาย', sellerName], ['ที่มา', src ? src[1] : '-'], ['สถานะ', 'รับซื้อสำเร็จ'], ['เลขที่รายการ', BUY_MAIN, 1]])
+        : [['รุ่น', dev.model], ['สี', f.color || '-'], ['แบต', f.ocr.bat], ['กล่อง', f.box === 2 ? 'รอกล่อง ภายใน ' + thDate(f.boxDue) : BOX[f.box][0]], ['อุปกรณ์', f.acc.map(a => a === 'อื่น ๆ' && f.accOther.trim() ? f.accOther.trim() : a).join(', ') || 'ไม่มี'], ['แคมเปญ', campNames.join(', ') || 'ไม่มี'], ['ราคารับซื้อ', payTxt + ' บาท', 0, 500], payRow, ['IMEI', imeiShown, 1], ['QR ขายเครื่อง', dev.dc, 1], ['ผู้ขาย', sellerName], ['ที่มา', src ? src[1] : '-'], ['สถานะ', 'รับซื้อสำเร็จ'], ['เลขที่รายการ', BUY_MAIN, 1]])
         .map((d, i, a) => ({ k: d[0], v: d[1], v2: d[5] || '', v3: d[6] || '', el: d[4] || null, ff: d[2] ? "'IBM Plex Mono',monospace" : 'inherit', fw: d[3] || 400, line: i === a.length - 1 ? 'transparent' : '#F5F5F5' })),
-      openCashProof: () => this.setState({ viewer: { photo: true, title: 'หลักฐานการจ่ายเงิน', path: 'ถ่ายตอนส่งมอบเงินสด 14:49' } }),
+      openCashProof: () => this.setState({ viewer: { photo: true, title: 'หลักฐานการจ่ายเงิน', path: 'ถ่ายตอนส่งมอบเงินสด 14:53' } }),
       toSlipCur: () => { this.setState({ slipJob: null, slipIdx: 0, slipBack: 's14' }); this.go('s15', 1); },
-      slip: { time: sl[0], ref: sl[1], by: 'คุณวรรณ', amt: fmt(jobTotal(sj)), seller: sj.seller, mark: bankMark(sTo[0], 40), toName: (bankOf(sTo[0]) || PP)[1], toNo: sTo[1] },
+      slip: { cash: sj.pay === 'cash', title: sj.pay === 'cash' ? 'สลิปโอนเข้าบัญชีพนักงาน' : 'สลิปการโอน', head: sj.pay === 'cash' ? 'โอนเข้าบัญชีพนักงานสำเร็จ' : 'โอนเงินสำเร็จ', payee: sj.seller, time: sl[0], ref: sl[1], by: 'คุณวรรณ', amt: fmt(jobTotal(sj)), seller: sj.pay === 'cash' ? STAFF_NAME : sj.seller, mark: bankMark(sTo[0], 40), toName: (bankOf(sTo[0]) || PP)[1], toNo: sTo[1] },
       sendLine: () => this.toastMsg('เปิดหน้าแชร์ของเครื่อง เลือกแอปที่จะส่งสลิป'), shield: I('shield', 22, '#1B6B33'),
       qrTag: qrSvg(4820), openPrint: () => this.openPrint(null, 0),
       printTitle: 'พิมพ์ QR ติดเครื่อง' + (pN > 1 ? ' ' + pN + ' ใบ' : ''),
       printSub: dPrinted === dN ? 'พิมพ์แล้ว' + (dN > 1 ? ' ครบ ' + dN + ' ใบ' : '') : dPrinted ? 'พิมพ์แล้ว ' + dPrinted + ' จาก ' + dN + ' ใบ' : 'ยังไม่พิมพ์' + (dN > 1 ? ' ทั้ง ' + dN + ' ใบ' : ''), printSubFg: dPrinted === dN ? '#1B6B33' : '#5C5A55',
       carRef: this.carRef, carScroll: e => { const el = e.currentTarget; const i = Math.round(el.scrollLeft / Math.max(1, el.clientWidth)); if (i !== this.state.printIdx) this.setState({ printIdx: i }); },
-      printSlides: pList.map((d, k) => ({ model: d[0], imei: d[1], tag: '29 ต.ค. 69', qr: qrSvg(parseInt(d[1].slice(-6), 10) || 4820), aria: 'สติกเกอร์ QR เครื่อง ' + (k + 1) + ' จาก ' + pN + ' ' + d[0] + ' IMEI ' + d[1] })),
+      printSlides: pList.map((d, k) => ({ model: d[0], imei: d[1], idL: d[5] || 'IMEI', tag: '29 ต.ค. 69', qr: qrSvg(parseInt(d[1].slice(-6), 10) || 4820), aria: 'สติกเกอร์ QR เครื่อง ' + (k + 1) + ' จาก ' + pN + ' ' + d[0] + ' IMEI ' + d[1] })),
       printMulti: pN > 1, printSingle: pN <= 1, printPos: pN > 1 ? 'เครื่อง ' + (pIdx + 1) + '/' + pN : 'สติกเกอร์',
       printCurSt: curPrinted ? 'พิมพ์แล้ว' : 'ยังไม่พิมพ์', printCurFg: curPrinted ? '#1B6B33' : '#444', printCurBg: curPrinted ? '#E4F4E8' : '#F0F0F0',
       printDots: pList.map((d, k) => ({ on: k === pIdx ? 'true' : 'false', aria: 'สติกเกอร์เครื่อง ' + (k + 1), w: k === pIdx ? '20px' : '8px', bg: k === pIdx ? '#1A1A1A' : s.printed[d[1]] ? '#1B6B33' : '#D9D9D9', go: () => this.scrollCar(k, true) })),
@@ -2031,30 +2389,49 @@ class Component extends DCLogic {
       boxItems: f.sel.map(i => STOCK[i]).map((d, k, a) => { const tn = tone('ส่งเข้าคลัง'); return { model: d[0], imei: d[1], st: 'ส่งเข้าคลัง', bg: tn.bg, fg: tn.fg, line: k === a.length - 1 ? 'transparent' : '#F5F5F5' }; }),
       sendRound: () => { if (!selCount) return this.toastMsg('เลือกเครื่องก่อน'); this.toastMsg('บันทึกรอบส่ง 29 ต.ค. 17:30 แล้ว'); this.go('s16', -1); },
       // S-18 multi
-      mRows: f.mDev.map((d, k) => { const M = M_DEV[d.i]; const st = d.out ? 'ไม่ขาย' : M_ST[d.st]; const tn = tone(st); const ok = !d.out && d.st === 4;
-        return { n: k + 1, model: M.model, imei: M.imei, st, bg: tn.bg, pfg: tn.fg, price: ok ? fmt(d.price || 0) + ' บาท' : '', fg: d.out ? '#8A8A8A' : '#1A1A1A', td: d.out ? 'line-through' : 'none', line: k === f.mDev.length - 1 ? 'transparent' : '#F0F0F0',
-          nBg: ok ? '#1B6B33' : '#F0F0F0', nFg: ok ? '#FFFFFF' : '#1A1A1A', active: !d.out, out: d.out, aria: 'เปิดเครื่องที่ ' + (k + 1) + ' ' + M.model + ' ' + st,
+      mRows: f.mDev.map((d, k) => { const M = M_DEV[d.i]; const st = d.out ? 'ไม่ขาย' : d.cx ? cxSt(d.cx) : M_ST[d.st]; const tn = tone(st); const ok = !d.out && !d.cx && d.st === 4; const gone = d.out || d.cx === 'done';
+        return { n: k + 1, model: M.model, imei: M.imei, st, bg: tn.bg, pfg: tn.fg, price: ok ? fmt(d.price || 0) + ' บาท' : '', fg: gone ? '#8A8A8A' : '#1A1A1A', td: gone ? 'line-through' : 'none', line: k === f.mDev.length - 1 ? 'transparent' : '#F0F0F0',
+          nBg: ok ? '#1B6B33' : '#F0F0F0', nFg: ok ? '#FFFFFF' : '#1A1A1A', active: !d.out && !f.signed, out: d.out && !f.signed, ask: f.signed && !d.out && !d.cx ? () => askCx(k, M.model) : null, askAria: 'ขอยกเลิก ' + M.model, aria: 'เปิดเครื่องที่ ' + (k + 1) + ' ' + M.model + ' ' + st,
           open: () => this.openDev(k),
           drop: () => { setM(k, { out: true }); this.toastMsg('เอา ' + M.model + ' ออกจากงานแล้ว'); }, back: () => setM(k, { out: false }) }; }),
       mScan: () => { const nx = this.nextUnscanned(f); if (nx < 0) return this.toastMsg('ตัวอย่างนี้มี ' + M_DEV.length + ' เครื่อง สแกนครบแล้ว'); this.setState({ scanMode: 'batch', batchTarget: f.mDev.length + 1, batchMsg: '' }); this.go('s03', 1); },
-      mActive: active.length, mDoneN, mTotalTxt: fmt(mTotal), mCountText: active.length + ' เครื่อง' + (mOut ? ', ไม่ขาย ' + mOut : ''),
+      mActive: active.length, mDoneN, mTotalTxt: fmt(mTotal), mCountText: active.length + ' เครื่อง' + (mOut ? ', ไม่ขาย ' + mOut : '') + (mCx ? ', ขอยกเลิก ' + mCx : ''),
       mReady: active.length > 0 && mPending === 0, mNotReady: !(active.length > 0 && mPending === 0),
       mBlock: !active.length ? 'ยังไม่มีเครื่องในงาน' : 'ตรวจให้ครบอีก ' + mPending + ' เครื่อง',
       toMultiSeller: () => { this.setF({ multi: true, mCur: -1 }); this.go('s10', 1); },
       // S-19 warehouse
       whMsg, whHint: s.whPos >= WH_SEQ.length ? 'สแกนครบทุก QR ตัวอย่างแล้ว' : 'กำลังหา QR', whHintEl: s.whPos >= WH_SEQ.length ? null : spinner('#FAD20E'), whQrOp: s.whFlash ? 1 : 0.25,
       whCount: s.whList.length, whHas: s.whList.length > 0, whEmpty: s.whList.length === 0,
-      whRows: s.whList.map((k, n, a) => { const P2 = WH_POOL[k]; return { n: n + 1, model: P2[0], imei: P2[1], who: P2[2] + ' ' + P2[3], when: 'รับซื้อ ' + P2[4], aria: 'เอาออก ' + P2[0], line: n === a.length - 1 ? 'transparent' : '#F0F0F0',
+      whRows: s.whList.map((k, n, a) => { const P2 = WH_POOL[k]; return { n: n + 1, model: P2[0], imei: P2[1], imei4: P2[1].slice(-4), who: P2[2] + ' ' + P2[3], when: 'รับซื้อ ' + P2[4], aria: 'เอาออก ' + P2[0], line: n === a.length - 1 ? 'transparent' : '#F0F0F0',
         remove: () => { this.setState({ whList: s.whList.filter(x => x !== k), whLast: null }); this.toastMsg('เอา ' + P2[0] + ' ออกจากรายการแล้ว'); } }; }),
-      whConfirm: () => { const n = s.whList.length; this.toastMsg('รับเข้าคลัง ' + n + ' เครื่องแล้ว รอเช็กสภาพในหลังบ้าน'); this.setState({ whList: [], whLast: null }); this.go('s02', -1); },
+      toHist: () => this.go('hist', 1),
+      hl: (() => { const q = s.histQ.trim().toLowerCase(); const F = { all: null, wait: 'รอโอนเงิน', ok: 'รับซื้อสำเร็จ', no: 'ไม่ขาย' };
+        const all = allJobs.map(j => Object.assign({ date: '29 ต.ค. 2569' }, j)).concat(JOBS_OLD);
+        const day = j => parseInt(j.date, 10); const hd = s.histDay || TODAY_ISO; const P = { all: () => true, today: j => day(j) === 29, w7: j => day(j) >= 23, month: () => true, day: j => hd.slice(0, 7) === '2026-10' && day(j) === +hd.slice(8) };
+        const hit = j => P[s.histP](j) && (!F[s.histF] || j.st === F[s.histF]) && (!q || (j.buy || '').toLowerCase().includes(q) || j.devs.some(d => d[1].includes(q) || d[2].toLowerCase().includes(q) || d[0].toLowerCase().includes(q)));
+        const list = all.filter(hit); const days = [];
+        list.forEach(j => { let g = days.find(x => x.date === j.date); if (!g) { g = { k: j.date === '29 ต.ค. 2569' ? 'วันนี้ 29 ต.ค. 2569' : j.date, date: j.date, items: [] }; days.push(g); } g.items.push(j); });
+        return { q: s.histQ, set: e => this.setState({ histQ: e.target.value }), none: !list.length, n: list.length,
+          periods: [['all', 'ทั้งหมด'], ['today', 'วันนี้'], ['w7', '7 วัน'], ['month', 'เดือนนี้'], ['day', s.histP === 'day' ? thDate(hd).replace(/ \d{4}$/, '') : 'เลือกวัน']].map(c => { const on = s.histP === c[0]; return { k: c[1], on, bg: on ? '#FFFFFF' : 'transparent', fw: on ? 500 : 400, sh: on ? '0 1px 3px rgba(26,26,26,.12)' : 'none', pick: () => c[0] === 'day' ? this.setState({ sheet: { isCal: true }, calFor: 'hist', calM: hd.slice(0, 7), calPick: hd }) : this.setState({ histP: c[0] }) }; }),
+          chips: [['all', 'ทั้งหมด'], ['wait', 'รอโอนเงิน'], ['ok', 'รับซื้อสำเร็จ'], ['no', 'ไม่ขาย']].map(c => { const on = s.histF === c[0]; const n = all.filter(j => P[s.histP](j) && (!F[c[0]] || j.st === F[c[0]])).length; return { k: c[1] + ' ' + n, on, bg: on ? '#1A1A1A' : '#FFFFFF', fg: on ? '#FFFFFF' : '#1A1A1A', bd: on ? '#1A1A1A' : '#DADADA', pick: () => this.setState({ histF: c[0] }) }; }),
+          days: days.map(g => ({ k: g.k, n: g.items.length + ' รายการ', rows: g.items.map((j, i, a) => { const tn = tone(j.st); const n = j.devs.length; const tot = jobTotal(j);
+            return { ref: j.buy || j.devs[0][2], model: n > 1 ? 'รับซื้อ ' + n + ' เครื่อง' : j.devs[0][0], idL: n > 1 ? 'IMEI' : j.devs[0][5] || 'IMEI', imei: n > 1 ? j.devs.map(d => '…' + d[1].slice(-4)).join(' ') : j.devs[0][1], st: j.st, bg: tn.bg, fg: tn.fg,
+              note: j.st === 'ไม่ขาย' ? j.time : (j.problem ? 'บัญชีมีปัญหา ' : '') + fmt(tot) + ' บาท ' + j.time, line: i === a.length - 1 ? 'transparent' : '#F0F0F0', aria: 'ดูรายละเอียด ' + (n > 1 ? 'รับซื้อ ' + n + ' เครื่อง' : j.devs[0][0]) + ' ' + j.st,
+              open: () => { this.setState({ hist: j, histFrom: 'hist' }); this.go('s21', 1); } }; }) })) }; })(),
+      whLate: (() => { const today = WH_POOL.map((p, k) => ({ p, k, when: 'ส่ง 29 ต.ค. 17:30' })).filter(x => !s.whList.includes(x.k) && !s.whDone.includes(x.k)); const old = WH_LATE.map(p => ({ p, when: 'ส่ง ' + p[4] }));
+        const rows = old.concat(today).map((x, n, a) => ({ model: x.p[0], imei: x.p[1], imei4: x.p[1].slice(-4), who: x.p[2] + ' ' + x.p[3], when: x.when, line: n === a.length - 1 ? 'transparent' : '#F0F0F0' }));
+        return { n: rows.length, has: rows.length > 0, none: !rows.length, rows }; })(),
+      whTabs: [['scan', 'สแกนแล้ว ' + s.whList.length], ['late', 'ยังไม่ถึง ' + (WH_LATE.length + WH_POOL.filter((p, k) => !s.whList.includes(k) && !s.whDone.includes(k)).length)]].map(t => { const on = (s.whTab || 'scan') === t[0]; return { k: t[1], on, bg: on ? '#FFFFFF' : 'transparent', fw: on ? 500 : 400, sh: on ? '0 1px 3px rgba(26,26,26,.12)' : 'none', pick: () => this.setState({ whTab: t[0] }) }; }),
+      whShowScan: (s.whTab || 'scan') === 'scan', whShowLate: s.whTab === 'late',
+      whConfirm: () => { const n = s.whList.length; this.toastMsg('รับเข้าคลัง ' + n + ' เครื่องแล้ว รอเช็กสภาพในหลังบ้าน'); this.setState({ whList: [], whLast: null, whDone: s.whDone.concat(s.whList) }); this.go('s02', -1); },
       // S-21 history
-      hj: { when: '29 ต.ค. 2569 เวลา ' + hjob.time, time: hjob.time, st: hjob.st, bg: hTone.bg, fg: hTone.fg, title: hjob.devs.length > 1 ? 'รับซื้อ ' + hjob.devs.length + ' เครื่อง' : hjob.devs[0][0], totalTxt: fmt(hTotal), bought: hBought, cancel: !hBought, reason: hjob.reason || '',
-        devs: hjob.devs.map((d, k, a) => ({ model: d[0], imei: d[1], price: hBought ? fmt(d[3]) + ' บาท' : '', aria: 'ดูผลตรวจ ' + d[0], open: () => this.setState({ sheet: { isDev: true }, devView: { job: hjob, k }, ddExp: {} }), line: k === a.length - 1 ? 'transparent' : '#F0F0F0' })),
+      hj: { when: (hjob.date || '29 ต.ค. 2569') + ' เวลา ' + hjob.time, time: hjob.time, st: hjob.st, bg: hTone.bg, fg: hTone.fg, title: hjob.devs.length > 1 ? 'รับซื้อ ' + hjob.devs.length + ' เครื่อง' : hjob.devs[0][0], totalTxt: fmt(hTotal), bought: hBought, cancel: !hBought, reason: hjob.reason || '',
+        devs: hjob.devs.map((d, k, a) => ({ model: d[0], imei: d[1], idL: d[5] || 'IMEI', price: hBought ? fmt(d[3]) + ' บาท' : '', aria: 'ดูผลตรวจ ' + d[0], open: () => this.setState({ sheet: { isDev: true }, devView: { job: hjob, k }, ddExp: {} }), line: k === a.length - 1 ? 'transparent' : '#F0F0F0' })),
         canPrint: hCanPrint, printAll: () => this.openPrint(hjob, 0), printLabel: 'พิมพ์ QR ติดเครื่อง' + (hjob.devs.length > 1 ? ' ' + hjob.devs.length + ' ใบ' : ''),
         noPrint: !hCanPrint, noPrintText: hjob.st === 'รอโอนเงิน' ? 'พิมพ์ QR ได้เมื่อรับซื้อสำเร็จ' : 'งานนี้ไม่มีสติกเกอร์และหลักฐานการจ่ายเงิน',
         payIcon: I(PAY_IC[hjob.pay] || 'bank', 20, '#1A1A1A'), payName: PAY_NM[hjob.pay] || '-',
-        hasTo: !!hTo, toMark: hTo ? bankMark(hTo[0], 36) : null, toLine1: hjob.pay === 'promptpay' ? 'พร้อมเพย์' : (hBank ? hBank[1] : ''), toLine2: hTo ? hTo[1] : '', toLine3: hjob.seller,
-        hasSlip: hjob.slips.length > 0, openSlip: () => { this.setState({ slipJob: hjob, slipIdx: 0, slipBack: 's21' }); this.go('s15', 1); }, isCash: hjob.pay === 'cash', openCash: () => this.setState({ viewer: { photo: true, title: 'หลักฐานการจ่ายเงิน', path: 'ถ่ายตอนส่งมอบเงินสด ' + hjob.time } }),
+        hasTo: !!hTo, toMark: hTo ? bankMark(hTo[0], 36) : null, toLine1: hjob.pay === 'promptpay' ? 'พร้อมเพย์' : (hjob.pay === 'cash' ? 'บัญชีพนักงาน ' : '') + (hBank ? hBank[1] : ''), toLine2: hTo ? hTo[1] : '', toLine3: hjob.pay === 'cash' ? STAFF_NAME : hjob.seller,
+        hasSlip: hjob.slips.length > 0, slipLbl: hjob.pay === 'cash' ? 'สลิปโอนเข้าบัญชีพนักงาน' : 'หลักฐานการจ่ายเงิน', openSlip: () => { this.setState({ slipJob: hjob, slipIdx: 0, slipBack: 's21' }); this.go('s15', 1); }, isCash: hjob.pay === 'cash', openCash: () => this.setState({ viewer: { photo: true, title: 'หลักฐานการจ่ายเงิน', path: 'ถ่ายตอนส่งมอบเงินสด ' + hjob.time } }),
         slipNote: hjob.problem ? 'หลังบ้านแจ้งบัญชีมีปัญหา: ' + hjob.problem + ' ขอเลขหรือบัญชีใหม่จากลูกค้า' : hjob.st === 'รอโอนเงิน' ? 'ยังไม่มีหลักฐานการจ่ายเงิน หลังบ้านกำลังโอนเงิน' : '',
         info: [['ผู้ขาย', hjob.seller], ['ที่มา', hjob.src || '-'], ['แคมเปญ', (hjob.camps || []).join(', ') || 'ไม่มี'], ['พนักงาน', 'คุณสมชาย ทีมลาดพร้าว'], hjob.buy ? ['เลขที่รายการ', hjob.buy, 1] : ['QR ขายเครื่อง', hjob.devs[0][2], 1]].map((d, i, a) => ({ k: d[0], v: d[1], ff: d[2] ? "'IBM Plex Mono',monospace" : 'inherit', line: i === a.length - 1 ? 'transparent' : '#F0F0F0' })) },
       dd: (() => { const dv = s.devView; if (!dv || !dv.job.devs[dv.k]) return { groups: [], phys: [] }; const d = dv.job.devs[dv.k]; const os = /^iPhone/.test(d[0]) ? 'ios' : 'android';
@@ -2073,13 +2450,20 @@ class Component extends DCLogic {
         const rank = { flag: 0, ok: 1, info: 2 }; const sorted = rows.map((r, i) => [r, i]).sort((x, y) => rank[x[0][2]] - rank[y[0][2]] || x[1] - y[1]).map(x => x[0]);
         const TN = { ok: ['#E4F4E8', '#1B6B33', '#1B6B33'], flag: ['#FFF1D6', '#7A4A00', '#E0A100'], info: ['#F0F0F0', '#444', '#B3B3B3'] };
         const nFlag = rows.filter(r => r[2] === 'flag').length; const exOk = c.extras.every(v => v === 'ok');
-        return { model: d[0], imei: d[1], gauge: gauge([11, 18], 240), hdLine: '#F0F0F0', note: exOk ? 'พนักงานตรวจเพิ่ม 2 ข้อ ผ่านทั้งหมด' : 'พนักงานตรวจเพิ่ม 2 ข้อ มีข้อที่ไม่ผ่าน', groups,
+        return { model: d[0], imei: d[1], idL: d[5] || 'IMEI', gauge: gauge([11, 18], 240), hdLine: '#F0F0F0', note: exOk ? 'พนักงานตรวจเพิ่ม 2 ข้อ ผ่านทั้งหมด' : 'พนักงานตรวจเพิ่ม 2 ข้อ มีข้อที่ไม่ผ่าน', groups,
           phys: sorted.map((r, i, a) => ({ k: r[0], v: r[1], bg: TN[r[2]][0], fg: TN[r[2]][1], dot: TN[r[2]][2], line: i === a.length - 1 ? 'transparent' : '#F0F0F0' })),
           physSum: nFlag ? 'ต้องดู ' + nFlag + ' ข้อ' : 'ผ่านทุกข้อ', physFg: nFlag ? '#7A4A00' : '#1B6B33',
           canPrint: dv.job.st === 'รับซื้อสำเร็จ', print: () => this.openPrint(dv.job, dv.k) }; })(),
+      cs: (() => { const opts = this.colsOf(dev).concat([['สีอื่น', '#E6E3DE']]).filter((c, i, A) => A.findIndex(x => x[0] === c[0]) === i);
+        const many = opts.length > 7, other = s.colPick === 'สีอื่น', oth = (s.colOther || '').trim(), val = other ? oth : s.colPick;
+        return { model: dev.model, n: opts.length - 1, pickName: val, ok: !!val, notOk: !val, block: other ? 'พิมพ์ชื่อสีก่อน' : 'แตะสีที่ตรงกับเครื่อง', other, otherVal: s.colOther || '',
+          setOther: e => this.setState({ colOther: e.target.value }),
+          cols: many ? 4 : 3, cardH: many ? '84px' : '96px', phW: many ? '32px' : '40px', fs: many ? '13px' : '14px',
+          save: () => { if (!val) return; this.setF({ color: val }); this.setState({ sheet: null }); },
+          opts: opts.map(c => { const on = s.colPick === c[0]; return { name: c[0], sw: c[1], on, bd: on ? '#1A1A1A' : '#EBEBEB', bg: on ? '#FAFAF7' : '#FFFFFF', ck: I('check', 14, '#FFFFFF', 2.6), pick: () => this.setState({ colPick: c[0] }) }; }) }; })(),
       sheetH: sheet.isDev ? 'calc(100% - 56px)' : 'auto',
       tabs, sheet, sheetOp: s.sheet ? 1 : 0, sheetPe: s.sheet ? 'auto' : 'none', sheetTf: s.sheet ? 'translateY(0)' : 'translateY(105%)', closeSheet: () => this.setState({ sheet: null }),
-      sheetLabel: sheet.isNotSell ? 'ลูกค้าไม่ขาย' : sheet.isPrint ? 'พิมพ์ QR ติดเครื่อง' : sheet.isCal ? 'เลือกวันที่ลูกค้าส่งกล่อง' : sheet.isBank ? 'เลือกธนาคาร' : sheet.isDev ? 'ผลตรวจเครื่อง' : 'หน้าต่าง',
+      sheetLabel: sheet.isStart ? 'เริ่มรับซื้อ' : sheet.isNotSell ? (sheet.cx ? 'ขอยกเลิก' : 'ลูกค้าไม่ขาย') : sheet.isPrint ? 'พิมพ์ QR ติดเครื่อง' : sheet.isCal ? 'เลือกวันที่ลูกค้าส่งกล่อง' : sheet.isBank ? 'เลือกธนาคาร' : sheet.isDev ? 'ผลตรวจเครื่อง' : sheet.isColor ? 'เลือกสีเครื่อง' : 'หน้าต่าง',
       pk: pkV,
       bannerRef: this.bannerRef, layerRef: this.layerRef, screenRef: this.screenRef,
       toast: s.toast, toastOp: s.toast ? 1 : 0

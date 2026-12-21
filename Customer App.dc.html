@@ -165,7 +165,7 @@ a{color:#1A1A1A}a:hover{color:#5C5A55}
       <button aria-label="ย้อนกลับ" onClick="{{ back }}" style="width:44px;height:44px;border:none;border-radius:12px;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.back }}</button>
       <div style="text-align:center;flex:1">
         <div style="font-size:15px;color:#5C5A55;line-height:1.2">{{ hdr.group }}</div>
-        <div style="font-size:16px;font-weight:500;line-height:1.3">ข้อ {{ hdr.n }} จาก 23</div>
+        <div style="font-size:16px;font-weight:500;line-height:1.3">ข้อ {{ hdr.n }} จาก 24</div>
       </div>
       <button onClick="{{ skip }}" style="min-height:44px;min-width:44px;padding:0 12px;border:none;background:transparent;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer">{{ hdr.skip }}</button>
     </div>
@@ -261,7 +261,7 @@ a{color:#1A1A1A}a:hover{color:#5C5A55}
     </div>
     <div style="display:flex;gap:10px;padding:14px 16px;border-radius:16px;background:#F5F5F5;font-size:15px;line-height:1.5;color:#444">
       {{ ic.shield }}
-      <div>ใช้ตรวจเครื่องเท่านั้น ไม่บันทึกเสียงและไม่เก็บตำแหน่ง ข้อไหนไม่เปิด จะข้ามไป และพนักงานตรวจให้ตอนรับเครื่อง</div>
+      <div>ใช้ตรวจเครื่องเท่านั้น เก็บคลิปเสียงและภาพสั้น ๆ ช่วงทดสอบไว้เป็นหลักฐานให้พนักงาน ไม่เก็บตำแหน่ง ข้อไหนไม่เปิด จะข้ามไป และพนักงานตรวจให้ตอนรับเครื่อง</div>
     </div>
   </div>
   <div style="padding:12px 24px 34px;flex:none">
@@ -270,24 +270,30 @@ a{color:#1A1A1A}a:hover{color:#5C5A55}
 </sc-if>
 
 <sc-if value="{{ is.auto }}">
+  <sc-if value="{{ review }}">
+  <div style="display:flex;align-items:center;height:56px;padding:0 12px;gap:4px;flex:none">
+    <button aria-label="กลับไปหน้า QR" onClick="{{ toQr }}" style="width:44px;height:44px;border:none;border-radius:12px;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.back }}</button>
+  </div>
+  </sc-if>
   <div style="flex:1;overflow-y:auto;padding:8px 24px 24px;display:flex;flex-direction:column;gap:16px">
     <div aria-hidden="true" style="position:relative;flex:none;width:100%;height:188px;border-radius:28px;background:#FEF8CC;overflow:hidden">{{ scn.auto }}</div>
     <div>
-      <h1 style="margin:0;font-size:26px;font-weight:500;line-height:1.3;font-family:Kanit,sans-serif">วางเครื่องหงายจอบนโต๊ะ</h1>
-      <p style="margin:6px 0 0;font-size:16px;color:#5C5A55;line-height:1.45">ไม่ต้องจับเครื่อง ระบบตรวจให้ทีละข้อ</p>
+      <h1 style="margin:0;font-size:26px;font-weight:500;line-height:1.3;font-family:Kanit,sans-serif">{{ autoTitle }}</h1>
+      <p style="margin:6px 0 0;font-size:16px;color:#5C5A55;line-height:1.45">{{ autoSub }}</p>
     </div>
     <div style="border-radius:20px;background:#FFFFFF;padding:4px 16px;border:1px solid rgba(26,26,26,.06);box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05)">
       <sc-for list="{{ autoRows }}" as="r" hint-placeholder-count="8">
         <div style="display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid {{ r.line }}">
           <span style="font-size:15px;font-variant-numeric:tabular-nums;color:#5C5A55;width:20px;flex:none">{{ r.n }}</span>
-          <div style="flex:1;font-size:15px">{{ r.name }}<div style="font-size:15px;color:{{ r.vc }}">{{ r.val }}</div></div>
+          <div style="flex:1;min-width:0;font-size:15px"><div style="display:flex;align-items:center;gap:4px"><span style="flex:1;min-width:0">{{ r.name }}</span><sc-if value="{{ r.canPlay }}"><button aria-label="ฟังเสียงที่อัดไว้" aria-pressed="{{ r.playOn }}" onClick="{{ r.play }}" style="width:32px;height:32px;margin:-5px -6px -5px 0;padding:0;border:none;border-radius:8px;background:{{ r.playBg }};display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none">{{ r.playIc }}</button></sc-if><sc-if value="{{ r.canRetry }}"><button aria-label="{{ r.retryLabel }}" onClick="{{ r.retry }}" style="width:32px;height:32px;margin:-5px -6px -5px 0;padding:0;border:none;border-radius:8px;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none">{{ r.retryIc }}</button></sc-if></div><div style="font-size:15px;color:{{ r.vc }}">{{ r.val }}</div></div>
           {{ r.el }}
         </div>
       </sc-for>
     </div>
   </div>
   <div style="padding:12px 24px 34px;flex:none">
-    <button disabled="disabled" style="width:100%;height:56px;border:none;border-radius:999px;background:#EDEDED;color:#5C5A55;font-size:18px;font-weight:500">ระบบกำลังตรวจ วางเครื่องไว้</button>
+    <sc-if value="{{ review }}"><button onClick="{{ toQr }}" style="width:100%;height:56px;border:none;border-radius:999px;background:#FAD20E;font-size:18px;font-weight:500;cursor:pointer;transition:transform 100ms" style-active="transform:scale(0.97)">กลับไปหน้า QR</button></sc-if>
+    <sc-if value="{{ notReview }}"><button disabled="disabled" style="width:100%;height:56px;border:none;border-radius:999px;background:#EDEDED;color:#5C5A55;font-size:18px;font-weight:500">ระบบกำลังตรวจ วางเครื่องไว้</button></sc-if>
   </div>
 </sc-if>
 
@@ -336,7 +342,7 @@ a{color:#1A1A1A}a:hover{color:#5C5A55}
     <sc-for list="{{ cells }}" as="c"><div style="background:{{ c.bg }};box-shadow:inset 0 0 0 0.5px #EBEBEB;transition:background 120ms"></div></sc-for>
   </div>
   <sc-if value="{{ touchFresh }}"><div style="position:absolute;top:56px;left:50%;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:#1A1A1A;color:#fff;font-size:15px;font-weight:500;pointer-events:none;white-space:nowrap">{{ touchPill }}</div></sc-if>
-  <sc-if value="{{ touchStale }}"><button onClick="{{ skip }}" style="position:absolute;top:52px;left:50%;transform:translateX(-50%);z-index:2;height:48px;padding:0 22px;border:none;border-radius:999px;background:#1A1A1A;color:#fff;font-size:16px;font-weight:500;white-space:nowrap;cursor:pointer">ข้ามข้อนี้</button></sc-if>
+  <sc-if value="{{ touchStale }}"><button onClick="{{ skip }}" style="position:absolute;top:52px;left:50%;transform:translateX(-50%);z-index:2;height:48px;padding:0 22px;border:none;border-radius:999px;background:#1A1A1A;color:#fff;font-size:16px;font-weight:500;white-space:nowrap;cursor:pointer">มีจุดที่แตะไม่ติด ข้ามไป</button></sc-if>
   <sc-if value="{{ touchHint }}"><div style="position:absolute;left:40px;right:40px;top:50%;transform:translateY(-50%);padding:20px;border-radius:24px;background:rgba(26,26,26,.88);color:#fff;text-align:center;pointer-events:none"><div style="font-size:20px;font-weight:500;font-family:Kanit,sans-serif">ลากนิ้วให้ทั่วจอ</div><div style="font-size:15px;color:#EBEBEB;margin-top:4px">ลากซิกแซกจากบนลงล่าง จนทุกช่องเป็นสีเหลือง</div></div></sc-if>
 </sc-if>
 
@@ -356,20 +362,34 @@ a{color:#1A1A1A}a:hover{color:#5C5A55}
 </sc-if>
 
 <sc-if value="{{ is.i15 }}">
-  <div style="position:absolute;inset:0;background:{{ col.c }};transition:background 200ms"></div>
+  <div style="position:absolute;inset:0;background:{{ col.c }}"></div>
   <div style="position:absolute;inset:0;background:#000;opacity:{{ col.dim }};pointer-events:none"></div>
-  <div style="position:absolute;left:0;right:0;bottom:0;background:#FFFFFF;border-radius:24px 28px 0 0;transform:{{ col.tf }};transition:transform 280ms cubic-bezier(.2,.8,.2,1);box-shadow:0 -8px 24px rgba(0,0,0,.12)">
-    <button aria-label="ปัดลงเพื่อดูสีเต็มจอ" onPointerDown="{{ sheetDown }}" onPointerUp="{{ sheetUp }}" style="width:100%;height:44px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none"><span style="width:44px;height:5px;border-radius:3px;background:#D4D4D4"></span></button>
-    <div style="padding:0 24px 34px;display:flex;flex-direction:column;gap:14px">
+  <sc-if value="{{ col.isIntro }}">
+    <button onClick="{{ colNext }}" aria-label="แตะจอเพื่อเริ่มดูสี" style="position:absolute;inset:0;border:none;background:transparent;cursor:pointer"></button>
+    <div style="position:absolute;left:32px;right:32px;top:50%;transform:translateY(-50%);padding:24px 20px 12px;border-radius:24px;background:rgba(26,26,26,.88);color:#FFFFFF;text-align:center;display:flex;flex-direction:column;gap:6px;pointer-events:none">
+      <div style="font-size:15px;color:#D9D9D9">ข้อ 15 จาก 24</div>
+      <div style="font-size:20px;font-weight:500;font-family:Kanit,sans-serif">ดูสีเต็มจอ 5 สี แตะจอเพื่อเริ่ม</div>
+      <div style="font-size:15px;color:#EBEBEB">มีจุดดำ จุดสว่าง เส้น หรือรอยไหม้ไหม</div>
+      <button onClick="{{ skip }}" style="align-self:center;min-height:44px;margin-top:4px;padding:0 12px;border:none;background:transparent;color:#FFFFFF;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;pointer-events:auto">ข้ามข้อนี้</button>
+    </div>
+  </sc-if>
+  <sc-if value="{{ col.isColor }}">
+    <button onClick="{{ colNext }}" aria-label="แตะจอเพื่อดูสีถัดไป" style="position:absolute;inset:0;border:none;background:transparent;cursor:pointer"></button>
+    <div aria-live="polite" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:14px 22px;border-radius:20px;background:rgba(26,26,26,.85);color:#FFFFFF;text-align:center;opacity:{{ col.pillOp }};transition:opacity 300ms;pointer-events:none;white-space:nowrap"><div style="font-size:18px;font-weight:500;font-family:Kanit,sans-serif">สีที่ {{ col.no }} จาก 5</div><div style="font-size:15px;color:#EBEBEB">แตะจอเพื่อดูสีถัดไป</div></div>
+  </sc-if>
+  <sc-if value="{{ col.isPanel }}">
+  <div style="position:absolute;left:0;right:0;bottom:0;background:#FFFFFF;border-radius:28px 28px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.12)">
+    <div style="padding:20px 24px 34px;display:flex;flex-direction:column;gap:14px">
       <div style="display:flex;align-items:center;gap:10px">
         <button aria-label="ย้อนกลับ" onClick="{{ back }}" style="width:44px;height:44px;margin-left:-12px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.back }}</button>
-        <div style="flex:1;font-size:15px;color:#5C5A55">หน้าจอ<span style="color:#1A1A1A;font-weight:500;margin-left:8px">ข้อ 15 จาก 23</span></div>
+        <div style="flex:1;font-size:15px;color:#5C5A55">หน้าจอ<span style="color:#1A1A1A;font-weight:500;margin-left:8px">ข้อ 15 จาก 24</span></div>
         <button onClick="{{ skip }}" style="min-height:44px;border:none;background:transparent;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer">ข้ามข้อนี้</button>
       </div>
       <div style="display:flex;gap:4px;margin-top:-6px"><sc-for list="{{ segs }}" as="g"><div style="flex:{{ g.flex }};height:6px;border-radius:3px;background:#EBEBEB;overflow:hidden"><div style="height:100%;width:{{ g.fill }};background:#FAD20E;transition:width 300ms ease-out"></div></div></sc-for></div>
-      <sc-if value="{{ col.isColor }}">
-        <div><div style="font-size:20px;font-weight:500;font-family:Kanit,sans-serif">จอแสดงสีนี้ปกติไหม</div><div style="font-size:15px;color:#5C5A55">สีที่ {{ col.no }} จาก 5 {{ col.n }} ปัดแผงนี้ลงเพื่อดูเต็มจอ</div></div>
-        <button onClick="{{ colBad }}" style="height:48px;border:none;background:transparent;font-size:16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer">เห็นจุดผิดปกติ</button>
+      <div style="display:flex;gap:8px;font-size:15px;color:#5C5A55"><span style="color:{{ col.s1 }}">ดูสีเต็มจอ 5 สี</span><span>›</span><span style="color:{{ col.s2 }}">เลื่อนความสว่าง</span></div>
+      <sc-if value="{{ col.isAsk }}">
+        <div><div style="font-size:20px;font-weight:500;font-family:Kanit,sans-serif">ครบ 5 สีแล้ว จอแสดงสีปกติไหม</div><div style="font-size:15px;color:#5C5A55">มีจุดดำ จุดสว่าง เส้น หรือรอยไหม้ไหม</div></div>
+        <div style="display:flex;justify-content:center;gap:24px"><button onClick="{{ colAgain }}" style="height:48px;border:none;background:transparent;font-size:16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer">ดูสีอีกครั้ง</button><button onClick="{{ colBad }}" style="height:48px;border:none;background:transparent;font-size:16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer">เห็นจุดผิดปกติ</button></div>
         <button onClick="{{ colOk }}" style="width:100%;height:56px;border:none;border-radius:999px;background:#FAD20E;font-size:18px;font-weight:500;cursor:pointer;box-shadow:0 1px 2px rgba(26,26,26,.06);transition:transform 100ms" style-active="transform:scale(0.97)">จอปกติ</button>
       </sc-if>
       <sc-if value="{{ col.isBright }}">
@@ -380,7 +400,9 @@ a{color:#1A1A1A}a:hover{color:#5C5A55}
       </sc-if>
     </div>
   </div>
+  </sc-if>
 </sc-if>
+
 
 <sc-if value="{{ is.i20 }}">
   <div style="flex:1;overflow-y:auto;padding:8px 24px 24px;display:flex;flex-direction:column;gap:18px">
@@ -486,7 +508,7 @@ a{color:#1A1A1A}a:hover{color:#5C5A55}
       </div>
       <div style="position:relative;width:300px;height:170px;margin-top:8px">
         <svg width="300" height="170" viewBox="0 0 300 170" aria-hidden="true"><rect x="22.3" y="124.7" width="12" height="34" rx="6" fill="#FAD20E" transform="rotate(273.9 28.3 141.7)"></rect><rect x="24.6" y="108.2" width="12" height="34" rx="6" fill="#FAD20E" transform="rotate(281.7 30.6 125.2)"></rect><rect x="29.0" y="92.1" width="12" height="34" rx="6" fill="#FAD20E" transform="rotate(289.6 35.0 109.1)"></rect><rect x="35.7" y="76.9" width="12" height="34" rx="6" fill="#FAD20E" transform="rotate(297.4 41.7 93.9)"></rect><rect x="44.3" y="62.6" width="12" height="34" rx="6" fill="#FAD20E" transform="rotate(305.2 50.3 79.6)"></rect><rect x="54.8" y="49.7" width="12" height="34" rx="6" fill="#FAD20E" transform="rotate(313.0 60.8 66.7)"></rect><rect x="67.0" y="38.4" width="12" height="34" rx="6" fill="#FAD20E" transform="rotate(320.9 73.0 55.4)"></rect><rect x="80.6" y="28.8" width="12" height="34" rx="6" fill="#FAD20E" transform="rotate(328.7 86.6 45.8)"></rect><rect x="95.4" y="21.1" width="12" height="34" rx="6" fill="#FAD20E" transform="rotate(336.5 101.4 38.1)"></rect><rect x="111.1" y="15.5" width="12" height="34" rx="6" fill="#FAD20E" transform="rotate(344.3 117.1 32.5)"></rect><rect x="127.4" y="12.1" width="12" height="34" rx="6" fill="#FAD20E" transform="rotate(352.2 133.4 29.1)"></rect><rect x="144.0" y="11.0" width="12" height="34" rx="6" fill="#EBEBEB" transform="rotate(360.0 150.0 28.0)"></rect><rect x="160.6" y="12.1" width="12" height="34" rx="6" fill="#FAD20E" transform="rotate(367.8 166.6 29.1)"></rect><rect x="176.9" y="15.5" width="12" height="34" rx="6" fill="#FAD20E" transform="rotate(375.7 182.9 32.5)"></rect><rect x="192.6" y="21.1" width="12" height="34" rx="6" fill="#FAD20E" transform="rotate(383.5 198.6 38.1)"></rect><rect x="207.4" y="28.8" width="12" height="34" rx="6" fill="#FAD20E" transform="rotate(391.3 213.4 45.8)"></rect><rect x="221.0" y="38.4" width="12" height="34" rx="6" fill="#FAD20E" transform="rotate(399.1 227.0 55.4)"></rect><rect x="233.2" y="49.7" width="12" height="34" rx="6" fill="#FAD20E" transform="rotate(407.0 239.2 66.7)"></rect><rect x="243.7" y="62.6" width="12" height="34" rx="6" fill="#EBEBEB" transform="rotate(414.8 249.7 79.6)"></rect><rect x="252.3" y="76.9" width="12" height="34" rx="6" fill="#FAD20E" transform="rotate(422.6 258.3 93.9)"></rect><rect x="259.0" y="92.1" width="12" height="34" rx="6" fill="#FAD20E" transform="rotate(430.4 265.0 109.1)"></rect><rect x="263.4" y="108.2" width="12" height="34" rx="6" fill="#FAD20E" transform="rotate(438.3 269.4 125.2)"></rect><rect x="265.7" y="124.7" width="12" height="34" rx="6" fill="#FAD20E" transform="rotate(446.1 271.7 141.7)"></rect></svg>
-        <div style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center"><div style="font-size:15px;color:#5C5A55">ผ่าน</div><div style="font-family:Kanit,sans-serif;font-size:56px;font-weight:500;line-height:1;letter-spacing:-1px">21</div><div style="font-size:15px;color:#5C5A55">จาก 23</div></div>
+        <div style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center"><div style="font-size:15px;color:#5C5A55">ผ่าน</div><div style="font-family:Kanit,sans-serif;font-size:56px;font-weight:500;line-height:1;letter-spacing:-1px">22</div><div style="font-size:15px;color:#5C5A55">จาก 24</div></div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.7);font-size:15px;color:#444444">{{ ic.info }}เช็กต่อตอนรับเครื่อง 2 ข้อ</div>
     </div>
@@ -536,9 +558,17 @@ a{color:#1A1A1A}a:hover{color:#5C5A55}
     <div style="position:relative;border-radius:0 0 24px 24px;background:#FFFFFF;padding:20px 20px 20px;display:flex;flex-direction:column;gap:10px;-webkit-mask:radial-gradient(circle 12px at 0 0,#0000 11.5px,#000 12px) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 0,#0000 11.5px,#000 12px) right/51% 100% no-repeat;mask:radial-gradient(circle 12px at 0 0,#0000 11.5px,#000 12px) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 0,#0000 11.5px,#000 12px) right/51% 100% no-repeat">
         <span aria-hidden="true" style="position:absolute;left:22px;right:22px;top:0;border-top:2px dashed #E3E3E3"></span>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px"><span style="color:#5C5A55">เครื่อง</span><span style="font-weight:500;text-align:right">iPhone 13 128GB Midnight</span></div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px"><span style="color:#5C5A55">ผลเช็ก</span><span style="font-weight:500">ผ่าน 21 จาก 23</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px"><span style="color:#5C5A55">ผลเช็ก</span><span style="font-weight:500">ผ่าน 22 จาก 24</span></div>
         
       </div>
+    </div>
+    <div style="flex:none;border-radius:20px;background:#FFFFFF;border:1px solid rgba(26,26,26,.06);box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05);overflow:hidden">
+      <div style="padding:14px 16px 6px;font-size:15px;color:#5C5A55">ให้พนักงานดูซ้ำตอนรับเครื่อง</div>
+      <button onClick="{{ toReview }}" style="width:100%;display:flex;align-items:center;gap:12px;padding:10px 16px;min-height:64px;border:none;background:transparent;text-align:left;cursor:pointer">
+        <div style="width:44px;height:44px;border-radius:14px;background:#FEF8CC;display:flex;align-items:center;justify-content:center;flex:none">{{ ic.refresh }}</div>
+        <div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:500">ดูผลตรวจอัตโนมัติ</div><div style="font-size:15px;color:#5C5A55">ผลเดิมยังอยู่ ตรวจซ้ำได้ทีละข้อ</div></div>
+        <span style="display:flex;transform:rotate(180deg)">{{ ic.back }}</span>
+      </button>
     </div>
   </div>
   <div style="padding:12px 24px 34px;flex:none">
@@ -770,13 +800,13 @@ const FLOW = [
   ['i9','C-07','ข้อ 9 Wi-Fi'],['i10','C-07','ข้อ 10 Bluetooth'],['i11','C-07','ข้อ 11 GPS'],['i12','C-07','ข้อ 12 ซิม'],['i13','C-07','ข้อ 13 NFC'],
   ['i14a','C-08','ข้อ 14 ทัชสกรีน'],['i14b','C-08','ข้อ 14 แตะ 2 นิ้ว'],['i15','C-08','ข้อ 15 สีและความสว่าง'],['i16','C-08','ข้อ 16 เซ็นเซอร์ระยะใกล้'],['i17','C-08','ข้อ 17 เซ็นเซอร์แสง'],
   ['i18','C-09','ข้อ 18 Face ID'],['i19','C-09','ข้อ 19 การชาร์จ'],['i20','C-09','ข้อ 20 ปุ่มกด'],
-  ['i21','C-10','ข้อ 21 สุขภาพแบต'],['i22','C-10','ข้อ 22 IMEI'],['i23','C-10','ข้อ 23 ประวัติอะไหล่'],
+  ['i21','C-10','ข้อ 21 สุขภาพแบต'],['i22','C-10','ข้อ 22 IMEI'],['i23','C-10','ข้อ 23 ประวัติอะไหล่'],['i24','C-10','ข้อ 24 Model และ Serial'],
   ['c11','C-11','สรุปผล'],['c12','C-12','QR ขายเครื่อง'],
   ['unsup','C-04','จอมาตรฐาน รุ่นไม่รองรับ', true]
 ];
 const IDX = id => FLOW.findIndex(f => f[0] === id);
 const genFor = (id, plat) => { const g = GEN[id]; return g && plat === 'android' && g.android ? Object.assign({}, g, g.android) : g; };
-const N = { ear:4, i9:9, i10:10, i11:11, i12:12, i13:13, i14a:14, i14b:14, i15:15, i16:16, i17:17, i18:18, i19:19, i20:20, i21:21, i22:22, i23:23, unsup:13 };
+const N = { ear:4, i9:9, i10:10, i11:11, i12:12, i13:13, i14a:14, i14b:14, i15:15, i16:16, i17:17, i18:18, i19:19, i20:20, i21:21, i22:22, i23:23, i24:24, unsup:13 };
 const GNAME = n => n <= 8 ? 'ระบบตรวจอัตโนมัติ' : n <= 13 ? 'การเชื่อมต่อ' : n <= 17 ? 'หน้าจอ' : n <= 20 ? 'สแกน ชาร์จ และปุ่ม' : 'ข้อมูลเสริม';
 const GEN = {
   i9:{icon:'wifi',title:'เปิด Wi-Fi ไว้',instr:'ระบบเช็กว่าเชื่อมต่อและออกอินเทอร์เน็ตได้',mode:'auto',seq:['กำลังเช็ก Wi-Fi'],result:'เชื่อมต่อแล้ว ออกอินเทอร์เน็ตได้'},
@@ -791,30 +821,32 @@ const GEN = {
   i19:{icon:'bolt',title:'เสียบสายชาร์จ',instr:'เสียบเข้าปลั๊กหรือ power bank ระบบดูว่าเข้าโหมดชาร์จ',mode:'wait',wait:'รอเสียบสาย แบตตอนนี้ 64%',result:'กำลังชาร์จ แบต 64%',skip:'ไม่มีสาย ข้ามได้',noAuto:true}
 };
 const SHOT = {
-  i21:{title:'แคปหน้าสุขภาพแบตเตอรี่',path:'การตั้งค่า › แบตเตอรี่ › สุขภาพแบตเตอรี่',mockTitle:'สุขภาพแบตเตอรี่',mockVal:'ความจุสูงสุด 87%',rows:[['ความจุสูงสุด','87','pct']]},
+  i21:{title:'แคปหน้าสุขภาพแบตเตอรี่',path:'การตั้งค่า › แบตเตอรี่ › สุขภาพแบตเตอรี่',mockTitle:'สุขภาพแบตเตอรี่',mockVal:'ความจุสูงสุด 87% รอบชาร์จ 412',rows:[['ความจุสูงสุด','87','pct'],['รอบชาร์จ','412']],note:'iPhone รุ่นเก่าไม่มีรอบชาร์จในหน้านี้ เว้นว่างได้'},
   i22:{title:'แคปหน้าเลข IMEI',path:'แอปโทรศัพท์ แล้วกด *#06#',mockTitle:'IMEI',mockVal:'354071152084632',rows:[['IMEI','354071152084632']],mono:true,note:'รูปแบบถูกต้อง 15 หลัก'},
-  i23:{title:'แคปหน้าเกี่ยวกับ',path:'การตั้งค่า › ทั่วไป › เกี่ยวกับ',mockTitle:'เกี่ยวกับ',mockVal:'ชิ้นส่วนของแท้',rows:[['จอ','ของแท้'],['แบตเตอรี่','ของแท้'],['กล้อง','ของแท้'],['Face ID','ของแท้']]}
+  i23:{title:'แคปหน้าเกี่ยวกับ',path:'การตั้งค่า › ทั่วไป › เกี่ยวกับ',mockTitle:'เกี่ยวกับ',mockVal:'ชิ้นส่วนของแท้',rows:[['จอ','ของแท้'],['แบตเตอรี่','ของแท้'],['กล้อง','ของแท้'],['Face ID','ของแท้']]},
+  i24:{title:'แคปหน้า Model และ Serial',path:'การตั้งค่า › ทั่วไป › เกี่ยวกับ',andPath:'การตั้งค่า › เกี่ยวกับโทรศัพท์',mockTitle:'เกี่ยวกับ',mockVal:'Serial G6TH2KQ1N7',rows:[['Model','MLPF3TH/A'],['Serial','G6TH2KQ1N7']],mono:true,note:'พนักงานเทียบกับตัวเครื่องตอนรับเครื่อง'}
 };
 // mock photo library for the native iOS picker (newest first). Screenshots reuse the C-10 mock screenshot content.
 const OSQ = { sheet: 'act', photos: 'photos', files: 'files' };
-const LIB_SHOTS = { i21: ['สุขภาพแบตเตอรี่', 'ความจุสูงสุด 87%'], i22: ['IMEI', '354071152084632'], i23: ['เกี่ยวกับ', 'ชิ้นส่วนของแท้'] };
+const LIB_SHOTS = { i21: ['สุขภาพแบตเตอรี่', 'ความจุสูงสุด 87%'], i22: ['IMEI', '354071152084632'], i23: ['เกี่ยวกับ', 'ชิ้นส่วนของแท้'], i24: ['เกี่ยวกับ', 'Serial G6TH2KQ1N7'] };
 const LIB_PHOTOS = ['#C9CFC4', '#D8CFC2', '#B9C3CC', '#E0DCD3', '#A9B3A6', '#CEC5D1', '#D3C9B6', '#BCC6C0', '#DDD6CC', '#B5BBC5', '#CFCAC0', '#C2B8AA', '#D6DBDF', '#AEB8B0', '#E3DED6', '#C7BFB4', '#BFC9D2', '#D1D4C8'];
 const LIB_FILE_META = ['วันนี้ 14:32', 'วันนี้ 14:28', 'วันนี้ 14:25'];
 const AUTO = [['รุ่น ความจุ และ RAM','iPhone 13 128GB RAM 4GB'],['กล้องทุกเลนส์','เปิดได้ครบ 3 เลนส์'],['ไมโครโฟน','ไมค์ล่าง หน้า หลัง ได้ยินเสียงทดสอบ'],['ลำโพงและลำโพงสนทนา','ลำโพงสนทนา ต้องฟังเอง'],['ระบบสั่น','วัดแรงสั่นได้'],['ไฟฉาย','เปิดปิดได้'],['เซ็นเซอร์การเคลื่อนไหว','เข็มทิศ ไจโร หมุนจอ'],['การดัดแปลงระบบ','ไม่พบ Jailbreak']];
 const EARC = [['แดง','#D93025'],['เขียว','#1E8E3E'],['น้ำเงิน','#1A56DB'],['ขาว','#FFFFFF']];
 const COLS = [['ขาว','#FFFFFF'],['ดำ','#000000'],['แดง','#FF0000'],['เขียว','#00FF00'],['น้ำเงิน','#0000FF']];
-const PERMS = [['cam','กล้อง','ใช้เช็กกล้องทุกเลนส์','camera'],['mic','ไมโครโฟน','ฟังเสียงทดสอบ ไม่บันทึกเสียง','mic'],['loc','ตำแหน่ง','เช็ก GPS ไม่เก็บตำแหน่ง Android ใช้ค้นหา Bluetooth ด้วย','pin'],['bt','Bluetooth','ค้นหาสัญญาณรอบตัว','bt']];
+const PERMS = [['cam','กล้อง','เช็กกล้องทุกเลนส์ เก็บภาพจากแต่ละเลนส์ไว้เป็นหลักฐาน','camera'],['mic','ไมโครโฟน','ฟังเสียงทดสอบ เก็บคลิป 3 วินาทีช่วงทดสอบไว้เป็นหลักฐาน','mic'],['loc','ตำแหน่ง','เช็ก GPS ไม่เก็บตำแหน่ง Android ใช้ค้นหา Bluetooth ด้วย','pin'],['bt','Bluetooth','ค้นหาสัญญาณรอบตัว','bt']];
 const GROUPS = [
   ['ระบบตรวจอัตโนมัติ','8/8','ผ่านทุกข้อ',[['รุ่น ความจุ และ RAM','p'],['กล้องทุกเลนส์','p'],['ไมโครโฟน','p'],['ลำโพงและลำโพงสนทนา','p'],['ระบบสั่น','p'],['ไฟฉาย','p'],['เซ็นเซอร์การเคลื่อนไหว','p'],['การดัดแปลงระบบ','p']]],
   ['การเชื่อมต่อ','4/5','ไม่มีซิม พนักงานทดสอบให้',[['Wi-Fi','p'],['Bluetooth','p'],['GPS','p'],['ซิม','s'],['NFC','p']]],
   ['หน้าจอ','4/4','ผ่านทุกข้อ',[['ทัชสกรีน','p'],['สีและความสว่าง','p'],['เซ็นเซอร์ระยะใกล้','p'],['เซ็นเซอร์แสง','p']]],
   ['สแกน ชาร์จ และปุ่ม','2/3','ไม่มีสายชาร์จ พนักงานทดสอบให้',[['Face ID','p'],['การชาร์จ','s'],['ปุ่มกด','p']]],
-  ['ข้อมูลเสริม','3/3','แบต {bat}',[['สุขภาพแบตเตอรี่','p','{bat}'],['IMEI','p'],['ประวัติอะไหล่','p','ของแท้']]]
+  ['ข้อมูลเสริม','4/4','แบต {bat}',[['สุขภาพแบตเตอรี่','p','{bat}'],['IMEI','p'],['ประวัติอะไหล่','p','ของแท้'],['Model และ Serial','p']]]
 ];
 const pickEar = ex => { const o = EARC.filter(c => c[0] !== ex); return o[Math.floor(Math.random() * o.length)][0]; };
 
 class Component extends DCLogic {
   q = new URLSearchParams(location.search);
+  _review = this.q.get('screen') === 'auto' && this.q.get('state') === 'review';
   bare = this.q.get('bare') === '1';
   // device size for foldable previews: ?dw=904&dh=640 (screen size in CSS px)
   dw = Math.max(280, +this.q.get('dw') || 390);
@@ -826,7 +858,7 @@ class Component extends DCLogic {
 
   reset() {
     return { gen: { phase: 'idle', text: '' }, autoIdx: -1, ear: { answer: pickEar(), wrong: false, ok: false }, cells: new Array(128).fill(0), tf: { a: false, b: false, done: false },
-      col: { idx: 0, step: 'color', collapsed: false, bright: 50, minSeen: false, done: false }, btn: [0, 0, 0], btnDone: false, shot: 'guide', shotPassed: false, shotEdit: {}, os: null, osOut: false, pSeg: 'photos', pAlbum: '', pSel: -1, touchStale: false, alert: null, dev: 'reading' };
+      col: { idx: 0, step: 'intro', pill: false, bright: 50, minSeen: false, done: false }, btn: [0, 0, 0], btnDone: false, shot: 'guide', shotPassed: false, shotEdit: {}, os: null, osOut: false, pSeg: 'photos', pAlbum: '', pSel: -1, touchStale: false, alert: null, dev: 'reading', review: false, retry: {} };
   }
   componentDidMount() {
     this.onResize = () => {
@@ -852,7 +884,7 @@ class Component extends DCLogic {
   pickedOs(i) { this.setState({ pSel: i }); this.t(RM ? 0 : 200, () => this.closeOs(() => this.setState({ shot: 'picked', shotEdit: {} }))); }
   osView(id) {
     const s = this.state; if (!s.os || !SHOT[id]) return { on: false };
-    const ids = [id].concat(['i23', 'i22', 'i21'].filter(x => x !== id));
+    const ids = [id].concat(['i24', 'i23', 'i22', 'i21'].filter(x => x !== id));
     const shots = ids.map(k => ({ isShot: true, title: LIB_SHOTS[k][0], val: LIB_SHOTS[k][1], bg: '#F2F2F7', label: 'ภาพหน้าจอ ' + LIB_SHOTS[k][0] }));
     const photos = LIB_PHOTOS.map((c, i) => ({ isShot: false, title: '', val: '', bg: c, label: 'รูปภาพ ' + (i + 1) }));
     const lib = s.pAlbum === 'shots' ? shots : s.pAlbum === 'fav' ? photos.filter((p, i) => i % 5 === 1) : shots.slice(0, 1).concat(photos.slice(0, 2), shots.slice(1), photos.slice(2));
@@ -867,6 +899,18 @@ class Component extends DCLogic {
       segPhotos: s.pSeg === 'photos', segAlbums: s.pSeg !== 'photos', toPhotos: () => this.setState({ pSeg: 'photos', pAlbum: '' }), toAlbums: () => this.setState({ pSeg: 'albums', pAlbum: '' }),
       showGrid: s.pSeg !== 'albums', showAlbums: s.pSeg === 'albums', showAlbumHd: inAlbum, albumName: s.pAlbum === 'shots' ? 'ภาพหน้าจอ' : s.pAlbum === 'fav' ? 'รายการโปรด' : 'ล่าสุด',
       tiles, count: s.pAlbum === 'shots' ? tiles.length + ' ภาพหน้าจอ' : tiles.length + ' รูปภาพ', albums, files };
+  }
+  // demo stand-in for the 3-second mic clip kept during the auto test (same tone as S-05 in the staff app)
+  stopClip() { try { this.clipCtx && this.clipCtx.close(); } catch (e) {} this.clipCtx = null; clearTimeout(this.clipT); if (this.state.clip) this.setState({ clip: false }); }
+  playClip() {
+    if (this.state.clip) return this.stopClip();
+    try { const A = new (window.AudioContext || window.webkitAudioContext)(); this.clipCtx = A; const o = A.createOscillator(), g = A.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(1000, A.currentTime); g.gain.setValueAtTime(0.0001, A.currentTime); g.gain.exponentialRampToValueAtTime(0.18, A.currentTime + 0.05); g.gain.setValueAtTime(0.18, A.currentTime + 2.8); g.gain.exponentialRampToValueAtTime(0.0001, A.currentTime + 3); o.connect(g); g.connect(A.destination); o.start(); o.stop(A.currentTime + 3); } catch (e) {}
+    this.setState({ clip: true }); clearTimeout(this.clipT); this.clipT = setTimeout(() => this.setState({ clip: false }), 3000);
+  }
+  retryAuto(k) {
+    if (this.state.retry[k] === 'run') return;
+    this.setState(st => ({ retry: Object.assign({}, st.retry, { [k]: 'run' }) }));
+    this.t(1500, () => this.setState(st => ({ retry: Object.assign({}, st.retry, { [k]: 'done' }) })));
   }
   toastMsg(m) { this.setState({ toast: m }); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: '' }), 2000); }
 
@@ -904,12 +948,14 @@ class Component extends DCLogic {
     if (id === 'c00' && !this.bare) this.t(RM ? 1200 : 2000, () => { if (!this.state.playing) this.go('c01', 0); });
     if (id === 'c02') this.t(900, () => this.setState({ dev: 'ok' }));
     if (id === 'auto') {
+      // opened from the QR screen: keep the earlier results, no auto run
+      if (this._review) { this._review = false; return this.setState({ review: true, autoIdx: 8 }); }
       if (this.bare) return this.setState({ autoIdx: 3 });
       for (let k = 0; k <= 8; k++) this.t(500 + k * 650, () => this.setState({ autoIdx: k }));
       this.autoNext(500 + 8 * 650 + PASS_HOLD);
     }
     if (G) this.runGen(G, false);
-    if (id === 'i14a') { this.lastProgT = Date.now(); clearInterval(this.touchIv); this.touchIv = setInterval(() => { if (this.state.screen !== 'i14a') return clearInterval(this.touchIv); if (!this.state.touchStale && !this.state.cells.every(Boolean) && Date.now() - this.lastProgT > 5000) this.setState({ touchStale: true }); }, 500); }
+    if (id === 'i15') this.setState({ col: { idx: 0, step: 'intro', pill: false, bright: 50, minSeen: false, done: false } }); if (id === 'i14a') { this.lastProgT = Date.now(); clearInterval(this.touchIv); this.touchIv = setInterval(() => { if (this.state.screen !== 'i14a') return clearInterval(this.touchIv); if (!this.state.touchStale && !this.state.cells.every(Boolean) && Date.now() - this.lastProgT > 5000) this.setState({ touchStale: true }); }, 500); }
     if (id === 'i20') [0, 1, 2].forEach(k => this.t(1400 + k * 1200, () => this.press(k)));
     if (id === 'unsup') this.t(UNSUP_HOLD, () => { if (!this.state.playing && !this.bare) this.go('i14a', 1); });
     if (id === 'c12') this.setState({ qrLeft: 1800 });
@@ -940,7 +986,13 @@ class Component extends DCLogic {
     if (!ch) return; this.lastProgT = Date.now(); this.setState({ cells, touchStale: false }); if (cells.every(Boolean)) this.autoNext(PASS_HOLD);
   }
   fillTouch() { this.setState({ cells: new Array(128).fill(1) }); this.autoNext(PASS_HOLD); }
-  colOk() { const c = this.state.col; if (c.idx < 4) this.setState({ col: Object.assign({}, c, { idx: c.idx + 1 }) }); else this.setState({ col: Object.assign({}, c, { step: 'bright', collapsed: false }) }); }
+  colOk() { this.setState({ col: Object.assign({}, this.state.col, { step: 'bright' }) }); }
+  // item 15 follows develop display_stage: tap through 5 full-screen colours, then one question, then brightness
+  colNext() { const now = Date.now(); if (now - (this.colT || 0) < 250) return; this.colT = now; const c = this.state.col;
+    if (c.step === 'intro') return this.colPill(Object.assign({}, c, { step: 'color', idx: 0 }));
+    if (c.idx < 4) return this.colPill(Object.assign({}, c, { idx: c.idx + 1 }));
+    this.setState({ col: Object.assign({}, c, { step: 'ask', pill: false }) }); }
+  colPill(c) { this.setState({ col: Object.assign({}, c, { pill: true }) }); clearTimeout(this.pillT); this.pillT = setTimeout(() => this.setState(st => ({ col: Object.assign({}, st.col, { pill: false }) })), 1400); }
   brightIn(v) {
     const c = Object.assign({}, this.state.col, { bright: v }); if (v <= 0) c.minSeen = true;
     if (c.minSeen && v >= 100 && !c.done) { c.done = true; this.autoNext(PASS_HOLD); }
@@ -957,9 +1009,9 @@ class Component extends DCLogic {
     const passed = (G && s.gen.phase === 'pass') || (id === 'ear' && s.ear.ok) || (id === 'i14b' && s.tf.done) || (id === 'i15' && s.col.done) || (id === 'i20' && s.btnDone) || (SH && s.shotPassed) || id === 'unsup' || (id === 'i14a' && s.cells.every(Boolean));
     let done = id === 'auto' ? Math.max(s.autoIdx, 0) : id === 'ear' ? 7 + (s.ear.ok ? 1 : 0) : n ? n - 1 + (passed ? 1 : 0) : 0;
     if (id === 'i14b' || id === 'i15') done = id === 'i14b' ? 13 + (s.tf.done ? 1 : 0) : 14 + (s.col.done ? 1 : 0);
-    const starts = [0, 8, 13, 17, 20], counts = [8, 5, 4, 3, 3];
+    const starts = [0, 8, 13, 17, 20], counts = [8, 5, 4, 3, 4];
     const segs = counts.map((c, i) => ({ flex: c, fill: Math.max(0, Math.min(1, (done - starts[i]) / c)) * 100 + '%' }));
-    const isCheck = !!n && id !== 'i14a' && id !== 'i15';
+    const isCheck = !!n && id !== 'i14a' && id !== 'i15' && !s.review;
     const hdr = { n, group: n ? GNAME(n) : '', skip: (G && G.skip) || 'ข้ามข้อนี้' };
 
     let gen = {};
@@ -972,16 +1024,19 @@ class Component extends DCLogic {
       else Object.assign(gen, { bDisabled: true, bLabel: ph === 'pass' ? 'ผ่านแล้ว ไปข้อถัดไป' : 'ระบบกำลังเช็ก' });
     }
     const autoRows = AUTO.map((a, k) => {
-      const st = s.autoIdx > k ? (k === 3 ? 'w' : 'p') : s.autoIdx === k ? 'run' : 'wait';
-      return { n: k + 1, name: a[0], val: st === 'run' ? 'กำลังตรวจ' : st === 'wait' ? 'รอ' : a[1], vc: k === 3 && st === 'w' ? '#7A4A00' : '#5C5A55', el: stEl(st), line: k === 7 ? 'transparent' : '#F5F5F5' };
+      const rt = s.review ? s.retry[k] : '';
+      const st = rt === 'run' ? 'run' : s.autoIdx > k ? (k === 3 ? 'w' : 'p') : s.autoIdx === k ? 'run' : 'wait';
+      return { n: k + 1, name: a[0], val: rt === 'run' ? 'กำลังตรวจซ้ำ' : st === 'run' ? 'กำลังตรวจ' : st === 'wait' ? 'รอ' : a[1], vc: k === 3 && st === 'w' ? '#7A4A00' : '#5C5A55', el: stEl(st), line: k === 7 ? 'transparent' : '#F5F5F5',
+        canRetry: s.review, retryLabel: (rt === 'done' ? 'ตรวจซ้ำแล้ว ตรวจอีกครั้ง ' : 'ตรวจซ้ำ ') + a[0], retry: () => this.retryAuto(k),
+        canPlay: s.review && k === 2, playOn: !!s.clip, playBg: s.clip ? '#FAD20E' : 'transparent', playIc: I(s.clip ? 'stop' : 'play', 18, '#5C5A55'), retryIc: I('refresh', 18, rt === 'done' ? '#1A1A1A' : '#5C5A55', rt === 'done' ? 2.2 : 1.8), play: () => this.playClip() };
     });
     const c = s.col;
-    const col = { c: COLS[c.idx][1], n: COLS[c.idx][0], no: c.idx + 1, isColor: c.step === 'color', isBright: c.step === 'bright', bright: c.bright,
-      dim: c.step === 'bright' ? ((100 - c.bright) / 100 * 0.75).toFixed(2) : 0, tf: c.collapsed ? 'translateY(calc(100% - 44px))' : 'translateY(0)',
+    const col = { c: c.step === 'intro' || c.step === 'bright' ? '#FFFFFF' : c.step === 'ask' ? COLS[4][1] : COLS[c.idx][1], n: COLS[c.idx][0], no: c.idx + 1, isIntro: c.step === 'intro', isColor: c.step === 'color', isAsk: c.step === 'ask', isPanel: c.step === 'ask' || c.step === 'bright', s1: c.step === 'ask' ? '#1A1A1A' : '#1B6B33', s2: c.step === 'bright' ? '#1A1A1A' : '#5C5A55', pillOp: c.pill ? 1 : 0, isBright: c.step === 'bright', bright: c.bright,
+      dim: c.step === 'bright' ? ((100 - c.bright) / 100 * 0.75).toFixed(2) : 0, tf: c.collapsed ? 'translateY(100%)' : 'translateY(0)', hidden: c.collapsed,
       minBg: c.minSeen ? '#E4F4E8' : '#F5F5F5', minFg: c.minSeen ? '#1B6B33' : '#444', maxBg: c.done ? '#E4F4E8' : '#F5F5F5', maxFg: c.done ? '#1B6B33' : '#444',
       btn: c.done ? 'ผ่านแล้ว ไปข้อถัดไป' : 'ลากให้สุดทั้งสองทาง' };
     const covered = s.cells.filter(Boolean).length, pct = Math.round(covered / 128 * 100);
-    const shot = SH ? { title: SH.title, path: SH.path, mockTitle: SH.mockTitle, mockVal: SH.mockVal, note: SH.note || '', isGuide: s.shot === 'guide', isReading: s.shot === 'reading', isResult: s.shot === 'result', isPicked: s.shot === 'picked', edited: Object.keys(s.shotEdit || {}).length > 0,
+    const shot = SH ? { title: SH.title, path: s.plat === 'android' && SH.andPath ? SH.andPath : SH.path, mockTitle: SH.mockTitle, mockVal: SH.mockVal, note: SH.note || '', isGuide: s.shot === 'guide', isReading: s.shot === 'reading', isResult: s.shot === 'result', isPicked: s.shot === 'picked', edited: Object.keys(s.shotEdit || {}).length > 0,
       rows: SH.rows.map(r => { const ed = (s.shotEdit || {})[r[0]], pc = r[2] === 'pct'; return { k: r[0], v: ed !== undefined ? ed : r[1], ff: SH.mono ? "'IBM Plex Mono',monospace" : 'inherit',
         pct: pc, im: pc || SH.mono ? 'numeric' : 'text', max: pc ? 3 : undefined, pr: pc ? '38px' : '16px',
         bd: ed !== undefined && ed !== r[1] ? '#1A1A1A' : '#D9D9D9', set: e => { let v = e.target.value; if (pc) { v = v.replace(/\D/g, '').slice(0, 3); if (v !== '' && +v > 100) v = '100'; if (v.length > 1) v = String(+v); } this.setState({ shotEdit: Object.assign({}, this.state.shotEdit, { [r[0]]: v }) }); } }; }) } : {};
@@ -1028,7 +1083,7 @@ class Component extends DCLogic {
       next: () => this.next(), back: () => this.back(), skip: () => this.next(), toC02: () => this.go('c02', 1),
       prep: [['battery', 'ชาร์จแบตเกิน 20% และเตรียมสายชาร์จ'], ['wifi', 'ต่อ Wi-Fi'], ['speaker', 'อยู่ในที่เงียบ มีโต๊ะวางเครื่อง'], ['phone', 'ถอดเคสและฟิล์มกันมอง']].map(p => ({ icon: I(p[0], 24, '#1A1A1A'), text: p[1] })),
       devReading: s.dev === 'reading', devOk: s.dev !== 'reading',
-      steps5: [['ระบบตรวจอัตโนมัติ', 'วางเครื่องหงายจอบนโต๊ะ ระบบตรวจให้เอง'], ['การเชื่อมต่อ', 'Wi-Fi, Bluetooth, GPS, ซิม และ NFC'], ['หน้าจอ', 'ลากนิ้ว ดูสี และบังเซ็นเซอร์'], ['สแกน ชาร์จ และปุ่ม', 'Face ID เสียบสาย และกดปุ่ม'], ['ข้อมูลเสริม', 'แคปหน้าจอแบต IMEI และอะไหล่']].map((x, i) => ({ n: i + 1, t: x[0], d: x[1], icon: I(['phone', 'wifi', 'sun', 'face', 'battery'][i], 24, '#1A1A1A') })),
+      steps5: [['ระบบตรวจอัตโนมัติ', 'วางเครื่องหงายจอบนโต๊ะ ระบบตรวจให้เอง'], ['การเชื่อมต่อ', 'Wi-Fi, Bluetooth, GPS, ซิม และ NFC'], ['หน้าจอ', 'ลากนิ้ว ดูสี และบังเซ็นเซอร์'], ['สแกน ชาร์จ และปุ่ม', 'Face ID เสียบสาย และกดปุ่ม'], ['ข้อมูลเสริม', 'แคปหน้าจอแบต IMEI อะไหล่ และ Serial']].map((x, i) => ({ n: i + 1, t: x[0], d: x[1], icon: I(['phone', 'wifi', 'sun', 'face', 'battery'][i], 24, '#1A1A1A') })),
       perms: PERMS.map(p => { const on = s.perm[p[0]]; return { name: p[1], desc: p[2], icon: I(p[3]), status: on ? 'เปิดแล้ว' : 'แตะเพื่อเปิด', bg: on ? '#E4F4E8' : '#FFFFFF', fg: on ? '#1B6B33' : '#1A1A1A', bd: on ? '#E4F4E8' : '#1A1A1A', trk: on ? '#FAD20E' : '#E3E3E3', kx: on ? '20px' : '0px', tap: () => { if (!on) this.setState({ alert: p[0] }); } }; }),
       permCta: Object.values(s.perm).every(Boolean) ? 'ต่อไป' : 'ต่อไป ข้ามที่ยังไม่เปิด',
       alertOpen: !!s.alert, alert: s.alert ? { name: PERMS.find(p => p[0] === s.alert)[1], desc: PERMS.find(p => p[0] === s.alert)[2] } : {},
@@ -1041,9 +1096,9 @@ class Component extends DCLogic {
       tf: { done: s.tf.done, aBg: s.tf.a ? '#FAD20E' : '#FFFFFF', bBg: s.tf.b ? '#FAD20E' : '#FFFFFF', aTxt: s.tf.a ? 'ค้างไว้' : 'นิ้วที่ 1', bTxt: s.tf.b ? 'ค้างไว้' : 'นิ้วที่ 2' },
       tfA: () => { const tf = Object.assign({}, s.tf, { a: true }); this.setState({ tf }); if (tf.b) this.t(900, () => { this.setState({ tf: Object.assign({}, tf, { done: true }) }); this.autoNext(PASS_HOLD); }); },
       tfB: () => { const tf = Object.assign({}, s.tf, { b: true }); this.setState({ tf }); if (tf.a) this.t(900, () => { this.setState({ tf: Object.assign({}, tf, { done: true }) }); this.autoNext(PASS_HOLD); }); },
-      colOk: () => this.colOk(), colBad: () => { this.toastMsg('บันทึกไว้ให้พนักงานดู'); this.colOk(); },
+      colOk: () => this.colOk(), colBad: () => { this.toastMsg('บันทึกไว้ให้พนักงานดู'); this.colOk(); }, colNext: () => this.colNext(), colAgain: () => this.colPill(Object.assign({}, c, { step: 'color', idx: 0 })),
       brightIn: e => this.brightIn(+e.target.value),
-      sheetDown: e => { this.sy = e.clientY; }, sheetUp: e => { const dy = e.clientY - (this.sy || e.clientY); const cl = dy > 25 ? true : dy < -25 ? false : !c.collapsed; this.setState({ col: Object.assign({}, c, { collapsed: cl }) }); },
+      sheetDown: e => { this.sy = e.clientY; }, colShow: () => this.setState({ col: Object.assign({}, c, { collapsed: false }) }), sheetUp: e => { const dy = e.clientY - (this.sy || e.clientY); const cl = dy > 25 ? true : dy < -25 ? false : !c.collapsed; this.setState({ col: Object.assign({}, c, { collapsed: cl }) }); },
       btnRows: ['เพิ่มเสียง', 'ลดเสียง', 'Power'].map((b, k) => ({ name: b, st: s.btn[k] ? 'กดแล้ว' : 'รอกด', el: stEl(s.btn[k] ? 'p' : 'wait'), bg: s.btn[k] ? '#E4F4E8' : '#FFFFFF', fg: s.btn[k] ? '#1B6B33' : '#1A1A1A', press: () => this.press(k) })),
       btnCta: s.btnDone ? 'ผ่านแล้ว ไปข้อถัดไป' : 'รอกดปุ่มให้ครบ',
       openShot: () => this.openOs('act'),
@@ -1056,6 +1111,10 @@ class Component extends DCLogic {
       qr: qrSvg(482), qrTime: String(mm).padStart(2, '0') + ':' + String(ss).padStart(2, '0'),
       qrBg: s.qrLeft < 300 ? '#FFF1D6' : '#FFFFFF', qrFg: s.qrLeft < 300 ? '#7A4A00' : '#444',
       saveQr: () => this.toastMsg('บันทึก QR ลงรูปภาพแล้ว'),
+      review: !!s.review, notReview: !s.review,
+      autoTitle: s.review ? 'ผลตรวจอัตโนมัติ' : 'วางเครื่องหงายจอบนโต๊ะ', autoSub: s.review ? 'กดตรวจซ้ำได้ทีละข้อ ผลใหม่แทนผลเดิมใน QR' : 'ไม่ต้องจับเครื่อง ระบบตรวจให้ทีละข้อ',
+      toReview: () => { this._review = true; this.go('auto', -1); },
+      toQr: () => { this.stopClip(); this.go('c12', 1); },
       toast: s.toast, toastOp: s.toast ? 1 : 0,
       layerRef: this.layerRef, screenRef: this.screenRef, touchRef: this.touchRef, grid: s.grid
     };
