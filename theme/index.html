@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เลือกธีมแอป YelloBe</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<header class="top">
+  <a href="../index.html" class="home" aria-label="กลับหน้าแรก demo"><img src="img/logo.svg" alt="YelloBe" width="120" height="32"></a>
+  <nav aria-label="มุมมอง">
+    <button data-view="board">ดูแบบทั้งหมด</button>
+    <button data-view="preview">พรีวิว</button>
+  </nav>
+</header>
+
+<main id="vboard">
+  <div class="intro">
+    <h1>เลือกธีมแอป YelloBe</h1>
+    <p>แต่ละหมวดมีจอจาก demo ล่าสุดไว้เทียบ กดเลือกหมวดละแบบ แล้วเปิดพรีวิวเพื่อดูทุกอย่างรวมกัน จอแบบใหม่ปรับการจัดวางและข้อความแล้วด้วย</p>
+  </div>
+  <div id="sections"></div>
+</main>
+
+<main id="vpreview" hidden>
+  <aside id="panel" aria-label="ตัวเลือก"></aside>
+  <div class="stage">
+    <div class="tabs" id="tabs" role="group" aria-label="หน้าจอ"></div>
+    <div class="pair">
+      <figure id="old"><figcaption><b>ก่อน</b><span>demo ล่าสุด 22 ธ.ค. 2569</span></figcaption><div class="slot"></div></figure>
+      <figure id="new"><figcaption><b>ธีมที่เลือก</b><span id="uses"></span></figcaption><div class="slot"></div></figure>
+    </div>
+  </div>
+</main>
+
+<div class="bar" id="bar"><p id="sum"></p><button class="go" data-view="preview">ดูพรีวิว</button></div>
+<div id="live" class="vh" aria-live="polite"></div>
+<script src="theme.js"></script>
+</body>
+</html>
