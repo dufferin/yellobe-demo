@@ -18,13 +18,22 @@ const SPLASH = [
 const CARDS = [['A','ไอคอนใหญ่','ไอคอนสีจางล้นมุมการ์ด'],['B','ไอคอนเล็ก','ไอคอนในช่องสี แบบเดียวกับ demo ตอนนี้'],['C','ภาพประกอบ','ภาพบอกวิธีเตรียมในตัว'],['D','รายการ','แถวเดียวต่อเรื่อง อ่านครบในการ์ดเดียว']].map(([id,name,desc]) => ({id,name,desc}));
 const PICS = [['A','อินโฟกราฟิก','ภาพลายเส้นแบบเดียวกับ demo ตอนนี้ ใช้ภาพเดียวกันทุกโทนสี'],['B','ภาพสมจริง','ภาพแบบใหม่ เห็นเครื่องและมือเหมือนใช้งานจริง ภาพหน้าเตรียมเครื่องเปลี่ยนตามโทนสี']].map(([id,name,desc]) => ({id,name,desc}));
 const LOGINS = [['A','ตัว y ยักษ์ เหลือง','หัวเหลือง ฟอร์มอยู่บนแผ่นล่าง'],['B','ตัว y ยักษ์ ครีม','ตัว y เต็มจอ ฟอร์มอยู่ในการ์ด'],['C','หน้าบ้าน','ภาพงานจริง รับเครื่องถึงบ้าน'],['D','สายชาร์จตัว y','โลโก้อยู่ในวงสาย ฟอร์มอยู่บนแผ่นล่าง']].map(([id,name,desc]) => ({id,name,desc}));
-const GROUPS = { tone:['โทนสี',TONES], pic:['รูปภาพ',PICS], icon:['ไอคอนแอป',ICONS], splash:['หน้าเปิดแอป',SPLASH], card:['การ์ดเตรียมเครื่อง',CARDS], login:['หน้าเข้าสู่ระบบ',LOGINS] };
+// หลังบ้าน: ภาพหน้าจอ img/web-<หน้า>-<ตัวเลือก>.webp จาก Figma ค่าสีอยู่ใน figma-styles/web-tones/tones.py  sw = พื้น เมนู ยอดรับซื้อ ปุ่ม ตัวหนังสือ
+const WEBS = [
+  ['A','โทนเดิม เมนูดำ','เมนูดำ การ์ดขาว เหลืองสดที่เมนูที่เลือกและยอดรับซื้อ','#f7f6f2 #1a1a1a #fad111 #fad111 #1a1a1a'],
+  ['B','กระดาษนวล','พื้นอุ่นเหมือนกระดาษ เหลืองนวลที่เมนูและยอดรับซื้อ เข้ากับแอปโทนครีมอ่อน','#efece4 #f6f3ec #f3e6b2 #fad111 #2b2721'],
+  ['C','เทาหมอก','พื้นเทาเย็นเกือบไม่มีสี ป้ายสถานะและปุ่มเหลืองเห็นชัดที่สุด','#e8ecee #f1f4f5 #dbe3e7 #fad111 #20292e'],
+  ['D','กรมท่า','เมนูสีเข้มแยกจากพื้นที่ทำงาน ใช้สีเสื้อทีมงานที่ลูกค้าเจอหน้าบ้าน','#e9ecf1 #1f2c49 #263656 #fad111 #1c2740'],
+  ['E','กราไฟต์','โทนมืด สำหรับห้องแสงน้อยหรือทำงานช่วงเย็น','#1b1c1d #202223 #2f2e24 #fad111 #e6e4de'],
+].map(([id, name, desc, sw]) => ({ id, name, desc, sw: sw.split(' ') }));
+const GROUPS = { tone:['โทนสีแอป',TONES], web:['โทนสีหลังบ้าน',WEBS], pic:['รูปภาพ',PICS], icon:['ไอคอนแอป',ICONS], splash:['หน้าเปิดแอป',SPLASH], card:['การ์ดเตรียมเครื่อง',CARDS], login:['หน้าเข้าสู่ระบบ',LOGINS] };
 // หน้าจอ: ชื่อ และหมวดที่มีผลกับหน้านั้น
-const SCREENS = { phone:['หน้าจอโฮม',['icon']], splash:['หน้าเปิดแอป',['splash']], prep:['เตรียมเครื่อง',['tone','pic','card']], auto:['ตรวจอัตโนมัติ',['tone','pic']], nfc:['แตะบัตร NFC',['tone','pic']], login:['เข้าสู่ระบบ',['tone','login']], home:['หน้าแรกพนักงาน',['tone']] };
+const SCREENS = { phone:['หน้าจอโฮม',['icon']], splash:['หน้าเปิดแอป',['splash']], prep:['เตรียมเครื่อง',['tone','pic','card']], auto:['ตรวจอัตโนมัติ',['tone','pic']], nfc:['แตะบัตร NFC',['tone','pic']], login:['เข้าสู่ระบบ',['tone','login']], home:['หน้าแรกพนักงาน',['tone']],
+  bohome:['หลังบ้าน หน้าหลัก',['web'],'home'], boprice:['หลังบ้าน ยืนยันราคา',['web'],'price'], botrack:['หลังบ้าน เส้นทางเครื่อง',['web'],'track'] };
 const TABLE = ['prep','auto','nfc','login','home'];
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const q = new URLSearchParams(location.search), sel = { tone:'A', pic:'B', icon:'C', splash:'A', card:'A', login:'A' };
+const q = new URLSearchParams(location.search), sel = { tone:'A', web:'A', pic:'B', icon:'C', splash:'A', card:'A', login:'A' };
 for (const g in sel) if (GROUPS[g][1].some(o => o.id === q.get(g))) sel[g] = q.get(g);
 let screen = Object.hasOwn(SCREENS, q.get('screen')) ? q.get('screen') : 'prep';
 const opt = (g, id = sel[g]) => GROUPS[g][1].find(o => o.id === id);
@@ -106,8 +115,9 @@ const DRAW = {
 const ph = (html, w, label) => `<div class="ph" role="img" aria-label="${label}" style="--w:${w}">${html}</div>`;
 const draw = (s, o, w, label = SCREENS[s][0]) => ph(DRAW[s]({ ...sel, ...o }), w, label);
 const old = (s, w) => ph(`<img src="before/${s}.webp" alt="" loading="lazy">`, w, SCREENS[s][0] + ' ใน demo ล่าสุด');
+const shot = (s, id) => `<img src="img/web-${SCREENS[s][2]}-${id.toLowerCase()}.webp" width="1440" height="900" loading="lazy" alt="${SCREENS[s][0]} โทน${opt('web', id).name}">`;
 const pick = (g, o) => `<button class="pick" data-g="${g}" data-id="${o.id}" aria-label="เลือก${GROUPS[g][0]} ${o.id} ${o.name}"></button>`;
-const swatch = t => `<span class="sw">${[t.v[0], t.v[1], t.v[5], '#fad111', t.v[3]].map(c => `<i style="background:${c}"></i>`).join('')}</span>`;
+const swatch = t => `<span class="sw">${(t.sw || [t.v[0], t.v[1], t.v[5], '#fad111', t.v[3]]).map(c => `<i style="background:${c}"></i>`).join('')}</span>`;
 const W = innerWidth <= 900 ? 150 : Math.max(200, Math.min(240, Math.floor((Math.min(innerWidth, 1560) - 242) / 5))), T = innerWidth <= 1100 ? Math.min(W, 200) : Math.max(160, Math.min(200, Math.floor((innerWidth - 476) / 5)));
 const card = (g, o, s, extra = '') => `<div class="opt" data-o="${g}${o.id}"><div class="nm"><span class="lt">${o.id}</span>${o.name}</div><p class="ds">${o.desc}</p>${draw(s, { [g]: o.id }, W, o.name)}<div class="act">${pick(g, o)}${extra}</div></div>`;
 const before = s => `<div class="opt"><div class="nm was">ก่อน</div><p class="ds">demo ล่าสุด</p>${old(s, W)}</div>`;
@@ -116,9 +126,12 @@ const five = (f, list = TABLE) => `<div class="five" tabindex="0" role="group" a
 
 $('#sections').style.setProperty('--ow', W);
 $('#sections').innerHTML =
-  sec('tone', 'โทนสี', 'ทุกโทนใช้ข้อความและตำแหน่งปุ่มเดียวกัน ต่างกันที่สีพื้นและสีปุ่ม แสดงด้วยรูปภาพที่เลือกไว้',
+  sec('tone', 'โทนสีแอป', 'แอปลูกค้าและแอปพนักงาน ทุกโทนใช้ข้อความและตำแหน่งปุ่มเดียวกัน ต่างกันที่สีพื้นและสีปุ่ม แสดงด้วยรูปภาพที่เลือกไว้',
     `<div class="row"><div><div class="nm was">ก่อน</div><p class="ds">demo ล่าสุด 22 ธ.ค. 2569 ใช้ภาพลายเส้น</p></div>${five(s => old(s, T))}</div>` +
     TONES.map(t => `<div class="row" data-o="tone${t.id}"><div><div class="nm"><span class="lt">${t.id}</span>${t.name}</div><p class="ds">${t.desc}</p>${swatch(t)}${pick('tone', t)}</div><div data-v data-tone="${t.id}">${five(s => draw(s, { card: 'A', login: 'B' }, T))}</div></div>`).join('')) +
+  sec('web', 'โทนสีหลังบ้าน', 'หน้าเว็บที่ทีมงานเปิดทำงานทั้งวัน แบบ B ถึง E ลดพื้นขาวและเหลืองก้อนใหญ่เพื่อให้สบายตาขึ้น การจัดวางและข้อความเหมือนกันทุกแบบ กดที่ภาพเพื่อดูขนาดเต็ม',
+    WEBS.map(o => `<div class="row" data-o="web${o.id}"><div><div class="nm"><span class="lt">${o.id}</span>${o.name}</div><p class="ds">${o.desc}</p>${swatch(o)}${pick('web', o)}</div><div class="three">${['bohome', 'boprice', 'botrack'].map(s =>
+      `<figure><figcaption>${SCREENS[s][0].replace('หลังบ้าน ', '')}</figcaption><a class="web" href="img/web-${SCREENS[s][2]}-${o.id.toLowerCase()}.webp" target="_blank">${shot(s, o.id)}</a></figure>`).join('')}</div></div>`).join('')) +
   sec('pic', 'รูปภาพ', 'ภาพประกอบในหน้าที่ลูกค้าใช้ เลือกได้ว่าจะใช้ภาพลายเส้นแบบเดิมหรือภาพแบบใหม่ แสดงในโทนสีที่เลือกไว้',
     PICS.map(o => `<div class="row" data-o="pic${o.id}"><div><div class="nm"><span class="lt">${o.id}</span>${o.name}</div><p class="ds">${o.desc}</p>${pick('pic', o)}</div><div data-v data-pic="${o.id}">${five(s => draw(s, { card: 'A' }, T), ['prep', 'auto', 'nfc'])}</div></div>`).join('')) +
   sec('icon', 'ไอคอนแอป', 'พื้นเหลือง โลโก้จริง ต่างกันที่ขนาดโลโก้ ตัวเล็กคือขนาดในหน้าตั้งค่าและการแจ้งเตือน demo ตอนนี้ยังไม่มีไอคอนแอป',
@@ -132,15 +145,15 @@ $('#sections').innerHTML =
 const li = (g, o, x = '') => `<button class="li" data-g="${g}" data-id="${o.id}"><span class="lt">${o.id}</span>${o.name}${x}</button>`;
 $('#panel').innerHTML = Object.entries(GROUPS).map(([g, [title, list]]) => `<div class="grp" role="group" aria-label="${title}"><h2>${title}</h2>` + (g === 'splash'
   ? `<div class="th">${list.map(o => `<button data-g="splash" data-id="${o.id}" aria-label="${o.id} ${o.name}" title="${o.name}"><img src="img/${o.img}.webp" alt=""><span class="lt">${o.id}</span></button>`).join('')}</div>`
-  : `<div class="list">${list.map(o => li(g, o, g === 'tone' ? swatch(o) : g === 'icon' ? icon(o, 32) : '')).join('')}</div>`) + '</div>').join('') + '<div class="res"><button class="go" id="copy">คัดลอกผลที่เลือก</button></div>';
-$('#tabs').innerHTML = Object.entries(SCREENS).map(([k, [n]]) => `<button data-s="${k}">${n}</button>`).join('');
+  : `<div class="list">${list.map(o => li(g, o, g === 'tone' || g === 'web' ? swatch(o) : g === 'icon' ? icon(o, 32) : '')).join('')}</div>`) + '</div>').join('') + '<div class="res"><button class="go" id="copy">คัดลอกผลที่เลือก</button></div>';
+$('#tabs').innerHTML = Object.entries(SCREENS).map(([k, [n]]) => (k === 'bohome' ? '<i></i>' : '') + `<button data-s="${k}">${n}</button>`).join('');
 
 const words = () => Object.entries(GROUPS).map(([g, [t]]) => [t, sel[g], opt(g).name]);
 const play = v => { if (v && !matchMedia('(prefers-reduced-motion: reduce)').matches) { v.currentTime = 0; v.play().catch(() => {}); } };
 function size() {
   const st = $('.stage'), cs = getComputedStyle(st), small = innerWidth <= 900;
   const room = (st.clientWidth - parseFloat(cs.paddingLeft) * 2 - (small ? 12 : 72)) / 2;
-  const w = Math.floor(small ? Math.min(room, innerHeight * .2) : Math.max(200, Math.min(390, room, (innerHeight - 64 - 60 - 40 - 40 - 52) / 2.1641)));
+  const w = Math.floor(small ? Math.min(room, innerHeight * .2) : Math.max(200, Math.min(390, room, (innerHeight - 64 - $('#tabs').offsetHeight - 16 - 40 - 40 - 52) / 2.1641)));
   $$('.pair .slot>:first-child').forEach(e => e.style.setProperty('--w', w));
 }
 function paint() {
@@ -154,8 +167,15 @@ function paint() {
   $$('[data-s]').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === screen));
   if (on) {
     $('#uses').textContent = SCREENS[screen][1].map(g => GROUPS[g][0] + ' ' + sel[g]).join('  ');
+    const web = SCREENS[screen][2];
+    $('#pair').classList.toggle('w', !!web); $('#old').hidden = !!web && sel.web === 'A';
+    $('#old b').textContent = web ? 'เทียบกับ' : 'ก่อน'; $('#was').textContent = web ? 'A โทนเดิม เมนูดำ' : 'demo ล่าสุด 22 ธ.ค. 2569';
+    const tab = $(`[data-s="${screen}"]`), tabs = $('#tabs'); if (tab.offsetLeft < tabs.scrollLeft || tab.offsetLeft + tab.offsetWidth > tabs.scrollLeft + tabs.clientWidth) tabs.scrollLeft = tab.offsetLeft - 16;
+    if (web) for (const [k, id] of [['#old', 'A'], ['#new', sel.web]]) $(k + ' .slot').innerHTML = `<div class="web">${shot(screen, id)}</div>`;
+    else {
     $('#old .slot').innerHTML = screen === 'phone' ? '<div class="none">demo ตอนนี้ยังไม่มีไอคอนแอป</div>' : old(screen, 300);
     $('#new .slot').innerHTML = draw(screen, { play: 1 }, 300) + (screen === 'splash' ? opt('splash').mp4 ? '<button class="txt" id="again">เล่นอีกครั้ง</button>' : '<p class="ds">แบบนี้ยังเป็นภาพนิ่ง</p>' : '');
+    }
     size(); play($('#new video'));
   }
   const u = new URL(location.href); for (const g in sel) u.searchParams.set(g, sel[g]); u.searchParams.set('screen', screen);
@@ -166,12 +186,12 @@ document.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset;
   if (d.view) { history.pushState(null, '', d.view === 'preview' ? '#preview' : '#board'); paint(); scrollTo(0, 0); }
-  else if (d.g) { sel[d.g] = d.id; screen = SHOW[d.g] || (SCREENS[screen][1].includes(d.g) ? screen : 'prep'); paint(); $('#live').textContent = `เลือก${GROUPS[d.g][0]} ${d.id} แล้ว`; }
+  else if (d.g) { sel[d.g] = d.id; screen = SHOW[d.g] || (SCREENS[screen][1].includes(d.g) ? screen : d.g === 'web' ? 'bohome' : 'prep'); paint(); $('#live').textContent = `เลือก${GROUPS[d.g][0]} ${d.id} แล้ว`; }
   else if (d.s) { screen = d.s; paint(); }
   else if (d.play) { const box = b.closest('.opt').querySelector('.ph'); box.innerHTML = DRAW.splash({ splash: d.play, play: 1 }); play(box.firstChild); }
   else if (b.id === 'again') play($('#new video'));
   else if (b.id === 'copy') {
-    const t = 'ธีมแอป YelloBe ที่เลือก\n' + words().map(([t, id, n]) => `${t}: ${id} ${n}`).join('\n') + '\n' + location.href;
+    const t = 'ธีม YelloBe ที่เลือก\n' + words().map(([t, id, n]) => `${t}: ${id} ${n}`).join('\n') + '\n' + location.href;
     try { await navigator.clipboard.writeText(t); b.textContent = 'คัดลอกแล้ว'; setTimeout(() => b.textContent = 'คัดลอกผลที่เลือก', 2000); } catch { prompt('คัดลอกข้อความนี้', t); }
   }
 });
