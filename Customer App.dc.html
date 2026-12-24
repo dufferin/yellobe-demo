@@ -224,7 +224,7 @@ a{color:#1A1A1A}a:hover{color:#5C5A55}
       <div style="flex:1">
         <div style="font-size:15px;color:#D9D9D9">เครื่องของคุณ</div>
         <sc-if value="{{ devReading }}"><div style="display:flex;align-items:center;gap:8px;font-size:16px">{{ spinW }}กำลังอ่านรุ่นเครื่อง</div></sc-if>
-        <sc-if value="{{ devOk }}"><div style="font-size:20px;font-weight:500;font-family:Kanit,sans-serif">iPhone 13 128GB</div><div style="font-size:15px;color:#D9D9D9">Midnight</div></sc-if>
+        <sc-if value="{{ devOk }}"><div style="font-size:20px;font-weight:500;font-family:Kanit,sans-serif">iPhone 13 128GB</div></sc-if>
       </div>
     </div>
     <h1 style="margin:0;font-size:26px;font-weight:500;line-height:1.3;font-family:Kanit,sans-serif">เช็ก 5 ขั้นตอน</h1>
@@ -302,16 +302,16 @@ a{color:#1A1A1A}a:hover{color:#5C5A55}
     <div aria-hidden="true" style="position:relative;flex:none;width:100%;height:188px;border-radius:28px;background:#FEF8CC;overflow:hidden">{{ scn.ear }}</div>
     <div>
       <h1 style="margin:0;font-size:26px;font-weight:500;line-height:1.3;font-family:Kanit,sans-serif">แนบเครื่องที่หู แล้วฟังชื่อสี</h1>
-      <p style="margin:6px 0 0;font-size:16px;color:#5C5A55;line-height:1.45">รอบข้างเสียงดัง ระบบวัดเองไม่ได้ แตะสีที่ได้ยินจากลำโพงสนทนา</p>
+      <p style="margin:6px 0 0;font-size:16px;color:#5C5A55;line-height:1.45">ระบบวัดเองไม่ได้ แนบหูไว้ก่อน แตะฟังชื่อสี แล้วแตะสีที่ได้ยิน</p>
     </div>
-    <div style="display:flex;justify-content:center">
-      <button aria-label="ฟังอีกครั้ง" onClick="{{ replay }}" style="width:56px;height:56px;border-radius:50%;border:1.5px solid #1A1A1A;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform 100ms" style-active="transform:scale(0.95)">{{ ic.refresh }}</button>
+    <button onClick="{{ replay }}" style="width:100%;height:56px;flex:none;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;border:1.5px solid {{ earBd }};background:{{ earBg }};font-size:18px;font-weight:500;cursor:pointer">{{ earIc }}{{ earBtn }}</button>
+    <div style="min-height:50px;flex:none">
+      <sc-if value="{{ ear.wrong }}"><div style="padding:12px 16px;border-radius:16px;background:#FFF1D6;color:#7A4A00;font-size:15px">ยังไม่ตรง แตะฟังอีกครั้งแล้วเลือกใหม่</div></sc-if>
+      <sc-if value="{{ ear.ok }}"><div style="padding:12px 16px;border-radius:16px;background:#E4F4E8;color:#1B6B33;font-size:15px;display:flex;gap:8px;align-items:center">{{ okBadge }}ลำโพงสนทนาใช้งานได้</div></sc-if>
     </div>
-    <sc-if value="{{ ear.wrong }}"><div style="padding:12px 16px;border-radius:16px;background:#FFF1D6;color:#7A4A00;font-size:15px">ยังไม่ตรง แตะฟังอีกครั้งแล้วเลือกใหม่</div></sc-if>
-    <sc-if value="{{ ear.ok }}"><div style="padding:12px 16px;border-radius:16px;background:#E4F4E8;color:#1B6B33;font-size:15px;display:flex;gap:8px;align-items:center">{{ okBadge }}ลำโพงสนทนาใช้งานได้</div></sc-if>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;opacity:{{ earOp }};transition:opacity 150ms">
       <sc-for list="{{ earColors }}" as="c" hint-placeholder-count="4">
-        <button onClick="{{ c.pick }}" style="height:72px;border-radius:20px;border:none;background:#FFFFFF;display:flex;align-items:center;gap:12px;padding:0 16px;font-size:17px;cursor:pointer;transition:transform 100ms;border:1px solid rgba(26,26,26,.06);box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05)" style-active="transform:scale(0.97)">
+        <button aria-disabled="{{ c.off }}" onClick="{{ c.pick }}" style="height:72px;border-radius:20px;border:none;background:#FFFFFF;display:flex;align-items:center;gap:12px;padding:0 16px;font-size:17px;cursor:pointer;transition:transform 100ms;border:1px solid rgba(26,26,26,.06);box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05)" style-active="transform:scale(0.97)">
           <span style="width:28px;height:28px;border-radius:50%;background:{{ c.c }};border:1px solid #D4D4D4;flex:none"></span>{{ c.n }}
         </button>
       </sc-for>
@@ -326,6 +326,7 @@ a{color:#1A1A1A}a:hover{color:#5C5A55}
       <h1 style="margin:0;font-size:26px;font-weight:500;line-height:1.3;text-wrap:pretty;font-family:Kanit,sans-serif">{{ gen.title }}</h1>
       <p style="margin:6px 0 0;font-size:16px;color:#5C5A55;line-height:1.45;text-wrap:pretty">{{ gen.instr }}</p>
     </div>
+    {{ subs }}
     <sc-if value="{{ gen.busy }}"><div style="display:flex;align-items:center;gap:12px;padding:16px;border-radius:20px;background:#FFFFFF;font-size:16px;min-height:56px;box-sizing:border-box;border:1px solid rgba(26,26,26,.06);box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05)">{{ spin }}{{ gen.text }}</div></sc-if>
     <sc-if value="{{ gen.passed }}"><div style="display:flex;align-items:center;gap:12px;padding:16px;border-radius:16px;background:#E4F4E8;color:#1B6B33;font-size:16px;min-height:56px;box-sizing:border-box">{{ okBadge }}{{ gen.text }}</div></sc-if>
     <sc-if value="{{ gen.warned }}"><div style="display:flex;gap:12px;padding:16px;border-radius:16px;background:#FFF1D6;color:#7A4A00;min-height:56px;box-sizing:border-box">{{ ic.info }}<div><div style="font-size:16px;font-weight:500">{{ gen.warn }}</div><div style="font-size:15px">{{ gen.warnSub }}</div></div></div></sc-if>
@@ -337,12 +338,26 @@ a{color:#1A1A1A}a:hover{color:#5C5A55}
   </div>
 </sc-if>
 
-<sc-if value="{{ is.i14a }}">
+<sc-if value="{{ touchIntro }}">
+  <div style="flex:1;overflow-y:auto;padding:8px 24px 24px;display:flex;flex-direction:column;gap:18px">
+    <div aria-hidden="true" style="position:relative;flex:none;width:100%;height:188px;border-radius:28px;background:#FEF8CC;overflow:hidden">{{ scn.i14b }}</div>
+    <div>
+      <h1 style="margin:0;font-size:26px;font-weight:500;line-height:1.3;font-family:Kanit,sans-serif">ทดสอบทัชสกรีน</h1>
+      <p style="margin:6px 0 0;font-size:16px;color:#5C5A55;line-height:1.45">ทำ 2 ขั้นตามลำดับ ถ้ามีจุดที่ลากไม่ติด ไปต่อได้ ระบบจดไว้ให้พนักงาน</p>
+    </div>
+    {{ subs }}
+  </div>
+  <div style="padding:12px 24px 34px;flex:none">
+    <button onClick="{{ startTouch }}" style="width:100%;height:56px;border:none;border-radius:999px;background:#FAD20E;font-size:18px;font-weight:500;cursor:pointer;box-shadow:0 1px 2px rgba(26,26,26,.06);transition:transform 100ms" style-active="transform:scale(0.97)">เริ่มลาก</button>
+  </div>
+</sc-if>
+
+<sc-if value="{{ touchGrid }}">
   <div ref="{{ touchRef }}" onPointerDown="{{ tDown }}" onPointerMove="{{ tMove }}" onPointerUp="{{ tUp }}" onPointerLeave="{{ tUp }}" style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(16,1fr);background:#FFFFFF;touch-action:none;cursor:crosshair;user-select:none">
     <sc-for list="{{ cells }}" as="c"><div style="background:{{ c.bg }};box-shadow:inset 0 0 0 0.5px #EBEBEB;transition:background 120ms"></div></sc-for>
   </div>
-  <sc-if value="{{ touchFresh }}"><div style="position:absolute;top:56px;left:50%;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:#1A1A1A;color:#fff;font-size:15px;font-weight:500;pointer-events:none;white-space:nowrap">{{ touchPill }}</div></sc-if>
-  <sc-if value="{{ touchStale }}"><button onClick="{{ skip }}" style="position:absolute;top:52px;left:50%;transform:translateX(-50%);z-index:2;height:48px;padding:0 22px;border:none;border-radius:999px;background:#1A1A1A;color:#fff;font-size:16px;font-weight:500;white-space:nowrap;cursor:pointer">มีจุดที่แตะไม่ติด ข้ามไป</button></sc-if>
+  <div style="position:absolute;top:56px;left:50%;transform:translateX(-50%);padding:6px 18px;border-radius:999px;background:#1A1A1A;color:#fff;font-size:15px;font-weight:500;line-height:1.45;text-align:center;pointer-events:none;white-space:nowrap">ข้อ 14 ขั้นที่ 1 จาก 2<br>{{ touchPill }}</div>
+  <sc-if value="{{ touchStale }}"><button onClick="{{ skip }}" style="position:absolute;top:120px;left:50%;transform:translateX(-50%);z-index:2;height:48px;padding:0 22px;border:none;border-radius:999px;background:#1A1A1A;color:#fff;font-size:16px;font-weight:500;white-space:nowrap;cursor:pointer">มีจุดที่แตะไม่ติด ข้ามไป</button></sc-if>
   <sc-if value="{{ touchHint }}"><div style="position:absolute;left:40px;right:40px;top:50%;transform:translateY(-50%);padding:20px;border-radius:24px;background:rgba(26,26,26,.88);color:#fff;text-align:center;pointer-events:none"><div style="font-size:20px;font-weight:500;font-family:Kanit,sans-serif">ลากนิ้วให้ทั่วจอ</div><div style="font-size:15px;color:#EBEBEB;margin-top:4px">ลากซิกแซกจากบนลงล่าง จนทุกช่องเป็นสีเหลือง</div></div></sc-if>
 </sc-if>
 
@@ -353,9 +368,10 @@ a{color:#1A1A1A}a:hover{color:#5C5A55}
       <h1 style="margin:0;font-size:26px;font-weight:500;line-height:1.3;font-family:Kanit,sans-serif">แตะค้าง 2 นิ้วพร้อมกัน</h1>
       <p style="margin:6px 0 0;font-size:16px;color:#5C5A55;line-height:1.45">วางนิ้วบนวงกลมทั้งสองวง ค้างไว้ 2 วินาที</p>
     </div>
+    {{ subs }}
     <div style="flex:1;min-height:180px;display:flex;align-items:center;justify-content:space-around">
-      <button aria-label="วงกลมซ้าย" onPointerDown="{{ tfA }}" style="width:120px;height:120px;border-radius:50%;border:2px dashed #1A1A1A;background:{{ tf.aBg }};cursor:pointer;font-size:15px;transition:background 150ms">{{ tf.aTxt }}</button>
-      <button aria-label="วงกลมขวา" onPointerDown="{{ tfB }}" style="width:120px;height:120px;border-radius:50%;border:2px dashed #1A1A1A;background:{{ tf.bBg }};cursor:pointer;font-size:15px;transition:background 150ms">{{ tf.bTxt }}</button>
+      <button aria-label="วงกลมซ้าย" onPointerDown="{{ tfA }}" style="width:120px;height:120px;border-radius:50%;border:2px solid #1A1A1A;background:{{ tf.aBg }};cursor:pointer;font-size:15px;transition:background 150ms">{{ tf.aTxt }}</button>
+      <button aria-label="วงกลมขวา" onPointerDown="{{ tfB }}" style="width:120px;height:120px;border-radius:50%;border:2px solid #1A1A1A;background:{{ tf.bBg }};cursor:pointer;font-size:15px;transition:background 150ms">{{ tf.bTxt }}</button>
     </div>
     <sc-if value="{{ tf.done }}"><div style="display:flex;align-items:center;gap:12px;padding:16px;border-radius:16px;background:#E4F4E8;color:#1B6B33;font-size:16px">{{ okBadge }}แตะหลายนิ้วได้ปกติ</div></sc-if>
   </div>
@@ -386,7 +402,7 @@ a{color:#1A1A1A}a:hover{color:#5C5A55}
         <button onClick="{{ skip }}" style="min-height:44px;border:none;background:transparent;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer">ข้ามข้อนี้</button>
       </div>
       <div style="display:flex;gap:4px;margin-top:-6px"><sc-for list="{{ segs }}" as="g"><div style="flex:{{ g.flex }};height:6px;border-radius:3px;background:#EBEBEB;overflow:hidden"><div style="height:100%;width:{{ g.fill }};background:#FAD20E;transition:width 300ms ease-out"></div></div></sc-for></div>
-      <div style="display:flex;gap:8px;font-size:15px;color:#5C5A55"><span style="color:{{ col.s1 }}">ดูสีเต็มจอ 5 สี</span><span>›</span><span style="color:{{ col.s2 }}">เลื่อนความสว่าง</span></div>
+      {{ subs }}
       <sc-if value="{{ col.isAsk }}">
         <div><div style="font-size:20px;font-weight:500;font-family:Kanit,sans-serif">ครบ 5 สีแล้ว จอแสดงสีปกติไหม</div><div style="font-size:15px;color:#5C5A55">มีจุดดำ จุดสว่าง เส้น หรือรอยไหม้ไหม</div></div>
         <div style="display:flex;justify-content:center;gap:24px"><button onClick="{{ colAgain }}" style="height:48px;border:none;background:transparent;font-size:16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer">ดูสีอีกครั้ง</button><button onClick="{{ colBad }}" style="height:48px;border:none;background:transparent;font-size:16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer">เห็นจุดผิดปกติ</button></div>
@@ -432,9 +448,9 @@ a{color:#1A1A1A}a:hover{color:#5C5A55}
       <div style="padding:16px;border-radius:20px;background:#FFFFFF;display:flex;flex-direction:column;gap:12px;border:1px solid rgba(26,26,26,.06);box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05)">
         <div style="display:flex;gap:12px;align-items:flex-start"><span style="width:28px;height:28px;border-radius:50%;background:#1A1A1A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;flex:none">1</span><div style="font-size:16px;line-height:1.45">เปิด <b style="font-weight:500">{{ shot.path }}</b></div></div>
         <div style="display:flex;gap:12px;align-items:flex-start"><span style="width:28px;height:28px;border-radius:50%;background:#1A1A1A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;flex:none">2</span><div style="font-size:16px;line-height:1.45">แคปหน้าจอ แล้วกลับมาที่แอปนี้</div></div>
-        <div style="display:flex;gap:12px;align-items:flex-start"><span style="width:28px;height:28px;border-radius:50%;background:#1A1A1A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;flex:none">3</span><div style="font-size:16px;line-height:1.45">แตะ "เลือกภาพแคป" ด้านล่าง</div></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><span style="width:28px;height:28px;border-radius:50%;background:#1A1A1A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;flex:none">3</span><div style="font-size:16px;line-height:1.45">แตะ “เลือกภาพแคป” ด้านล่าง</div></div>
       </div>
-      <div style="font-size:15px;color:#5C5A55;line-height:1.5">แอปเห็นเฉพาะภาพที่เลือก ไม่เห็นรูปอื่นในเครื่อง</div>
+      <div style="font-size:15px;color:#5C5A55;line-height:1.5">{{ shot.privacy }}</div>
     </sc-if>
     <sc-if value="{{ shot.isReading }}"><div style="display:flex;align-items:center;gap:12px;padding:16px;border-radius:20px;background:#FFFFFF;font-size:16px;border:1px solid rgba(26,26,26,.06);box-shadow:0 1px 2px rgba(26,26,26,.04),0 6px 20px rgba(26,26,26,.05)">{{ spin }}กำลังอ่านค่าจากภาพแคป</div></sc-if>
     <sc-if value="{{ shot.isResult }}">
@@ -455,7 +471,8 @@ a{color:#1A1A1A}a:hover{color:#5C5A55}
           <sc-if value="{{ shot.note }}"><div style="display:flex;gap:6px;align-items:center;font-size:15px;color:#1B6B33">{{ ic.check }}{{ shot.note }}</div></sc-if>
         </div>
       </div>
-      <div style="font-size:15px;color:#5C5A55">ถ้าระบบอ่านผิด แก้ในช่องได้ ภาพและค่าที่แก้แนบไปให้พนักงานเทียบกับตัวเครื่อง</div>
+      <sc-if value="{{ shot.tip }}"><div style="font-size:15px;color:#5C5A55">{{ shot.tip }}</div></sc-if>
+      <sc-if value="{{ shot.canFix }}"><div style="font-size:15px;color:#5C5A55">ถ้าระบบอ่านผิด แก้ในช่องได้ พนักงานเห็นทั้งภาพ ค่าที่ระบบอ่านได้ และค่าที่แก้ เพื่อเทียบกับตัวเครื่อง</div></sc-if>
     </sc-if>
     <sc-if value="{{ shot.isPicked }}">
       <div style="display:flex;gap:14px;align-items:center">
@@ -466,7 +483,7 @@ a{color:#1A1A1A}a:hover{color:#5C5A55}
           <div style="padding:6px;border-radius:8px;background:#F5F5F5;font-size:10px;word-break:break-all">{{ shot.mockVal }}</div>
           <div style="height:5px;border-radius:3px;background:#F0F0F0"></div>
         </div>
-        <div style="flex:1;font-size:16px;line-height:1.5">ได้ภาพแคปแล้ว กด "อ่านค่าจากภาพ" ระบบจะกรอกค่าให้ แล้วตรวจหรือแก้ได้</div>
+        <div style="flex:1;font-size:16px;line-height:1.5">ได้ภาพแคปแล้ว กด “อ่านค่าจากภาพ” ระบบจะกรอกค่าให้ แล้วตรวจหรือแก้ได้</div>
       </div>
     </sc-if>
   </div>
@@ -534,6 +551,7 @@ a{color:#1A1A1A}a:hover{color:#5C5A55}
   </div>
   <div style="padding:12px 24px 34px;flex:none">
     <button onClick="{{ next }}" style="width:100%;height:56px;border:none;border-radius:999px;background:#FAD20E;font-size:18px;font-weight:500;cursor:pointer;box-shadow:0 1px 2px rgba(26,26,26,.06);transition:transform 100ms" style-active="transform:scale(0.97)">รับ QR ขายเครื่อง</button>
+    <button onClick="{{ askRestart }}" style="display:block;margin:8px auto 0;height:44px;padding:0 16px;border:none;background:transparent;font-size:16px;color:#1A1A1A;text-decoration:underline;text-underline-offset:3px;cursor:pointer">เริ่มเช็กใหม่</button>
   </div>
 </sc-if>
 
@@ -557,7 +575,7 @@ a{color:#1A1A1A}a:hover{color:#5C5A55}
     </div>
     <div style="position:relative;border-radius:0 0 24px 24px;background:#FFFFFF;padding:20px 20px 20px;display:flex;flex-direction:column;gap:10px;-webkit-mask:radial-gradient(circle 12px at 0 0,#0000 11.5px,#000 12px) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 0,#0000 11.5px,#000 12px) right/51% 100% no-repeat;mask:radial-gradient(circle 12px at 0 0,#0000 11.5px,#000 12px) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 0,#0000 11.5px,#000 12px) right/51% 100% no-repeat">
         <span aria-hidden="true" style="position:absolute;left:22px;right:22px;top:0;border-top:2px dashed #E3E3E3"></span>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px"><span style="color:#5C5A55">เครื่อง</span><span style="font-weight:500;text-align:right">iPhone 13 128GB Midnight</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px"><span style="color:#5C5A55">เครื่อง</span><span style="font-weight:500;text-align:right">iPhone 13 128GB</span></div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px"><span style="color:#5C5A55">ผลเช็ก</span><span style="font-weight:500">ผ่าน 22 จาก 24</span></div>
         
       </div>
@@ -591,6 +609,29 @@ a{color:#1A1A1A}a:hover{color:#5C5A55}
         <button onClick="{{ deny }}" style="flex:1;height:44px;border:none;border-right:1px solid #C8C7CC;background:transparent;font-size:16px;color:#0A60D6;cursor:pointer">ไม่อนุญาต</button>
         <button onClick="{{ allow }}" style="flex:1;height:44px;border:none;background:transparent;font-size:16px;font-weight:600;color:#0A60D6;cursor:pointer">อนุญาต</button>
       </div>
+    </div>
+  </div>
+  </sc-if>
+  <sc-if value="{{ restartOpen }}">
+  <div style="position:absolute;inset:0;z-index:6;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center">
+    <div role="alertdialog" aria-modal="true" aria-label="เริ่มเช็กใหม่หรือไม่" style="font-family:-apple-system,&quot;SF Pro Text&quot;,&quot;Sukhumvit Set&quot;,sans-serif;width:270px;border-radius:16px;background:#F2F2F2;text-align:center;overflow:hidden">
+      <div style="padding:18px 16px 14px"><div style="font-size:16px;font-weight:500;line-height:1.35">เริ่มเช็กใหม่หรือไม่</div><div style="font-size:15px;margin-top:4px;line-height:1.4;color:#333">ผลเช็กและ QR ของรอบนี้จะถูกลบ</div></div>
+      <div style="display:flex;border-top:1px solid #C8C7CC">
+        <button onClick="{{ noRestart }}" style="flex:1;height:44px;border:none;border-right:1px solid #C8C7CC;background:transparent;font-size:16px;font-weight:600;color:#0A60D6;cursor:pointer">ยกเลิก</button>
+        <button onClick="{{ doRestart }}" style="flex:1;height:44px;border:none;background:transparent;font-size:16px;color:#C5221F;cursor:pointer">เริ่มใหม่</button>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+  <sc-if value="{{ popOn }}">
+  <div style="position:absolute;inset:0;z-index:7;background:rgba(0,0,0,.54);display:flex;align-items:center;justify-content:center;padding:24px">
+    <div role="alertdialog" aria-modal="true" aria-label="{{ pop.t }}" style="width:100%;max-width:342px;box-sizing:border-box;border-radius:24px;background:#FFFFFF;padding:24px">
+      <div style="width:48px;height:48px;border-radius:14px;background:#FEF8CC;display:flex;align-items:center;justify-content:center;margin-bottom:20px">{{ pop.ic }}</div>
+      <div style="font-size:20px;font-weight:600;line-height:1.4">{{ pop.t }}</div>
+      <div style="font-size:16px;line-height:1.5;color:#5C5A55;margin-top:8px;white-space:pre-line">{{ pop.d }}</div>
+      <sc-if value="{{ pop.ref }}"><div style="font-size:14px;color:#5C5A55;margin-top:8px">{{ pop.ref }}</div></sc-if>
+      <button onClick="{{ pop.close }}" style="width:100%;height:56px;margin-top:20px;border:none;border-radius:999px;background:#FAD20E;font-size:18px;font-weight:500;cursor:pointer">ลองอีกครั้ง</button>
+      <sc-if value="{{ pop.canClose }}"><button onClick="{{ pop.close }}" style="width:100%;height:56px;margin-top:8px;border:1px solid #EBEBEB;border-radius:999px;background:transparent;font-size:18px;font-weight:500;cursor:pointer">ปิด</button></sc-if>
     </div>
   </div>
   </sc-if>
@@ -709,6 +750,8 @@ const P = {
   pin:['M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z','M12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z'],
   bt:['M7 7l10 10-5 4V3l5 4L7 17'],
   wifi:['M2.5 9a14 14 0 0 1 19 0','M5.5 12.5a9.5 9.5 0 0 1 13 0','M8.8 16a5 5 0 0 1 6.4 0','M12 19.5h.01'],
+  wifiOff:['M3 3l18 18','M2.5 9a14 14 0 0 1 4.6-3.1M10.8 5a14 14 0 0 1 10.7 4','M5.5 12.5a9.5 9.5 0 0 1 4.6-2.6M15.2 10.4a9.5 9.5 0 0 1 3.3 2.1','M8.8 16a5 5 0 0 1 6.4 0','M12 19.5h.01'],
+  alert:['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z','M12 7.5v5.5','M12 16.2h.01'],
   phone:['M7 2.5h10a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 20V4A1.5 1.5 0 0 1 7 2.5z','M10.5 18.5h3'],
   battery:['M3 7.5h15v9H3z','M21 10.5v3','M6 10.5v3M9 10.5v3'],
   bolt:['M13 2L5 14h6l-1 8 8-12h-6l1-8z'],
@@ -740,6 +783,12 @@ function badge(bg, fg, n, anim) {
 }
 function spinner(light) {
   return React.createElement('span', { role: 'status', 'aria-label': 'กำลังตรวจ', style: { width: 22, height: 22, borderRadius: '50%', border: '2.5px solid ' + (light ? 'rgba(255,255,255,.3)' : '#EBEBEB'), borderTopColor: light ? '#fff' : '#1A1A1A', boxSizing: 'border-box', animation: RM ? 'ybspin 2.4s linear infinite' : 'ybspin .8s linear infinite', flex: 'none', display: 'block' } });
+}
+// ขั้นย่อยของข้อ ตาม check_sub_steps.dart ในแอป
+function subSteps(names, cur, mark) {
+  return React.createElement('div', { style: { display: 'flex', flexDirection: 'column', gap: 8 } }, names.map((x, i) => React.createElement('div', { key: i, style: { display: 'flex', alignItems: 'center', gap: 12, minHeight: 32, fontSize: 16, fontWeight: 500, color: i === cur && !mark ? '#1A1A1A' : '#5C5A55' } },
+    React.createElement('span', { style: { flex: 'none', width: 26, height: 26, display: 'flex', alignItems: 'center', justifyContent: 'center' } }, mark ? badge('#FFF1D6', '#7A4A00', 'info', true) : i < cur ? stEl('p') : React.createElement('span', { style: { width: 26, height: 26, boxSizing: 'border-box', borderRadius: 13, border: '1px solid ' + (i === cur ? '#FAD20E' : '#D9D9D9'), background: i === cur ? '#FAD20E' : '#FFFFFF', color: '#1A1A1A', fontSize: 14, display: 'flex', alignItems: 'center', justifyContent: 'center' } }, i + 1)),
+    x)));
 }
 function stEl(st) {
   if (st === 'run') return spinner();
@@ -779,7 +828,7 @@ const FXS = {
   i13: rp(564, 203),
   i14b: rp(562, 300, 24) + rp(642, 300, 24),
   i16: rp(594, 91),
-  i17: '<path class="dash" d="M1032 128 L504 216"/>' + rp(1072, 96, 40),
+  i17: rp(416, 143, 40),
   i18: '<path class="brk" d="M564 168v-40h40M740 128h40v40M780 325v40h-40M604 365h-40v-40"/><line class="scan" x1="580" y1="140" x2="764" y2="140"/>',
   i19: '<rect class="fill" x="566" y="182" width="68" height="114" rx="4"/>' + rp(600, 435),
   i20: [[468, 182], [468, 243], [736, 189]].map(([x, y]) => `<rect class="pill" x="${x - 16}" y="${y - 29}" width="32" height="58" rx="12"/>`).join('')
@@ -792,8 +841,8 @@ function scene(k, on = true) {
   }
   return React.createElement('svg', { viewBox: '0 0 320 176', width: '100%', height: '100%', preserveAspectRatio: 'xMidYMid meet', 'aria-hidden': 'true', style: { display: 'block' }, dangerouslySetInnerHTML: { __html: SCN[k] || '' } });
 }
-// เวลาค้างผลก่อนไปข้อถัดไปเอง: ผ่านแล้ว 1.2 วินาที, รุ่นไม่รองรับ 3 วินาที (อ่านข้อความ 2 บรรทัด) เลื่อนหน้า 300ms
-const PASS_HOLD = 1200, UNSUP_HOLD = 3000;
+// เวลาค้างผลก่อนไปข้อถัดไปเอง: ผ่านแล้ว 2 วินาที, รุ่นไม่รองรับ 3 วินาที (อ่านข้อความ 2 บรรทัด) เลื่อนหน้า 300ms
+const PASS_HOLD = 2000, UNSUP_HOLD = 3000;
 const FLOW = [
   ['c00','C-00','Splash'],['c01','C-01','หน้าเตรียมตัว'],['c02','C-02','ขั้นตอนการเช็ก'],['c03','C-03','เปิดสิทธิ์'],
   ['auto','C-05','ข้อ 1–8 ตรวจอัตโนมัติ'],['ear','C-06','ข้อ 4 ทางสำรอง ฟังสี'],
@@ -810,18 +859,21 @@ const N = { ear:4, i9:9, i10:10, i11:11, i12:12, i13:13, i14a:14, i14b:14, i15:1
 const GNAME = n => n <= 8 ? 'ระบบตรวจอัตโนมัติ' : n <= 13 ? 'การเชื่อมต่อ' : n <= 17 ? 'หน้าจอ' : n <= 20 ? 'สแกน ชาร์จ และปุ่ม' : 'ข้อมูลเสริม';
 const GEN = {
   i9:{icon:'wifi',title:'เปิด Wi-Fi ไว้',instr:'ระบบเช็กว่าเชื่อมต่อและออกอินเทอร์เน็ตได้',mode:'auto',seq:['กำลังเช็ก Wi-Fi'],result:'เชื่อมต่อแล้ว ออกอินเทอร์เน็ตได้'},
-  i10:{icon:'bt',title:'รอค้นหา Bluetooth',instr:'ไม่ต้องจับคู่ และไม่เก็บชื่ออุปกรณ์',mode:'auto',seq:['กำลังค้นหาสัญญาณรอบตัว'],result:'พบอุปกรณ์รอบตัว 6 เครื่อง'},
-  i11:{icon:'pin',title:'รอจับตำแหน่ง GPS',instr:'ไม่ส่งตำแหน่งขึ้นระบบ',mode:'auto',seq:['กำลังจับตำแหน่ง'],result:'แม่นยำ 8 เมตร ใช้เวลา 6 วินาที'},
-  i12:{icon:'sim',title:'เช็กซิม',instr:'ดูแค่ว่าใส่ซิมอยู่ ไม่อ่านเบอร์โทร พนักงานทดสอบโทรให้ที่หน้างาน',mode:'warn',seq:['กำลังดูซิม'],warn:'ไม่มีซิม',warnSub:'ข้ามได้ พนักงานทดสอบโทรให้ที่หน้างาน',skip:'ไม่มีซิม ข้ามได้',result:'ใส่ซิมอยู่',
-    android:{title:'เช็กซิมและสัญญาณ',instr:'อ่านชื่อเครือข่ายและระดับสัญญาณ ไม่อ่านเบอร์โทร พนักงานทดสอบโทรให้ที่หน้างาน',seq:['กำลังอ่านซิม'],result:'AIS สัญญาณ 4 ขีด'}},
-  i13:{icon:'nfc',title:'แตะบัตรที่ด้านหลังเครื่อง',instr:'ใช้บัตร BTS/MRT หรือคีย์การ์ด ระบบไม่อ่านข้อมูลบัตร ถ้าไม่มีบัตร พนักงานตรวจให้ที่หน้างาน',mode:'wait',wait:'รอแตะบัตร',result:'อ่านชิปบัตรได้',skip:'ไม่มีบัตร ข้ามได้',warn:'อ่านบัตรไม่ได้',warnSub:'ข้ามได้ ให้พนักงานตรวจหน้างาน'},
-  i16:{icon:'hand',title:'เอามือบังลำโพงด้านบน',instr:'จอจะดับ แล้วยกมือออก ทำ 2 ครั้ง',mode:'auto',seq:['ครั้งที่ 1 จาก 2 เหลือเวลา 15 วินาที','ครั้งที่ 2 จาก 2 เหลือเวลา 12 วินาที'],result:'จอดับและติดกลับครบ 2 ครั้ง'},
-  i17:{icon:'sun',title:'บังด้านบนจอ 2 วินาที แล้วยกออก',instr:'iPhone ใช้ความสว่างอัตโนมัติวัดแทน ถ้าวัดไม่ได้ ให้พนักงานตรวจหน้างาน',mode:'auto',warn:'วัดเซ็นเซอร์แสงไม่ได้',warnSub:'ข้ามได้ ให้พนักงานตรวจหน้างาน',seq:['รอบังด้านบนจอ','ความสว่างลดเหลือ 12% ยกมือออกได้'],result:'ความสว่างเปลี่ยนจาก 12% เป็น 70%'},
-  i18:{icon:'face',title:'สแกน Face ID',instr:'ใช้ระบบของเครื่อง แอปรู้แค่ผ่านหรือไม่ ไม่เห็นใบหน้า',mode:'action',cta:'สแกน Face ID',seq:['มองหน้าจอ กำลังสแกน'],result:'Face ID ใช้งานได้'},
-  i19:{icon:'bolt',title:'เสียบสายชาร์จ',instr:'เสียบเข้าปลั๊กหรือ power bank ระบบดูว่าเข้าโหมดชาร์จ',mode:'wait',wait:'รอเสียบสาย แบตตอนนี้ 64%',result:'กำลังชาร์จ แบต 64%',skip:'ไม่มีสาย ข้ามได้',noAuto:true}
+  i10:{icon:'bt',title:'ค้นหา Bluetooth',instr:'ไม่ต้องจับคู่ และไม่เก็บชื่ออุปกรณ์',mode:'auto',seq:['กำลังค้นหาสัญญาณรอบตัว'],result:'พบอุปกรณ์รอบตัว 6 เครื่อง'},
+  i11:{icon:'pin',title:'จับตำแหน่ง GPS',instr:'ไม่ส่งตำแหน่งขึ้นระบบ',mode:'auto',seq:['กำลังจับตำแหน่ง'],result:'จับตำแหน่งได้'},
+  i12:{icon:'sim',title:'เช็กซิม',instr:'ดูแค่ว่าใส่ซิมอยู่ ไม่อ่านเบอร์โทร พนักงานทดสอบโทรให้ที่หน้างาน',mode:'warn',seq:['กำลังดูซิม'],warn:'ไม่มีซิม',warnSub:'ข้ามได้ พนักงานทดสอบโทรให้ที่หน้างาน',skip:'ไม่มีซิม ข้ามได้',result:'มีซิม',
+    android:{title:'เช็กซิมและสัญญาณ',instr:'อ่านชื่อเครือข่ายและระดับสัญญาณ ไม่อ่านเบอร์โทร พนักงานทดสอบโทรให้ที่หน้างาน',result:'AIS สัญญาณ 4 จาก 4'}},
+  i13:{icon:'nfc',title:'แตะบัตรที่ด้านหลังเครื่อง',instr:'ใช้บัตร BTS/MRT หรือคีย์การ์ด ระบบไม่อ่านข้อมูลบัตร ถ้าไม่มีบัตร พนักงานตรวจให้ที่หน้างาน',mode:'wait',wait:'รอแตะบัตร',result:'อ่านชิปบัตรได้',skip:'ไม่มีบัตร ข้ามได้',warn:'ไม่พบบัตร',warnSub:'ข้ามได้ พนักงานตรวจให้ที่หน้างาน'},
+  i16:{icon:'hand',title:'เอามือบังลำโพงด้านบน',instr:'จอจะดับ แล้วยกมือออก ทำ 2 ครั้ง',mode:'auto',parts:['บังด้านบนจอ','ยกมือออก'],at:[0,1,0,1],seq:['ครั้งที่ 1 จาก 2 เหลือเวลา 15 วินาที','ครั้งที่ 1 จาก 2 เหลือเวลา 13 วินาที','ครั้งที่ 2 จาก 2 เหลือเวลา 12 วินาที','ครั้งที่ 2 จาก 2 เหลือเวลา 10 วินาที'],result:'จอดับเมื่อบัง',
+    android:{instr:'บังด้านบนจอจนจอดับหรือเครื่องสั่น แล้วยกมือออก ทำ 2 รอบ'}},
+  i17:{icon:'sun',parts:['วัดแสง','รับแสง','หลบแสง'],at:[0,1,1,2],title:'ให้แสงส่องด้านบนจอ',instr:'ลดความสว่างจอให้ต่ำสุดจากศูนย์ควบคุมก่อน แล้วส่องไฟฉายหรือโคมไฟที่ด้านบนจอ หรือถือเครื่องไปที่สว่าง ถ้าไม่มีไฟ กดข้ามได้ พนักงานตรวจให้ที่หน้างาน',mode:'auto',warn:'วัดเซ็นเซอร์แสงไม่ได้',warnSub:'ข้ามได้ พนักงานตรวจให้ที่หน้างาน',seq:['กำลังวัดแสงตอนนี้','เตรียมรับแสงใน 3','ให้แสงส่องด้านบนจอไว้ อีก 5 วินาที','หลบแสง อีก 5 วินาที'],result:'ส่องไฟแล้วจอสว่างขึ้นตามแสง',
+    android:{instr:'ส่องไฟฉายหรือโคมไฟที่ด้านบนจอ หรือถือเครื่องไปที่สว่าง ถ้าไม่มีไฟ กดข้ามได้ พนักงานตรวจให้ที่หน้างาน',result:'รับแสงแล้วค่าแสงเพิ่มขึ้น'}},
+  i18:{icon:'face',title:'สแกน Face ID',instr:'ใช้ระบบของเครื่อง แอปรู้แค่ผ่านหรือไม่ ไม่เห็นใบหน้าหรือลายนิ้วมือ',mode:'action',cta:'สแกน Face ID',seq:['กำลังสแกน'],result:'สแกนผ่าน',warn:'ยังไม่ได้ตั้ง Face ID หรือ Touch ID',warnSub:'ตั้งรหัสเครื่องและสแกนนิ้วหรือใบหน้าในการตั้งค่า แล้วลองอีกครั้ง หรือข้ามได้ พนักงานตรวจให้ที่หน้างาน',retry:true,
+    android:{title:'สแกนลายนิ้วมือหรือใบหน้า',cta:'สแกนลายนิ้วมือหรือใบหน้า'}},
+  i19:{icon:'bolt',title:'เสียบสายชาร์จ',instr:'เสียบเข้าปลั๊กหรือ power bank ระบบดูว่าเข้าโหมดชาร์จ',mode:'wait',wait:'รอเสียบสาย แบตตอนนี้ 64%',result:'กำลังชาร์จ',skip:'ไม่มีสาย ข้ามได้',noAuto:true}
 };
 const SHOT = {
-  i21:{title:'แคปหน้าสุขภาพแบตเตอรี่',path:'การตั้งค่า › แบตเตอรี่ › สุขภาพแบตเตอรี่',mockTitle:'สุขภาพแบตเตอรี่',mockVal:'ความจุสูงสุด 87% รอบชาร์จ 412',rows:[['ความจุสูงสุด','87','pct'],['รอบชาร์จ','412']],note:'iPhone รุ่นเก่าไม่มีรอบชาร์จในหน้านี้ เว้นว่างได้'},
+  i21:{title:'แคปหน้าสุขภาพแบตเตอรี่',path:'การตั้งค่า › แบตเตอรี่ › สุขภาพแบตเตอรี่',andPath:'การตั้งค่า › แบตเตอรี่ (ชื่อเมนูต่างกันตามยี่ห้อ)',mockTitle:'สุขภาพแบตเตอรี่',mockVal:'ความจุสูงสุด 87% รอบชาร์จ 412',rows:[['ความจุสูงสุด','87','pct'],['รอบชาร์จ','412']],note:'iPhone รุ่นเก่าไม่มีรอบชาร์จในหน้านี้ เว้นว่างได้'},
   i22:{title:'แคปหน้าเลข IMEI',path:'แอปโทรศัพท์ แล้วกด *#06#',mockTitle:'IMEI',mockVal:'354071152084632',rows:[['IMEI','354071152084632']],mono:true,note:'รูปแบบถูกต้อง 15 หลัก'},
   i23:{title:'แคปหน้าเกี่ยวกับ',path:'การตั้งค่า › ทั่วไป › เกี่ยวกับ',mockTitle:'เกี่ยวกับ',mockVal:'ชิ้นส่วนของแท้',rows:[['จอ','ของแท้'],['แบตเตอรี่','ของแท้'],['กล้อง','ของแท้'],['Face ID','ของแท้']]},
   i24:{title:'แคปหน้า Model และ Serial',path:'การตั้งค่า › ทั่วไป › เกี่ยวกับ',andPath:'การตั้งค่า › เกี่ยวกับโทรศัพท์',mockTitle:'เกี่ยวกับ',mockVal:'Serial G6TH2KQ1N7',rows:[['Model','MLPF3TH/A'],['Serial','G6TH2KQ1N7']],mono:true,note:'พนักงานเทียบกับตัวเครื่องตอนรับเครื่อง'}
@@ -831,17 +883,24 @@ const OSQ = { sheet: 'act', photos: 'photos', files: 'files' };
 const LIB_SHOTS = { i21: ['สุขภาพแบตเตอรี่', 'ความจุสูงสุด 87%'], i22: ['IMEI', '354071152084632'], i23: ['เกี่ยวกับ', 'ชิ้นส่วนของแท้'], i24: ['เกี่ยวกับ', 'Serial G6TH2KQ1N7'] };
 const LIB_PHOTOS = ['#C9CFC4', '#D8CFC2', '#B9C3CC', '#E0DCD3', '#A9B3A6', '#CEC5D1', '#D3C9B6', '#BCC6C0', '#DDD6CC', '#B5BBC5', '#CFCAC0', '#C2B8AA', '#D6DBDF', '#AEB8B0', '#E3DED6', '#C7BFB4', '#BFC9D2', '#D1D4C8'];
 const LIB_FILE_META = ['วันนี้ 14:32', 'วันนี้ 14:28', 'วันนี้ 14:25'];
-const AUTO = [['รุ่น ความจุ และ RAM','iPhone 13 128GB RAM 4GB'],['กล้องทุกเลนส์','เปิดได้ครบ 3 เลนส์'],['ไมโครโฟน','ไมค์ล่าง หน้า หลัง ได้ยินเสียงทดสอบ'],['ลำโพงและลำโพงสนทนา','ลำโพงสนทนา ต้องฟังเอง'],['ระบบสั่น','วัดแรงสั่นได้'],['ไฟฉาย','เปิดปิดได้'],['เซ็นเซอร์การเคลื่อนไหว','เข็มทิศ ไจโร หมุนจอ'],['การดัดแปลงระบบ','ไม่พบ Jailbreak']];
+const AUTO = [['รุ่น ความจุ และ RAM','iPhone 13 128GB RAM 4GB'],['กล้องทุกเลนส์','เปิดได้ 3 จาก 3 เลนส์'],['ไมโครโฟน','ได้ยินเสียงทดสอบ'],['ลำโพงและลำโพงสนทนา','ลำโพงสนทนา ต้องฟังเอง'],['ระบบสั่น','วัดแรงสั่นได้'],['ไฟฉาย','เปิดปิดได้'],['เซ็นเซอร์การเคลื่อนไหว','แรงโน้มถ่วง ไจโร เข็มทิศ ทำงาน'],['การดัดแปลงระบบ','ไม่พบการดัดแปลง']];
 const EARC = [['แดง','#D93025'],['เขียว','#1E8E3E'],['น้ำเงิน','#1A56DB'],['ขาว','#FFFFFF']];
 const COLS = [['ขาว','#FFFFFF'],['ดำ','#000000'],['แดง','#FF0000'],['เขียว','#00FF00'],['น้ำเงิน','#0000FF']];
 const PERMS = [['cam','กล้อง','เช็กกล้องทุกเลนส์ เก็บภาพจากแต่ละเลนส์ไว้เป็นหลักฐาน','camera'],['mic','ไมโครโฟน','ฟังเสียงทดสอบ เก็บคลิป 3 วินาทีช่วงทดสอบไว้เป็นหลักฐาน','mic'],['loc','ตำแหน่ง','เช็ก GPS ไม่เก็บตำแหน่ง Android ใช้ค้นหา Bluetooth ด้วย','pin'],['bt','Bluetooth','ค้นหาสัญญาณรอบตัว','bt']];
 const GROUPS = [
   ['ระบบตรวจอัตโนมัติ','8/8','ผ่านทุกข้อ',[['รุ่น ความจุ และ RAM','p'],['กล้องทุกเลนส์','p'],['ไมโครโฟน','p'],['ลำโพงและลำโพงสนทนา','p'],['ระบบสั่น','p'],['ไฟฉาย','p'],['เซ็นเซอร์การเคลื่อนไหว','p'],['การดัดแปลงระบบ','p']]],
-  ['การเชื่อมต่อ','4/5','ไม่มีซิม พนักงานทดสอบให้',[['Wi-Fi','p'],['Bluetooth','p'],['GPS','p'],['ซิม','s'],['NFC','p']]],
+  ['การเชื่อมต่อ','4/5','ไม่มีซิม พนักงานทดสอบให้',[['Wi-Fi','p'],['Bluetooth','p'],['GPS','p'],['ซิมและสัญญาณ','s'],['NFC','p']]],
   ['หน้าจอ','4/4','ผ่านทุกข้อ',[['ทัชสกรีน','p'],['สีและความสว่าง','p'],['เซ็นเซอร์ระยะใกล้','p'],['เซ็นเซอร์แสง','p']]],
-  ['สแกน ชาร์จ และปุ่ม','2/3','ไม่มีสายชาร์จ พนักงานทดสอบให้',[['Face ID','p'],['การชาร์จ','s'],['ปุ่มกด','p']]],
-  ['ข้อมูลเสริม','4/4','แบต {bat}',[['สุขภาพแบตเตอรี่','p','{bat}'],['IMEI','p'],['ประวัติอะไหล่','p','ของแท้'],['Model และ Serial','p']]]
+  ['สแกน ชาร์จ และปุ่ม','2/3','ข้ามแล้ว พนักงานเช็กให้ตอนรับเครื่อง',[['Face ID / Touch ID','p'],['การชาร์จ','s'],['ปุ่มกด','p']]],
+  ['ข้อมูลเสริม','4/4','แบต {bat}',[['สุขภาพแบตเตอรี่','p','{bat}'],['IMEI','p'],['ประวัติอะไหล่','p','ไม่พบประวัติเปลี่ยนอะไหล่'],['Model และ Serial','p']]]
 ];
+// popup แจ้งปัญหา ข้อความตาม failure_popup.dart ในแอป
+const NET = 'เช็กอินเทอร์เน็ตแล้วลองอีกครั้ง\n';
+const FAIL = {
+  c02: [NET + 'ถ้ามีรอบที่ยังเช็กต่อได้ ผลเดิมยังอยู่', 'เริ่มเช็กไม่สำเร็จ รอสักครู่แล้วลองอีกครั้ง\nถ้ามีรอบที่ยังเช็กต่อได้ ผลเดิมยังอยู่'],
+  c11: [NET + 'ผลเช็กยังอยู่ในเครื่องนี้', 'สรุปผลเช็กไม่สำเร็จ ผลยังอยู่ในเครื่องนี้\nรอสักครู่แล้วลองอีกครั้ง'],
+  c12: [NET + 'ผลเช็กยังอยู่ในเครื่องนี้', 'ออก QR ไม่สำเร็จ ผลเช็กยังอยู่ในเครื่องนี้\nรอสักครู่แล้วลองอีกครั้ง']
+};
 const pickEar = ex => { const o = EARC.filter(c => c[0] !== ex); return o[Math.floor(Math.random() * o.length)][0]; };
 
 class Component extends DCLogic {
@@ -857,8 +916,8 @@ class Component extends DCLogic {
   state = Object.assign({ screen: IDX(this.q.get('screen')) >= 0 ? this.q.get('screen') : 'c00', scale: 1, perm: { cam: false, mic: false, loc: false, bt: false }, expand: this.q.get('state') === 'open1' ? { 0: true } : {}, qrLeft: 1800, toast: '', playing: false, grid: false, plat: this.q.get('device') === 'android' ? 'android' : 'ios', ocr: this.q.get('state') === 'edited' ? { i21: { 'ความจุสูงสุด': '90' } } : {} }, this.reset(), this.q.get('state') === 'result' ? { shot: 'result' } : {}, OSQ[this.q.get('state')] ? { os: OSQ[this.q.get('state')] } : {});
 
   reset() {
-    return { gen: { phase: 'idle', text: '' }, autoIdx: -1, ear: { answer: pickEar(), wrong: false, ok: false }, cells: new Array(128).fill(0), tf: { a: false, b: false, done: false },
-      col: { idx: 0, step: 'intro', pill: false, bright: 50, minSeen: false, done: false }, btn: [0, 0, 0], btnDone: false, shot: 'guide', shotPassed: false, shotEdit: {}, os: null, osOut: false, pSeg: 'photos', pAlbum: '', pSel: -1, touchStale: false, alert: null, dev: 'reading', review: false, retry: {} };
+    return { gen: { phase: 'idle', text: '' }, autoIdx: -1, fail: '', ear: { answer: pickEar(), played: false, heard: false, wrong: false, ok: false }, cells: new Array(128).fill(0), tf: { a: false, b: false, done: false },
+      col: { idx: 0, step: 'intro', pill: false, bright: 50, minSeen: false, done: false }, btn: [0, 0, 0], btnDone: false, shot: 'guide', shotPassed: false, shotEdit: {}, os: null, osOut: false, pSeg: 'photos', pAlbum: '', pSel: -1, touchStale: false, touchIntro: true, restart: false, alert: null, dev: 'reading', review: false, retry: {} };
   }
   componentDidMount() {
     this.onResize = () => {
@@ -955,24 +1014,25 @@ class Component extends DCLogic {
       this.autoNext(500 + 8 * 650 + PASS_HOLD);
     }
     if (G) this.runGen(G, false);
-    if (id === 'i15') this.setState({ col: { idx: 0, step: 'intro', pill: false, bright: 50, minSeen: false, done: false } }); if (id === 'i14a') { this.lastProgT = Date.now(); clearInterval(this.touchIv); this.touchIv = setInterval(() => { if (this.state.screen !== 'i14a') return clearInterval(this.touchIv); if (!this.state.touchStale && !this.state.cells.every(Boolean) && Date.now() - this.lastProgT > 5000) this.setState({ touchStale: true }); }, 500); }
+    if (id === 'i15') this.setState({ col: { idx: 0, step: 'intro', pill: false, bright: 50, minSeen: false, done: false } }); if (id === 'i14a' && this._grid) { this._grid = false; this.startTouch(); }
     if (id === 'i20') [0, 1, 2].forEach(k => this.t(1400 + k * 1200, () => this.press(k)));
     if (id === 'unsup') this.t(UNSUP_HOLD, () => { if (!this.state.playing && !this.bare) this.go('i14a', 1); });
     if (id === 'c12') this.setState({ qrLeft: 1800 });
   }
+  startTouch() { this.setState({ touchIntro: false }); this.lastProgT = Date.now(); clearInterval(this.touchIv); this.touchIv = setInterval(() => { if (this.state.screen !== 'i14a') return clearInterval(this.touchIv); if (!this.state.touchStale && !this.state.cells.every(Boolean) && Date.now() - this.lastProgT > 5000) this.setState({ touchStale: true }); }, 500); }
   autoNext(ms) { this.t(ms, () => { if (!this.state.playing && !this.bare) this.next(); }); }
   next() { const s = this.state.screen; if (s === 'unsup') return this.go('i14a', 1); const nx = FLOW[IDX(s) + 1]; if (nx && !nx[3]) this.go(nx[0], 1); }
-  back() { const s = this.state.screen; if (s === 'unsup') return this.go('i13', -1); const i = IDX(s); if (i > 0) this.go(FLOW[i - 1][0], -1); }
+  back() { const s = this.state.screen; this._grid = s === 'i14b'; if (s === 'unsup') return this.go('i13', -1); const i = IDX(s); if (i > 0) this.go(FLOW[i - 1][0], -1); }
   runGen(G, fromCta) {
     if (G.mode === 'action' && !fromCta) return this.setState({ gen: { phase: 'idle', text: '' } });
     if (G.mode === 'wait') { this.setState({ gen: { phase: 'wait', text: G.wait } }); if (!G.noAuto) this.t(2800, () => this.passGen(G)); return; }
-    this.setState({ gen: { phase: 'check', text: G.seq[0] } });
-    G.seq.forEach((tx, i) => { if (i) this.t(i * 1400, () => this.setState({ gen: { phase: 'check', text: tx } })); });
+    this.setState({ gen: { phase: 'check', text: G.seq[0], part: 0 } });
+    G.seq.forEach((tx, i) => { if (i) this.t(i * 1400, () => this.setState({ gen: { phase: 'check', text: tx, part: (G.at || [])[i] || 0 } })); });
     this.t(G.seq.length * 1400, () => G.mode === 'warn' ? this.setState({ gen: { phase: 'warn', text: '' } }) : this.passGen(G));
   }
   clearT() { this.timers.forEach(clearTimeout); this.timers = []; }
   failGen() { this.clearT(); this.setState({ gen: { phase: 'warn', text: '' } }); }
-  setPlat(p) { this.setState({ plat: p, os: null }); try { const u = new URL(location.href); if (p === 'android') u.searchParams.set('device', 'android'); else u.searchParams.delete('device'); history.replaceState(history.state, '', u.toString()); } catch (e) {} if (this.state.screen === 'i12') { this.clearT(); this.runGen(genFor('i12', p), false); } }
+  setPlat(p) { this.setState({ plat: p, os: null }); try { const u = new URL(location.href); if (p === 'android') u.searchParams.set('device', 'android'); else u.searchParams.delete('device'); history.replaceState(history.state, '', u.toString()); } catch (e) {} const cur = this.state.screen; if (['i12', 'i16', 'i17', 'i18'].includes(cur)) { this.clearT(); this.runGen(genFor(cur, p), false); } }
   passGen(G) { this.setState({ gen: { phase: 'pass', text: G.result } }); this.autoNext(PASS_HOLD); }
   press(k) { const b = this.state.btn.slice(); if (b[k]) return; b[k] = 1; const all = b.every(Boolean); this.setState({ btn: b, btnDone: all }); if (all) this.autoNext(PASS_HOLD); }
   paintAt(x, y) {
@@ -1011,14 +1071,19 @@ class Component extends DCLogic {
     if (id === 'i14b' || id === 'i15') done = id === 'i14b' ? 13 + (s.tf.done ? 1 : 0) : 14 + (s.col.done ? 1 : 0);
     const starts = [0, 8, 13, 17, 20], counts = [8, 5, 4, 3, 4];
     const segs = counts.map((c, i) => ({ flex: c, fill: Math.max(0, Math.min(1, (done - starts[i]) / c)) * 100 + '%' }));
-    const isCheck = !!n && id !== 'i14a' && id !== 'i15' && !s.review;
+    const grid14 = id === 'i14a' && !s.touchIntro;
+    const isCheck = !!n && !grid14 && id !== 'i15' && !s.review;
     const hdr = { n, group: n ? GNAME(n) : '', skip: (G && G.skip) || 'ข้ามข้อนี้' };
 
+    const T14 = ['ลากนิ้วทั่วจอ', 'แตะค้าง 2 นิ้ว'];
+    const subs = id === 'i14a' ? subSteps(T14, 0) : id === 'i14b' ? subSteps(T14, s.tf.done ? 2 : 1) : id === 'i15' ? subSteps(['ดูสีเต็มจอ 5 สี', 'เลื่อนความสว่าง'], s.col.done ? 2 : s.col.step === 'bright' ? 1 : 0)
+      : G && G.parts ? subSteps(G.parts, passed ? G.parts.length : s.gen.part || 0, s.gen.phase === 'warn') : null;
     let gen = {};
     if (G) {
       const ph = s.gen.phase;
       gen = { icon: I(G.icon, 56, '#1A1A1A', 1.6), scene: scene(id, ph !== 'pass'), title: G.title, instr: G.instr, text: s.gen.text, busy: ph === 'check' || ph === 'wait', passed: ph === 'pass', warned: ph === 'warn', warn: G.warn, warnSub: G.warnSub };
       if (ph === 'idle') Object.assign(gen, { bPrimary: true, bLabel: G.cta, bClick: () => this.runGen(G, true) });
+      else if (ph === 'warn' && G.retry) Object.assign(gen, { bPrimary: true, bLabel: 'ลองอีกครั้ง', bClick: () => this.runGen(G, true) });
       else if (ph === 'warn') Object.assign(gen, { bPrimary: true, bLabel: 'ข้ามข้อนี้', bClick: () => this.next() });
       else if (ph === 'wait') Object.assign(gen, { bOutline: true, bLabel: G.skip.replace(' ข้ามได้', '') + ' ข้ามข้อนี้' });
       else Object.assign(gen, { bDisabled: true, bLabel: ph === 'pass' ? 'ผ่านแล้ว ไปข้อถัดไป' : 'ระบบกำลังเช็ก' });
@@ -1031,12 +1096,13 @@ class Component extends DCLogic {
         canPlay: s.review && k === 2, playOn: !!s.clip, playBg: s.clip ? '#FAD20E' : 'transparent', playIc: I(s.clip ? 'stop' : 'play', 18, '#5C5A55'), retryIc: I('refresh', 18, rt === 'done' ? '#1A1A1A' : '#5C5A55', rt === 'done' ? 2.2 : 1.8), play: () => this.playClip() };
     });
     const c = s.col;
-    const col = { c: c.step === 'intro' || c.step === 'bright' ? '#FFFFFF' : c.step === 'ask' ? COLS[4][1] : COLS[c.idx][1], n: COLS[c.idx][0], no: c.idx + 1, isIntro: c.step === 'intro', isColor: c.step === 'color', isAsk: c.step === 'ask', isPanel: c.step === 'ask' || c.step === 'bright', s1: c.step === 'ask' ? '#1A1A1A' : '#1B6B33', s2: c.step === 'bright' ? '#1A1A1A' : '#5C5A55', pillOp: c.pill ? 1 : 0, isBright: c.step === 'bright', bright: c.bright,
+    const col = { c: c.step === 'intro' || c.step === 'bright' ? '#FFFFFF' : c.step === 'ask' ? COLS[4][1] : COLS[c.idx][1], n: COLS[c.idx][0], no: c.idx + 1, isIntro: c.step === 'intro', isColor: c.step === 'color', isAsk: c.step === 'ask', isPanel: c.step === 'ask' || c.step === 'bright', pillOp: c.pill ? 1 : 0, isBright: c.step === 'bright', bright: c.bright,
       dim: c.step === 'bright' ? ((100 - c.bright) / 100 * 0.75).toFixed(2) : 0, tf: c.collapsed ? 'translateY(100%)' : 'translateY(0)', hidden: c.collapsed,
       minBg: c.minSeen ? '#E4F4E8' : '#F5F5F5', minFg: c.minSeen ? '#1B6B33' : '#444', maxBg: c.done ? '#E4F4E8' : '#F5F5F5', maxFg: c.done ? '#1B6B33' : '#444',
       btn: c.done ? 'ผ่านแล้ว ไปข้อถัดไป' : 'ลากให้สุดทั้งสองทาง' };
     const covered = s.cells.filter(Boolean).length, pct = Math.round(covered / 128 * 100);
-    const shot = SH ? { title: SH.title, path: s.plat === 'android' && SH.andPath ? SH.andPath : SH.path, mockTitle: SH.mockTitle, mockVal: SH.mockVal, note: SH.note || '', isGuide: s.shot === 'guide', isReading: s.shot === 'reading', isResult: s.shot === 'result', isPicked: s.shot === 'picked', edited: Object.keys(s.shotEdit || {}).length > 0,
+    const shot = SH ? { title: SH.title, path: s.plat === 'android' && SH.andPath ? SH.andPath : SH.path, mockTitle: SH.mockTitle, mockVal: SH.mockVal, note: id === 'i22' ? SH.note : '', tip: id === 'i22' ? '' : SH.note || '', canFix: id === 'i21' || id === 'i22',
+      privacy: id === 'i24' ? 'แอปเห็นเฉพาะภาพที่เลือก ภาพนี้อยู่ในเครื่องนี้ ไม่ส่งขึ้นระบบ และลบเมื่อใช้ค่าแล้ว' : 'แอปเห็นเฉพาะภาพที่เลือก ภาพนี้ส่งขึ้นระบบเพื่ออ่านค่า และให้พนักงานเทียบกับตัวเครื่อง', isGuide: s.shot === 'guide', isReading: s.shot === 'reading', isResult: s.shot === 'result', isPicked: s.shot === 'picked', edited: Object.keys(s.shotEdit || {}).length > 0,
       rows: SH.rows.map(r => { const ed = (s.shotEdit || {})[r[0]], pc = r[2] === 'pct'; return { k: r[0], v: ed !== undefined ? ed : r[1], ff: SH.mono ? "'IBM Plex Mono',monospace" : 'inherit',
         pct: pc, im: pc || SH.mono ? 'numeric' : 'text', max: pc ? 3 : undefined, pr: pc ? '38px' : '16px',
         bd: ed !== undefined && ed !== r[1] ? '#1A1A1A' : '#D9D9D9', set: e => { let v = e.target.value; if (pc) { v = v.replace(/\D/g, '').slice(0, 3); if (v !== '' && +v > 100) v = '100'; if (v.length > 1) v = String(+v); } this.setState({ shotEdit: Object.assign({}, this.state.shotEdit, { [r[0]]: v }) }); } }; }) } : {};
@@ -1047,16 +1113,23 @@ class Component extends DCLogic {
     const mm = Math.floor(s.qrLeft / 60), ss = s.qrLeft % 60;
     const demos = [];
     if (id === 'c03') demos.push({ label: 'เปิดสิทธิ์ทั้งหมด', fn: () => this.setState({ perm: { cam: true, mic: true, loc: true, bt: true } }) });
-    if (id === 'i14a') demos.push({ label: 'เติมให้ครบทั้งจอ', fn: () => this.fillTouch() });
+    if (id === 'i14a' && !s.touchIntro) demos.push({ label: 'เติมให้ครบทั้งจอ', fn: () => this.fillTouch() });
     if (id === 'i15') demos.push({ label: 'ข้ามไปขั้นความสว่าง', fn: () => this.setState({ col: Object.assign({}, c, { step: 'bright', idx: 4 }) }) });
     if (id === 'i19') demos.push({ label: 'จำลองเสียบสาย', fn: () => this.passGen(G) });
     if (id === 'i13' && s.gen.phase === 'wait') { demos.push({ label: 'จำลองแตะบัตร', fn: () => this.passGen(G) }); demos.push({ label: 'จำลองอ่านบัตรไม่ได้', fn: () => this.failGen() }); }
     if (id === 'i12' && s.gen.phase !== 'pass') demos.push({ label: 'จำลองใส่ซิมอยู่', fn: () => { this.clearT(); this.passGen(G); } });
     if (id === 'i17' && s.gen.phase === 'check') demos.push({ label: 'จำลองวัดไม่ได้', fn: () => this.failGen() });
-    if (id === 'i12' || SH) demos.push({ label: s.plat === 'android' ? 'สลับเครื่องเป็น iPhone' : 'สลับเครื่องเป็น Android', fn: () => this.setPlat(s.plat === 'android' ? 'ios' : 'android') });
+    if (id === 'i18' && s.gen.phase === 'idle') demos.push({ label: 'จำลองยังไม่ได้ตั้ง Face ID', fn: () => this.failGen() });
+    if (['c02', 'i12', 'i16', 'i17', 'i18'].includes(id) || SH) demos.push({ label: s.plat === 'android' ? 'สลับเครื่องเป็น iPhone' : 'สลับเครื่องเป็น Android', fn: () => this.setPlat(s.plat === 'android' ? 'ios' : 'android') });
+    if (FAIL[id]) demos.push({ label: 'จำลองเน็ตหลุด', fn: () => this.setState({ fail: 'net' }) }, { label: 'จำลองระบบขัดข้อง', fn: () => this.setState({ fail: 'sys' }) });
+    if (id === 'ear') demos.push({ label: 'จำลองต่อหูฟังอยู่', fn: () => this.setState({ fail: 'ear' }) });
+    const pop = s.fail === 'ear' ? { t: 'เสียงไม่ได้ออกลำโพงสนทนา', d: 'ถอดหูฟังหรือปิด Bluetooth แล้วแตะลองอีกครั้ง\nรอบนี้ไม่นับ', ref: '', canClose: false }
+      : FAIL[id] && s.fail === 'net' ? { t: 'เชื่อมต่อไม่ได้', d: FAIL[id][0], ref: '', canClose: true }
+      : FAIL[id] && s.fail === 'sys' ? { t: 'ระบบขัดข้อง', d: FAIL[id][1], ref: 'รหัสอ้างอิง 7K2H94', canClose: true } : {};
+    Object.assign(pop, { ic: I(s.fail === 'net' ? 'wifiOff' : 'alert', 24, '#1A1A1A'), close: () => this.setState({ fail: '' }) });
     if (id === 'ear') demos.push({ label: 'สีที่สุ่มได้: ' + s.ear.answer, fn: () => this.toastMsg('ระบบพูดว่า ' + s.ear.answer) });
     const mkSrc = sid => { try { const u = new URL(location.href); u.searchParams.set('bare', '1'); u.searchParams.set('screen', sid); u.hash = ''; return u.toString(); } catch (e) { return '?bare=1&screen=' + sid; } };
-    const full = id === 'i14a' || id === 'i15' || id === 'c00';
+    const full = grid14 || id === 'i15' || id === 'c00';
 
     return {
       splashLogo: React.createElement('img', { src: 'assets/logo-mark.svg', alt: '', 'aria-hidden': 'true', style: { width: 132, height: 'auto', animation: (RM || this.bare) ? 'none' : 'ybMark 650ms cubic-bezier(.2,.8,.2,1) both' } }),
@@ -1068,7 +1141,7 @@ class Component extends DCLogic {
       dw: this.dw, dh: this.dh, devFW: this.dw + 24, devFH: this.dh + 24,
       devR: Math.min(60, Math.round(Math.min(this.dw, this.dh) * .14)), devIR: Math.min(48, Math.round(Math.min(this.dw, this.dh) * .11)),
       scrCls: (this.dw >= 600 ? 'wide' : '') + (this.dw >= 600 && this.dw > this.dh ? ' land' : '') + (this.dh < 520 ? ' short' : ''),
-      padTop: full ? 0 : 47, showSB: id !== 'i14a' && id !== 'i15',
+      padTop: full ? 0 : 47, showSB: !grid14 && id !== 'i15',
       spin: spinner(), spinW: spinner(true), okBadge: badge('#1B6B33', '#fff', 'check', true),
       playLabel: s.playing ? 'หยุด' : 'เล่น flow', playIcon: I(s.playing ? 'stop' : 'play', 16, '#fff'),
       togglePlay: () => {
@@ -1083,17 +1156,21 @@ class Component extends DCLogic {
       next: () => this.next(), back: () => this.back(), skip: () => this.next(), toC02: () => this.go('c02', 1),
       prep: [['battery', 'ชาร์จแบตเกิน 20% และเตรียมสายชาร์จ'], ['wifi', 'ต่อ Wi-Fi'], ['speaker', 'อยู่ในที่เงียบ มีโต๊ะวางเครื่อง'], ['phone', 'ถอดเคสและฟิล์มกันมอง']].map(p => ({ icon: I(p[0], 24, '#1A1A1A'), text: p[1] })),
       devReading: s.dev === 'reading', devOk: s.dev !== 'reading',
-      steps5: [['ระบบตรวจอัตโนมัติ', 'วางเครื่องหงายจอบนโต๊ะ ระบบตรวจให้เอง'], ['การเชื่อมต่อ', 'Wi-Fi, Bluetooth, GPS, ซิม และ NFC'], ['หน้าจอ', 'ลากนิ้ว ดูสี และบังเซ็นเซอร์'], ['สแกน ชาร์จ และปุ่ม', 'Face ID เสียบสาย และกดปุ่ม'], ['ข้อมูลเสริม', 'แคปหน้าจอแบต IMEI อะไหล่ และ Serial']].map((x, i) => ({ n: i + 1, t: x[0], d: x[1], icon: I(['phone', 'wifi', 'sun', 'face', 'battery'][i], 24, '#1A1A1A') })),
+      steps5: [['ระบบตรวจอัตโนมัติ', 'วางเครื่องหงายจอบนโต๊ะ ระบบตรวจให้เอง'], ['การเชื่อมต่อ', 'Wi-Fi, Bluetooth, GPS, ซิม และ NFC'], ['หน้าจอ', 'ลากนิ้ว ดูสี และบังเซ็นเซอร์'], ['สแกน ชาร์จ และปุ่ม', s.plat === 'android' ? 'สแกนนิ้วหรือใบหน้า เสียบสาย และกดปุ่ม' : 'Face ID เสียบสาย และกดปุ่ม'], ['ข้อมูลเสริม', 'แคปหน้าจอแบต IMEI อะไหล่ และ Serial']].map((x, i) => ({ n: i + 1, t: x[0], d: x[1], icon: I(['phone', 'wifi', 'sun', 'face', 'battery'][i], 24, '#1A1A1A') })),
       perms: PERMS.map(p => { const on = s.perm[p[0]]; return { name: p[1], desc: p[2], icon: I(p[3]), status: on ? 'เปิดแล้ว' : 'แตะเพื่อเปิด', bg: on ? '#E4F4E8' : '#FFFFFF', fg: on ? '#1B6B33' : '#1A1A1A', bd: on ? '#E4F4E8' : '#1A1A1A', trk: on ? '#FAD20E' : '#E3E3E3', kx: on ? '20px' : '0px', tap: () => { if (!on) this.setState({ alert: p[0] }); } }; }),
       permCta: Object.values(s.perm).every(Boolean) ? 'ต่อไป' : 'ต่อไป ข้ามที่ยังไม่เปิด',
+      restartOpen: !!s.restart, askRestart: () => this.setState({ restart: true }), noRestart: () => this.setState({ restart: false }), doRestart: () => { this.setState({ ocr: {}, expand: {} }); this.go('c02', 1); },
+      popOn: !!pop.t, pop,
       alertOpen: !!s.alert, alert: s.alert ? { name: PERMS.find(p => p[0] === s.alert)[1], desc: PERMS.find(p => p[0] === s.alert)[2] } : {},
       allow: () => this.setState({ perm: Object.assign({}, s.perm, { [s.alert]: true }), alert: null }), deny: () => this.setState({ alert: null }),
-      ear: s.ear, replay: () => this.toastMsg('กำลังเล่นเสียงอีกครั้ง'),
-      earColors: EARC.map(e => ({ n: e[0], c: e[1], pick: () => { if (s.ear.ok) return; if (e[0] === s.ear.answer) { this.setState({ ear: Object.assign({}, s.ear, { ok: true, wrong: false }) }); this.autoNext(PASS_HOLD); } else this.setState({ ear: { answer: pickEar(s.ear.answer), wrong: true, ok: false } }); } })),
-      cells: s.cells.map(v => ({ bg: v ? '#FAD20E' : '#FFFFFF' })), touchPill: covered === 128 ? 'ครบแล้ว' : 'ครอบคลุม ' + pct + '%', touchHint: covered === 0, touchFresh: !s.touchStale, touchStale: !!s.touchStale,
+      ear: s.ear, earOp: s.ear.heard ? 1 : .4, earBg: s.ear.heard ? 'transparent' : '#FAD20E', earBd: s.ear.heard ? '#1A1A1A' : 'transparent', earBtn: s.ear.played ? 'ฟังอีกครั้ง' : 'ฟังชื่อสี', earIc: s.ear.played ? ic.refresh : ic.speaker,
+      replay: () => { if (s.ear.ok) return; this.setState({ ear: Object.assign({}, s.ear, { played: true, heard: true, wrong: false }) }); this.toastMsg('กำลังเล่นชื่อสี'); },
+      earColors: EARC.map(e => ({ n: e[0], c: e[1], off: String(!s.ear.heard), pick: () => { if (s.ear.ok || !s.ear.heard) return; if (e[0] === s.ear.answer) { this.setState({ ear: Object.assign({}, s.ear, { ok: true, wrong: false }) }); this.autoNext(PASS_HOLD); } else this.setState({ ear: { answer: pickEar(s.ear.answer), played: true, heard: false, wrong: true, ok: false } }); } })),
+      cells: s.cells.map(v => ({ bg: v ? '#FAD20E' : '#FFFFFF' })), touchPill: covered === 128 ? 'ครบแล้ว' : 'ครอบคลุม ' + pct + '%', touchHint: covered === 0, touchStale: !!s.touchStale,
+      touchGrid: grid14, touchIntro: id === 'i14a' && s.touchIntro, startTouch: () => this.startTouch(), subs,
       tDown: e => { this.drawing = true; this.lastPt = null; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {} this.paintAt(e.clientX, e.clientY); },
       tMove: e => { if (this.drawing) this.paintAt(e.clientX, e.clientY); }, tUp: () => { this.drawing = false; this.lastPt = null; },
-      tf: { done: s.tf.done, aBg: s.tf.a ? '#FAD20E' : '#FFFFFF', bBg: s.tf.b ? '#FAD20E' : '#FFFFFF', aTxt: s.tf.a ? 'ค้างไว้' : 'นิ้วที่ 1', bTxt: s.tf.b ? 'ค้างไว้' : 'นิ้วที่ 2' },
+      tf: { done: s.tf.done, aBg: s.tf.a ? '#FAD20E' : '#FFFFFF', bBg: s.tf.b ? '#FAD20E' : '#FFFFFF', aTxt: s.tf.a ? '' : 'ค้างไว้', bTxt: s.tf.b ? '' : 'ค้างไว้' },
       tfA: () => { const tf = Object.assign({}, s.tf, { a: true }); this.setState({ tf }); if (tf.b) this.t(900, () => { this.setState({ tf: Object.assign({}, tf, { done: true }) }); this.autoNext(PASS_HOLD); }); },
       tfB: () => { const tf = Object.assign({}, s.tf, { b: true }); this.setState({ tf }); if (tf.a) this.t(900, () => { this.setState({ tf: Object.assign({}, tf, { done: true }) }); this.autoNext(PASS_HOLD); }); },
       colOk: () => this.colOk(), colBad: () => { this.toastMsg('บันทึกไว้ให้พนักงานดู'); this.colOk(); }, colNext: () => this.colNext(), colAgain: () => this.colPill(Object.assign({}, c, { step: 'color', idx: 0 })),
@@ -1110,7 +1187,7 @@ class Component extends DCLogic {
       edits: edits.length > 0, editTxt: edits.map(x => (x.check === 'i21' ? 'แบต ' : x.field + ' ') + x.value + x.unit).join(', '), qrData: JSON.stringify({ dc: 'DC-2610-0482', values: sent }),
       qr: qrSvg(482), qrTime: String(mm).padStart(2, '0') + ':' + String(ss).padStart(2, '0'),
       qrBg: s.qrLeft < 300 ? '#FFF1D6' : '#FFFFFF', qrFg: s.qrLeft < 300 ? '#7A4A00' : '#444',
-      saveQr: () => this.toastMsg('บันทึก QR ลงรูปภาพแล้ว'),
+      saveQr: () => this.toastMsg('บันทึกลงรูปภาพแล้ว'),
       review: !!s.review, notReview: !s.review,
       autoTitle: s.review ? 'ผลตรวจอัตโนมัติ' : 'วางเครื่องหงายจอบนโต๊ะ', autoSub: s.review ? 'กดตรวจซ้ำได้ทีละข้อ ผลใหม่แทนผลเดิมใน QR' : 'ไม่ต้องจับเครื่อง ระบบตรวจให้ทีละข้อ',
       toReview: () => { this._review = true; this.go('auto', -1); },
